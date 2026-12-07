@@ -51,7 +51,7 @@ All commands run in `packages/api` unless noted. Each file moves with `git mv` a
 ## 9. Integration check
 
 - [x] 9.1 Run `npm run typecheck`, the root `npm run lint`, `npm test`, and the embed integration tests (`embed-integration-tests.yml` locally or in CI). Verify that all pass, and that `grep -rn "@ts-ignore\|@ts-expect-error" src` finds nothing.
-- [ ] 9.2 Deploy to preview and check startup logs, login, an entry edit and `/admin/jobs`. Verify that there are no errors before production.
+- [x] 9.2 Deploy to preview and check startup logs, login, an entry edit and `/admin/jobs`. Verify that there are no errors before production.
 
 ## Findings
 
