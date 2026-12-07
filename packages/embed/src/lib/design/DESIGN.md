@@ -46,7 +46,7 @@ needs a Tailwind utility.
 
 ## Color Direction (Track C decisions)
 
-Decided once during the F14 consistency pass (see `specs/map-next-parity-ux/design-direction.md` at the repo root):
+Decided once during the F14 consistency pass (see `openspec/changes/archive/2026-08-30-map-next-parity-ux/design-direction.md`):
 
 - **`--primary` is the deep, calm brand green** (`--base-color-brand-600`, ≈ `#2c5e51`), not the
   saturated grass green. The grass green (`--base-color-green-600`) stays reserved for
