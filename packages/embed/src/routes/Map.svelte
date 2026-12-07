@@ -106,16 +106,16 @@
 	const { center, zoom: initialZoom } = countries[country as keyof typeof countries];
 	let mapRoot: HTMLElement | undefined = $state();
 	let mapTheme: MapDesignTokens | undefined = $state();
-	let mapStyle: ReturnType<typeof getMapStyle> | undefined = $state();
+	let mapStyle: Awaited<ReturnType<typeof getMapStyle>> | undefined = $state();
 
-	onMount(() => {
+	onMount(async () => {
 		if (!mapRoot) {
 			return;
 		}
 
 		const theme = readMapDesignTokens(mapRoot);
 		mapTheme = theme;
-		mapStyle = getMapStyle({ theme });
+		mapStyle = await getMapStyle({ theme });
 	});
 
 	let map: MaplibreMap | undefined = $state();

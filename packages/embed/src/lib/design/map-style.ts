@@ -1,4 +1,9 @@
-import { colorful, type StyleBuilderColors, type StyleBuilderOptions } from '@versatiles/style';
+import {
+	osm,
+	type ColorsOptions,
+	type OsmOptions,
+	type TileJSONSpecification
+} from '@versatiles/style';
 import type { StyleSpecification } from 'maplibre-gl';
 import chroma from 'chroma-js';
 import type { MapDesignTokens } from '$lib/design/themes';
@@ -25,75 +30,99 @@ function createMapColorScale(baseColor: string): MapColorScale {
 	) as MapColorScale;
 }
 
-function createDefaultColors(theme: MapDesignTokens): StyleBuilderColors {
+function createDefaultColors(theme: MapDesignTokens): ColorsOptions {
 	const map = createMapColorScale(theme.baseColor);
 
 	return {
+		background: map[450],
 		land: map[450],
 		water: map[500],
 		glacier: map[400],
-		wood: map[400],
-		grass: map[400],
-		park: map[400],
-		parking: map[350],
-		foot: map[300],
-		cycle: map[300],
-		street: map[350],
-		streetbg: map[450],
-		trunk: map[350],
-		trunkbg: map[450],
-		motorway: map[350],
-		motorwaybg: map[450],
-		buildingbg: map[450],
-		boundary: map[600],
-		disputed: map[600],
+		natureWood: map[400],
+		natureGrass: map[400],
+		naturePark: map[400],
+		natureAgriculture: map[400],
+		natureSand: map[400],
+		natureRock: map[400],
+		natureWetland: map[400],
+		natureLeisure: map[400],
+		areaResidential: map[400],
+		areaCommercial: map[400],
+		areaIndustrial: map[400],
+		areaWaste: map[400],
+		areaBurial: map[400],
+		siteParking: map[350],
+		siteDanger: map[300],
+		siteSports: map[400],
 		building: map[400],
-		residential: map[400],
-		commercial: map[400],
-		industrial: map[400],
-		label: map[850],
-		labelHalo: map[400],
-		agriculture: map[400],
-		rail: map[450],
-		subway: map[450],
-		waste: map[400],
-		burial: map[400],
-		sand: map[400],
-		rock: map[400],
-		leisure: map[400],
-		wetland: map[400],
-		danger: map[300],
+		buildingBg: map[450],
+		roadStreet: map[350],
+		roadStreetBg: map[450],
+		roadTrunk: map[350],
+		roadTrunkBg: map[450],
+		roadSecondary: map[350],
+		roadSecondaryBg: map[450],
+		roadMotorway: map[350],
+		roadMotorwayBg: map[450],
+		transitRail: map[450],
+		transitSubway: map[450],
+		transitCycle: map[300],
+		transitFoot: map[300],
+		boundary: map[600],
+		boundaryDisputed: map[600],
+		label: map[950],
+		labelHalo: map[350],
+		labelWater: map[900],
+		labelHousenumber: map[900],
 
-		// Required by StyleBuilderColors but not part of the design yet — these
-		// features are not styled deliberately, they just take the base shade.
-		symbol: map[500],
-		shield: map[500],
-		prison: map[500],
-		hospital: map[500],
-		education: map[500],
-		construction: map[500],
-		poi: map[500]
+		// Not part of the design yet — these features are not styled
+		// deliberately, they just take the base shade.
+		labelSymbol: map[500],
+		labelShield: map[500],
+		labelPoi: map[500],
+		sitePrison: map[500],
+		siteHospital: map[500],
+		siteEducation: map[500],
+		siteConstruction: map[500]
 	};
 }
 
+const BASE_URL = 'https://tiles.versatiles.org'; // TODO: Set-up a CDN instead of using versatiles directly?
+
+// The versatiles TileJSON lists relative tile URLs, which MapLibre cannot resolve. Passing it
+// inline with absolute URLs keeps the style synchronous: the map must not wait for a request
+// before it exists.
+const osmTileJson: TileJSONSpecification = {
+	tilejson: '3.0.0',
+	tiles: [`${BASE_URL}/tiles/osm-vector/{z}/{x}/{y}`],
+	minzoom: 0,
+	maxzoom: 14,
+	attribution:
+		"<a href='https://www.openstreetmap.org/copyright' target='_blank'>&copy; OpenStreetMap contributors</a>",
+	vector_layers: []
+};
+
 export function getMapStyle(
-	styleOptions: StyleBuilderOptions & {
+	styleOptions: Omit<OsmOptions, 'theme'> & {
 		theme: MapDesignTokens;
 		transitionDuration?: number;
-		disableDarkMode?: boolean;
 	}
 ): StyleSpecification {
-	const { theme, transitionDuration, ...builderOptions } = styleOptions;
+	const { theme, transitionDuration, ...osmOptions } = styleOptions;
 
-	const style = colorful({
-		baseUrl: 'https://tiles.versatiles.org', // TODO: Set-up a CDN instead of using versatiles directly?
-		language: 'de', // TODO: make this dynamic, based on embed locale
+	const style = osm({
+		urls: { base: BASE_URL, osm: osmTileJson },
 		colors: createDefaultColors(theme),
-		fonts: {
-			regular: theme.fontRegular,
-			bold: theme.fontBold
+		text: {
+			language: 'de', // TODO: make this dynamic, based on embed locale
+			font: theme.fontRegular,
+			streets: { refs: { font: theme.fontBold } },
+			pois: { general: { font: theme.fontBold } }
 		},
-		...builderOptions
+		// The map is flat and does not follow the versatiles defaults for globe and sky.
+		projection: 'mercator',
+		sky: false,
+		...osmOptions
 	});
 
 	if (transitionDuration != null) {

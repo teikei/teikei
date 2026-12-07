@@ -24,14 +24,14 @@
 	const PREVIEW_ZOOM = Math.min(14, config.zoom.max);
 
 	let mapRoot: HTMLElement | undefined = $state();
-	let mapStyle: ReturnType<typeof getMapStyle> | undefined = $state();
+	let mapStyle: Awaited<ReturnType<typeof getMapStyle>> | undefined = $state();
 
-	onMount(() => {
+	onMount(async () => {
 		if (!mapRoot) {
 			return;
 		}
 		const theme: MapDesignTokens = readMapDesignTokens(mapRoot);
-		mapStyle = getMapStyle({ theme });
+		mapStyle = await getMapStyle({ theme });
 	});
 </script>
 
