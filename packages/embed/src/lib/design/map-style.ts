@@ -1,4 +1,9 @@
-import { inlineSources, osm, type ColorsOptions, type OsmOptions } from '@versatiles/style';
+import {
+	osm,
+	type ColorsOptions,
+	type OsmOptions,
+	type TileJSONSpecification
+} from '@versatiles/style';
 import type { StyleSpecification } from 'maplibre-gl';
 import chroma from 'chroma-js';
 import type { MapDesignTokens } from '$lib/design/themes';
@@ -82,31 +87,43 @@ function createDefaultColors(theme: MapDesignTokens): ColorsOptions {
 	};
 }
 
-// The versatiles TileJSON lists relative tile URLs, which MapLibre cannot resolve, so the sources are inlined.
-export async function getMapStyle(
+const BASE_URL = 'https://tiles.versatiles.org'; // TODO: Set-up a CDN instead of using versatiles directly?
+
+// The versatiles TileJSON lists relative tile URLs, which MapLibre cannot resolve. Passing it
+// inline with absolute URLs keeps the style synchronous: the map must not wait for a request
+// before it exists.
+const osmTileJson: TileJSONSpecification = {
+	tilejson: '3.0.0',
+	tiles: [`${BASE_URL}/tiles/osm-vector/{z}/{x}/{y}`],
+	minzoom: 0,
+	maxzoom: 14,
+	attribution:
+		"<a href='https://www.openstreetmap.org/copyright' target='_blank'>&copy; OpenStreetMap contributors</a>",
+	vector_layers: []
+};
+
+export function getMapStyle(
 	styleOptions: Omit<OsmOptions, 'theme'> & {
 		theme: MapDesignTokens;
 		transitionDuration?: number;
 	}
-): Promise<StyleSpecification> {
+): StyleSpecification {
 	const { theme, transitionDuration, ...osmOptions } = styleOptions;
 
-	const style = await inlineSources(
-		osm({
-			urls: { base: 'https://tiles.versatiles.org' }, // TODO: Set-up a CDN instead of using versatiles directly?
-			colors: createDefaultColors(theme),
-			text: {
-				language: 'de', // TODO: make this dynamic, based on embed locale
-				font: theme.fontRegular,
-				streets: { refs: { font: theme.fontBold } },
-				pois: { general: { font: theme.fontBold } }
-			},
-			// The map is flat and does not follow the versatiles defaults for globe and sky.
-			projection: 'mercator',
-			sky: false,
-			...osmOptions
-		})
-	);
+	const style = osm({
+		urls: { base: BASE_URL, osm: osmTileJson },
+		colors: createDefaultColors(theme),
+		text: {
+			language: 'de', // TODO: make this dynamic, based on embed locale
+			font: theme.fontRegular,
+			streets: { refs: { font: theme.fontBold } },
+			pois: { general: { font: theme.fontBold } }
+		},
+		// The map is flat and does not follow the versatiles defaults for globe and sky.
+		projection: 'mercator',
+		sky: false,
+		...osmOptions
+	});
 
 	if (transitionDuration != null) {
 		style.transition = { duration: transitionDuration, delay: 0 };
