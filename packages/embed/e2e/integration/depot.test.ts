@@ -73,7 +73,7 @@ test('user can create, edit and delete a depot', async ({ page, api }) => {
 	await page.getByTestId('depot-editor-save').click();
 
 	await expect(
-		page.locator('[data-sonner-toast]').filter({ hasText: 'Depot wurde gespeichert.' })
+		page.locator('[data-sonner-toast]').filter({ hasText: 'Abholstelle wurde gespeichert.' })
 	).toBeVisible();
 	await expectDepotOnFarmProfile(page, farmName, created);
 
@@ -83,11 +83,11 @@ test('user can create, edit and delete a depot', async ({ page, api }) => {
 	await page.getByTestId('depot-editor-save').click();
 
 	await expect(
-		page.locator('[data-sonner-toast]').filter({ hasText: 'Depot wurde aktualisiert.' })
+		page.locator('[data-sonner-toast]').filter({ hasText: 'Abholstelle wurde aktualisiert.' })
 	).toBeVisible();
 	await expectDepotOnFarmProfile(page, farmName, edited);
 
-	await deleteFromMyEntries(page, edited.name, 'Depot wurde gelöscht.');
+	await deleteFromMyEntries(page, edited.name, 'Abholstelle wurde gelöscht.');
 	await page.goto(`/#/farms/${farmId}`);
 	await expect(page.getByRole('heading', { name: farmName })).toBeVisible();
 	await expect(page.getByTestId('depot-card')).toHaveCount(0);

@@ -216,7 +216,7 @@ duplicates of the section heading.
 | 4   | Economic    | `editor_section_economic`    | Wirtschaftsweise         |
 | 5   | Membership  | `editor_section_membership`  | Mitgliedschaft           |
 | 6   | Badges      | `editor_section_badges`      | Verbände und Netzwerke   |
-| 7   | Depots      | `details_connected_depots`   | Abholstellen (Depots)    |
+| 7   | Depots      | `details_connected_depots`   | Abholstellen             |
 
 **Initiative** (`InitiativeProfile.svelte`):
 
