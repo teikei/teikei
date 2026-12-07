@@ -24,7 +24,7 @@ Auth and data handling:
 Maintenance:
 
 - Delete dead CRA leftovers (`DocsPage`, `EntriesChart`, `App.css`, `logo.svg`, the passthrough `Pagination`, the stale `App.test.jsx`) and the dependencies they leave unused. Add a vitest smoke test as the package's first real test.
-- Set the input defaults (`variant`, `margin`) once in the theme instead of on 167 inputs. Extract the address section, admin column, form toolbar, entry datagrid and stat card that the forms and lists repeat. Replace `makeStyles` and remove `@mui/styles`, which currently blocks MUI upgrades.
+- Set the input defaults (`variant`, `margin`) once in the theme instead of on 168 inputs. Extract the address section, admin column, form toolbar, entry datagrid and stat card that the forms and lists repeat. Replace `makeStyles` and remove `@mui/styles`, which currently blocks MUI upgrades.
 - Pass filters as arrays (react-admin 5 style) instead of `<Filter>`. Share the country and active filter lists, use one value type for badge filters, and render the users list filters without waiting for origins to load.
 - UI polish: theme colors instead of hardcoded hex values, a distinct icon per resource, "Email" as the login label, pessimistic (confirmed) deletes, and consistent label casing.
 
