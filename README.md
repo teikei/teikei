@@ -1,86 +1,178 @@
 **Production**
 
-![Map CI](https://github.com/teikei/teikei/actions/workflows/map-ci.yml/badge.svg)
+![Embed CI](https://github.com/teikei/teikei/actions/workflows/embed-ci.yml/badge.svg)
 ![API CI](https://github.com/teikei/teikei/actions/workflows/api-ci.yml/badge.svg)
 ![Admin CI](https://github.com/teikei/teikei/actions/workflows/admin-ci.yml/badge.svg)
+![Map CI](https://github.com/teikei/teikei/actions/workflows/map-ci.yml/badge.svg)
 
 **Preview**
 
-![Map CI](https://github.com/teikei/teikei/actions/workflows/map-ci.yml/badge.svg?branch=preview)
+![Embed CI](https://github.com/teikei/teikei/actions/workflows/embed-ci.yml/badge.svg?branch=preview)
 ![API CI](https://github.com/teikei/teikei/actions/workflows/api-ci.yml/badge.svg?branch=preview)
 ![Admin CI](https://github.com/teikei/teikei/actions/workflows/admin-ci.yml/badge.svg?branch=preview)
+![Map CI](https://github.com/teikei/teikei/actions/workflows/map-ci.yml/badge.svg?branch=preview)
 
 # Teikei
 
-Teikei is a web application and API that maps out community-supported agriculture in Germany, Switzerland, and Austria, based on crowdsourced data.
+Teikei is a web application and API that maps community-supported agriculture (CSA, _Solawi_) in Germany, Switzerland and Austria, based on crowdsourced data. Farms, depots and initiatives are added and maintained by the people who run them.
 
-It is used by
+Teikei powers the map at **[ernte-teilen.org](https://ernte-teilen.org)**. Open the map directly at **[ernte-teilen.org/karte](https://ernte-teilen.org/karte/#/)**.
+
+![The Teikei map showing a farm's profile and the depots it delivers to](screenshot.jpg)
+
+## Partner organizations
 
 - [Ernte teilen](https://ernte-teilen.org)
-- [Kooperationsstelle für solidarische Landwirtschaft](https://www.solawi.ch)
-- [Netzwerk für solidarische Landwirtschaft](https://www.solidarische-landwirtschaft.org)
+- [Netzwerk Solidarische Landwirtschaft](https://www.solidarische-landwirtschaft.org) (Germany)
+- [Kooperationsstelle für solidarische Landwirtschaft](https://www.solawi.ch) (Switzerland)
+- [FRACP – Fédération romande d'agriculture contractuelle de proximité](https://www.fracp.ch) (Switzerland)
+- [Solawi Leben](https://www.solawi-leben.at) (Austria)
 
-## Introduction
+## Overview
 
-The repository is a monorepo consisting of 3 modules:
+The repository is a monorepo built on npm workspaces and Lerna. It has four packages:
 
-### API /api
+| package                            | what it is                                | stack                                        |
+| ---------------------------------- | ----------------------------------------- | -------------------------------------------- |
+| [`packages/embed`](packages/embed) | the map frontend, in active development   | Svelte 5, SvelteKit, shadcn-svelte, MapLibre |
+| [`packages/api`](packages/api)     | the REST API and background jobs          | Node, Feathers, Express, Kysely, PostgreSQL  |
+| [`packages/admin`](packages/admin) | the admin panel for content moderation    | React, react-admin, MUI                      |
+| [`packages/map`](packages/map)     | the legacy map frontend, being phased out | React, Redux, Leaflet                        |
 
-Teikei API is a [Node](https://nodejs.org/en/) application written with [Feathers](https://feathersjs.com/) using [Express](https://expressjs.com/) as a server. It exposes a JSON REST API, data is stored in [PostgreSQL](https://www.postgresql.org/). It also includes a job queue built with node-schedule.
+### Embed: `packages/embed`
 
-### Map /map
+The new map frontend, a rewrite of the legacy map. It is a SvelteKit application running as a single page app with a hash router, built with [shadcn-svelte](https://www.shadcn-svelte.com/) components, Tailwind and [MapLibre](https://maplibre.org/). Translations are handled with Paraglide.
 
-Teikei Map is a Single Page Application built with React and Redux. It was generated with the default [create-react-app](https://github.com/facebook/create-react-app) with added Sass support. Uses leaflet to display the map, feathers-client to connect to the API backend, joi for validation, superagent as a REST client.
+It builds two artifacts:
 
-### Admin /admin
+- the **embed**: the complete map application, which partner websites embed into their own pages
+- standalone **widgets**: small components that can be placed on external sites. The search widget is currently in use on [ernte-teilen.org](https://ernte-teilen.org)
 
-Teikei Admin allows content moderators and administrators to update and manage stored data. It connects to the same Teikei API backend application as the frontend module, but through separate Admin API endpoints. It's built with [crudl.io](https://crudl.io/), an open-source admin dashboard.
+See [`packages/embed/README.md`](packages/embed/README.md) for its code organization and build details.
 
-The monorepo makes use of npm workspaces and lerna and provides top-level scripts to run a complete Teikei application stack with a single command and to conveniently work with all 3 modules from a single repository.
+### API: `packages/api`
+
+A [Feathers](https://feathersjs.com/) application on [Express](https://expressjs.com/) that exposes a JSON REST API for the map and separate admin endpoints for the admin panel. Data is stored in [PostgreSQL](https://www.postgresql.org/). Queries are written with [Kysely](https://kysely.dev/), migrations and seeds with [knex](https://knexjs.org/). Recurring jobs (login reminders, email campaigns, audit emails, search index refresh) run on `node-schedule`.
+
+The source is TypeScript that Node runs directly through type stripping, so the API has no build step.
+
+Each resource is split into three layers, and each layer is a factory that takes the database handle and builds the layer below it:
+
+```mermaid
+flowchart TD
+    clients["embed · map · admin"] -->|HTTP / JSON| feathers
+
+    subgraph api["packages/api"]
+        feathers["Feathers app<br/>authentication, authorization hooks"]
+        controllers["<b>Controllers</b> · src/services<br/>parse params, serialise responses,<br/>map database errors"]
+        domains["<b>Domains</b> · src/domain<br/>validation, transactions,<br/>business rules"]
+        repositories["<b>Repositories</b> · src/repositories<br/>Kysely queries, relations,<br/>row types"]
+        jobs["Jobs · src/jobs<br/>node-schedule"]
+
+        feathers --> controllers
+        controllers --> domains
+        jobs --> domains
+        domains --> repositories
+    end
+
+    repositories -->|Kysely| db[(PostgreSQL)]
+    migrations["Migrations & seeds · db/<br/>knex"] --> db
+```
+
+- **Controllers** own the Feathers transport: they turn request params and bodies into plain, typed arguments and serialise the records they get back.
+- **Domains** hold validation, the transaction boundary and rules that span repositories. They know nothing about Kysely, `pg` or Feathers, which ESLint enforces.
+- **Repositories** own persistence: Kysely queries, joins, Feathers query translation and the row types the other layers use.
+
+The full rules for each layer are in [`AGENTS.md`](AGENTS.md#packagesapi-implementation-rules).
+
+### Admin: `packages/admin`
+
+The admin panel lets moderators and administrators review and manage entries, users, badges, email campaigns and jobs. It is a [react-admin](https://marmelab.com/react-admin/) app built with Vite that talks to the admin endpoints of the same API.
+
+### Map (legacy): `packages/map`
+
+The original map frontend, a React/Redux app with Leaflet. It is being replaced by `packages/embed` and only receives production hotfixes. It is still useful as a reference for the rewrite.
 
 ## Getting started
 
 ### Requirements
 
-Teikei requires node >= 18, npm and PostgreSQL >= 9.5.
+- Node 24 and npm 11 (see `.nvmrc`)
+- Docker, which runs the development database (PostgreSQL 16)
 
 ### Get the code
 
-Clone the repository and install dependencies
-
-```javascript
+```sh
 git clone https://github.com/teikei/teikei
 cd teikei
 npm install
 ```
 
-### Configure project settings
+### Configure environment variables
 
-You need to create an `.env` file in the root directory which contains the environment variables needed to run the project. The included `.env.sample` file lists the variables which need to be set.
+All packages read their settings from a single `.env` file in the repository root.
 
-After creating the root `.env` file, run `scripts/link-env.sh` to symlink it into each package (`packages/api`, `packages/admin`, `packages/map`, `packages/embed`).
+1. Copy the sample and fill in the values you need:
 
-### Development Mode
+   ```sh
+   cp .env.sample .env
+   ```
 
-Development mode will run the database in a Docker container and populate is with new test data on each run. Make sure you have Docker installed and running on your machine before starting the development server.
+2. Symlink it into every package:
 
-#### Running API / Map in development mode
+   ```sh
+   scripts/link-env.sh
+   ```
 
-- To start the map application in development mode run `npm run dev`
-- The map frontend will be started at http://localhost:3000. The frontend express server runs on port 3000 and will proxy request to the API server on port 3030.
-- The API server will run on http://localhost:3030
+   This creates `packages/{api,admin,map,embed}/.env` as symlinks to `../../.env`, so you only ever edit the root file.
 
-#### Or: Running API / Admin in development mode
+When you work in a git worktree that has no `.env` of its own, `link-env.sh` links the root `.env` to one from another checkout: the path you pass as an argument, `$TEIKEI_ENV_SOURCE`, or the first sibling worktree that has one. Run `scripts/link-env.sh --help` for details.
 
-- To start the admin application in development mode run `npm run dev:admin`
-- The admin frontend will be started at http://localhost:4000. The frontend express server runs on port 3000 and will proxy request to the API server on port 3030.
-- The API server will run on http://localhost:3030
+### Development
 
-#### Build for production
+The development commands start PostgreSQL in a Docker container, run the migrations and load fresh test data on every start. Make sure Docker is running first.
 
-- Build the project for production with `npm run build`either in the root directory to build all modules or individually in module subfolders. The build output will be copied to the /build folders of modules.
+| command              | starts                                 | URLs                                                   |
+| -------------------- | -------------------------------------- | ------------------------------------------------------ |
+| `npm run dev`        | database, API and the embed map        | map http://localhost:3000, API http://localhost:3030   |
+| `npm run dev:admin`  | database, API and the admin panel      | admin http://localhost:4000, API http://localhost:3030 |
+| `npm run dev:legacy` | database, API and the legacy map       | map http://localhost:3000, API http://localhost:3030   |
+| `npm run db`         | only the database, migrated and seeded |                                                        |
 
-#### Deployment
+`npm run dev:no-db` and `npm run dev:admin:no-db` start the apps against a database that is already running.
+
+### Test data
+
+The seeds create these users:
+
+| username               | password | roles      |
+| ---------------------- | -------- | ---------- |
+| superadmin@example.com | admin    | superadmin |
+| admin@example.com      | admin    | admin      |
+| user@example.com       | admin    | user       |
+
+The development commands seed the database automatically. To seed it by hand, run `npm run seed:run` in `packages/api`.
+
+### Database migrations
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md#database-migrations) for how to add a migration and regenerate the Kysely types.
+
+### Tests, linting and formatting
+
+| command                        | what it runs                                            |
+| ------------------------------ | ------------------------------------------------------- |
+| `npm test` in `packages/api`   | API tests (Vitest, against the test database)           |
+| `npm test` in `packages/embed` | embed unit tests and Playwright tests with a mocked API |
+| `npm run e2e:integration`      | embed Playwright tests against a real API and database  |
+| `npm run webtests`             | Playwright tests for the legacy map                     |
+| `npm run lint`                 | ESLint across all packages                              |
+| `npm run format`               | Prettier across all packages                            |
+
+### Build for production
+
+`npm run build` builds every package, or run it inside a single package. `packages/api` has no build step.
+
+### Deployment
 
 - Every package is deployed to Dokku from this repository, one app per package and environment. The `.dokku-monorepo` file maps an app to its subfolder by **substring match** on the app name, first match wins — so `teikei-map` and `teikei-map-preview` build from `packages/map`, and `teikei-embed` and `teikei-embed-preview` build from `packages/embed`. Keep the `map` entry last, otherwise it would swallow other names.
 
@@ -95,26 +187,18 @@ Development mode will run the database in a Docker container and populate is wit
 - The frontend apps do need their devDependencies to build, so do **not** set this globally.
 - `packages/embed` builds to `build/` via `adapter-static`, so its apps need `NGINX_ROOT=build`. `VITE_API_URL` is baked in at build time and must be set per app — the committed `.env` fallback points at the preview API, so a production app without it would silently talk to preview.
 
-### Test data
+## Contributing
 
-- To create initial data, run `npm run seed:run` inside the /api folder
-- The command will create the following test users
+Development happens on the `preview` branch, which deploys to the preview environment; `main` is production. Pull requests go against `preview`.
 
-| username               | password | roles      |
-| ---------------------- | -------- | ---------- |
-| superadmin@example.com | admin    | superadmin |
-| admin@example.com      | admin    | admin      |
-| user@example.com       | admin    | user       |
+We use GitHub issues to plan features and track bugs. If you want to help, open issues are a good place to start. Before working on a bigger feature, please get in touch with us first so we can coordinate. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for more.
 
-This step will be performed automatically if you start a development server with `npm run dev` or `npm run dev:admin`.
-
-## Roadmap
-
-We use Github to plan upcoming features and track bugs. If you want to participate, it's probably a good idea to look for open issues there. Before working on bigger features, however, it's advisable to get in contact with us, so that we can coordinate tasks and features.
+- Coding conventions and the rules for each package are in [`AGENTS.md`](AGENTS.md).
+- Feature specifications live in [`openspec/`](openspec), managed with [OpenSpec](https://github.com/Fission-AI/OpenSpec).
 
 ## Report a bug
 
-Bugs, Issues and Feature requests can be added as issues here on Github. Please provide as much information as possible, including steps to reproduce the issue.
+Bugs and feature requests can be filed as [issues on GitHub](https://github.com/teikei/teikei/issues). Please include as much information as possible, including steps to reproduce the problem.
 
 ## Authors & contributors
 
