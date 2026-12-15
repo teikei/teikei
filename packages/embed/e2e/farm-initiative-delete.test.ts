@@ -180,7 +180,7 @@ test('deleting a farm with depots states the detach consequence and removes it f
 	const dialog = page.getByTestId('confirm-dialog');
 	await expect(dialog).toBeVisible({ timeout: 15000 });
 	await expect(dialog).toContainText('Owned Farm');
-	await expect(dialog).toContainText('Verbundene Abholorte werden vom Hof getrennt');
+	await expect(dialog).toContainText('Verbundene Abholstellen werden vom Hof getrennt');
 
 	const fetchesBefore = api.getAllEntriesFetches();
 	await page.getByTestId('confirm-dialog-confirm').click();
@@ -261,7 +261,7 @@ test('deleting an initiative removes it from my-entries with success feedback', 
 	await expect(dialog).toBeVisible({ timeout: 15000 });
 	await expect(dialog).toContainText('Owned Initiative');
 	// No depot consequence copy for initiatives.
-	await expect(dialog).not.toContainText('Abholorte');
+	await expect(dialog).not.toContainText('Abholstellen');
 	await page.getByTestId('confirm-dialog-confirm').click();
 
 	await expect(

@@ -198,7 +198,7 @@ test('create depot from my-entries returns to my-entries with success and associ
 	expect(page.url()).not.toContain('depotAction');
 	const createdToast = page
 		.locator('[data-sonner-toast]')
-		.filter({ hasText: 'Depot wurde gespeichert.' });
+		.filter({ hasText: 'Abholstelle wurde gespeichert.' });
 	await expect(createdToast).toBeVisible({ timeout: 15000 });
 	await createdToast.locator('[data-button]').click();
 
@@ -276,7 +276,7 @@ test('edit and delete depot in my-entries keep management context and show succe
 	await expect.poll(() => page.url(), { timeout: 15000 }).toContain('#/myentries');
 	expect(page.url()).not.toContain('depotAction');
 	await expect(
-		page.locator('[data-sonner-toast]').filter({ hasText: 'Depot wurde aktualisiert.' })
+		page.locator('[data-sonner-toast]').filter({ hasText: 'Abholstelle wurde aktualisiert.' })
 	).toBeVisible({ timeout: 15000 });
 	await expect(page.getByText('Owned Depot Updated')).toBeVisible({ timeout: 15000 });
 
@@ -290,7 +290,7 @@ test('edit and delete depot in my-entries keep management context and show succe
 	await expect.poll(() => page.url(), { timeout: 15000 }).toContain('#/myentries');
 	expect(page.url()).not.toContain('depotAction');
 	await expect(
-		page.locator('[data-sonner-toast]').filter({ hasText: 'Depot wurde gelöscht.' })
+		page.locator('[data-sonner-toast]').filter({ hasText: 'Abholstelle wurde gelöscht.' })
 	).toBeVisible({ timeout: 15000 });
 	await expect(page.getByText(depotState.getOwnedDepotName())).toBeHidden();
 });
@@ -335,6 +335,6 @@ test('editing a depot with a foreign farm connection pre-enables the checkbox, s
 	await page.getByTestId('depot-editor-save').click();
 
 	await expect(
-		page.locator('[data-sonner-toast]').filter({ hasText: 'Depot wurde aktualisiert.' })
+		page.locator('[data-sonner-toast]').filter({ hasText: 'Abholstelle wurde aktualisiert.' })
 	).toBeVisible({ timeout: 15000 });
 });

@@ -162,7 +162,7 @@ test('add pickup location from the owned farm profile creates a pre-associated d
 
 	await expect.poll(() => page.url(), { timeout: 15000 }).toContain('#/farms/farm-owned');
 	await expect(
-		page.locator('[data-sonner-toast]').filter({ hasText: 'Depot wurde gespeichert.' })
+		page.locator('[data-sonner-toast]').filter({ hasText: 'Abholstelle wurde gespeichert.' })
 	).toBeVisible({ timeout: 15000 });
 	await expect(page.getByTestId('depot-card').filter({ hasText: 'Profile Depot' })).toBeVisible({
 		timeout: 15000
@@ -232,7 +232,7 @@ test('farm profile gates depot edit/delete to owned depots and deletes from the 
 	await page.getByTestId('confirm-dialog-confirm').click();
 
 	await expect(
-		page.locator('[data-sonner-toast]').filter({ hasText: 'Depot wurde gelöscht.' })
+		page.locator('[data-sonner-toast]').filter({ hasText: 'Abholstelle wurde gelöscht.' })
 	).toBeVisible({ timeout: 15000 });
 	await expect(ownedCard).toBeHidden({ timeout: 15000 });
 	await expect(foreignCard).toBeVisible();
