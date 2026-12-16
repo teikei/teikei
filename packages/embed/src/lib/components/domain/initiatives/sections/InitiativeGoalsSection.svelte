@@ -40,7 +40,7 @@
 </script>
 
 {#if mode === 'edit'}
-	<ProfileSection testId="profile-section-goals" title={m.editor_section_goals()}>
+	<ProfileSection card testId="profile-section-goals" title={m.editor_section_goals()}>
 		<Field.Set>
 			<Field.Legend variant="label" class="sr-only">{m.editor_section_goals()}</Field.Legend>
 			<Field.Group class="gap-2">
@@ -48,6 +48,7 @@
 					<Field.Field orientation="horizontal">
 						<Checkbox
 							id={`goal-${goal.id}`}
+							class="bg-background"
 							checked={$formData.goals.includes(String(goal.id))}
 							onCheckedChange={(checked) => handleGoalToggle(String(goal.id), checked === true)}
 						/>

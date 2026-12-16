@@ -59,15 +59,15 @@
 				onValueChange={(value) => ($formData.acceptsNewMembers = value as AcceptsNewMembers)}
 			>
 				<Field.Field orientation="horizontal">
-					<RadioGroup.Item value="yes" id="accepts-yes" />
+					<RadioGroup.Item value="yes" id="accepts-yes" class="bg-background" />
 					<Field.Label for="accepts-yes" class="font-normal">{m.editor_accepts_yes()}</Field.Label>
 				</Field.Field>
 				<Field.Field orientation="horizontal">
-					<RadioGroup.Item value="no" id="accepts-no" />
+					<RadioGroup.Item value="no" id="accepts-no" class="bg-background" />
 					<Field.Label for="accepts-no" class="font-normal">{m.editor_accepts_no()}</Field.Label>
 				</Field.Field>
 				<Field.Field orientation="horizontal">
-					<RadioGroup.Item value="waitlist" id="accepts-waitlist" />
+					<RadioGroup.Item value="waitlist" id="accepts-waitlist" class="bg-background" />
 					<Field.Label for="accepts-waitlist" class="font-normal">
 						{m.editor_accepts_waitlist()}
 					</Field.Label>

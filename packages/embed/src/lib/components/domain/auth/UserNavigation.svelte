@@ -33,7 +33,8 @@
 	{#if config.externalHelpUrl}
 		<AppButton
 			variant="outline"
-			class="shadow-md"
+			shape="pill"
+			class="shadow-xl"
 			href={config.externalHelpUrl}
 			target="_blank"
 			rel="noopener noreferrer"
@@ -48,13 +49,13 @@
 		<DropdownMenu.Root>
 			<DropdownMenu.Trigger>
 				{#snippet child({ props })}
-					<AppButton variant="outline" class="shadow-md" {...props}>
+					<AppButton variant="outline" shape="pill" class="shadow-xl" {...props}>
 						{authStore.user?.name}
 						<ChevronDown class="size-4" />
 					</AppButton>
 				{/snippet}
 			</DropdownMenu.Trigger>
-			<DropdownMenu.Content align="end">
+			<DropdownMenu.Content align="end" class="rounded-lg">
 				<DropdownMenu.Item onclick={handleManageEntries}>
 					<List class="size-4" />
 					{m.nav_my_entries()}
@@ -76,7 +77,7 @@
 			</DropdownMenu.Content>
 		</DropdownMenu.Root>
 	{:else}
-		<AppButton variant="outline" class="shadow-md" href={routeBuilders.auth.signIn()}>
+		<AppButton variant="outline" shape="pill" class="shadow-xl" href={routeBuilders.auth.signIn()}>
 			{m.nav_edit_entries()}
 		</AppButton>
 	{/if}

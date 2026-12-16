@@ -123,7 +123,7 @@
 	<Sidebar.MenuItem data-testid="entry-item">
 		<Sidebar.MenuButton
 			size="lg"
-			class={cn('h-auto py-3 pr-12 lg:pr-34', indent && 'pl-6')}
+			class={cn('h-auto py-2 pr-12 lg:pr-34', indent && 'pl-6')}
 			data-testid="entry-row"
 			onclick={() => onEntryClick(feature)}
 		>

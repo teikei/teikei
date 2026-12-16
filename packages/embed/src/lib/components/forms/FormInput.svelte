@@ -24,6 +24,7 @@
 	import * as Field from '$lib/components/ui/field';
 	import { Input } from '$lib/components/ui/input';
 	import * as InputGroup from '$lib/components/ui/input-group';
+	import { cn } from '$lib/utils/tailwind';
 	import { translateErrors } from '$lib/utils/translate-error';
 	import * as m from '$lib/paraglide/messages.js';
 
@@ -35,6 +36,7 @@
 		error,
 		required = false,
 		labelExtra,
+		class: className,
 		...inputProps
 	}: FormInputProps = $props();
 
@@ -62,11 +64,12 @@
 		{@render fieldLabel()}
 	{/if}
 	{#if isPasswordField}
-		<InputGroup.Root>
+		<InputGroup.Root class="bg-background">
 			<InputGroup.Input
 				{id}
 				type={passwordVisible ? 'text' : 'password'}
 				bind:value
+				class={className}
 				aria-required={required || undefined}
 				aria-invalid={!!error || undefined}
 				{...inputProps}
@@ -92,6 +95,7 @@
 			{id}
 			{type}
 			bind:value
+			class={cn('bg-background', className)}
 			aria-required={required || undefined}
 			aria-invalid={!!error || undefined}
 			{...inputProps}

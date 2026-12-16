@@ -35,10 +35,10 @@
 <Field.Field data-invalid={!!error}>
 	<Field.Label for={id}>{label}</Field.Label>
 	<Select.Root type="single" bind:value>
-		<Select.Trigger {id}>
+		<Select.Trigger {id} class="bg-background">
 			{selectedLabel}
 		</Select.Trigger>
-		<Select.Content>
+		<Select.Content class="rounded-lg">
 			<Select.Group>
 				{#each options as option (option.value)}
 					<Select.Item value={option.value} label={option.label} />

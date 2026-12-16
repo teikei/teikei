@@ -89,12 +89,7 @@
 				{
 					name: 'Input',
 					variable: '--input',
-					usage: 'Input and form control fill'
-				},
-				{
-					name: 'Control Border',
-					variable: '--control-border',
-					usage: 'Resting boundary for inputs and outline/secondary buttons'
+					usage: 'Border for interactive controls (inputs, selects, checkboxes, outline buttons)'
 				},
 				{
 					name: 'Ring',
@@ -181,44 +176,18 @@
 			]
 		},
 		{
-			title: 'Product Chips',
-			description: 'Filled, category-coded chips for the farm food offer (plant / animal / other).',
-			tokens: [
-				{
-					name: 'Chip Food',
-					variable: '--chip-food',
-					usage: 'Products chip fill'
-				},
-				{
-					name: 'Chip Food Foreground',
-					variable: '--chip-food-foreground',
-					usage: 'Text on product chip'
-				}
-			]
-		},
-		{
-			title: 'Sidebar And Auth',
-			description: 'Application shell and authentication layout colors.',
+			title: 'Sidebar And Panels',
+			description: 'Tinted drawer and authentication panel surfaces.',
 			tokens: [
 				{
 					name: 'Sidebar',
 					variable: '--sidebar',
-					usage: 'Sidebar background'
+					usage: 'Sidebar and auth panel background'
 				},
 				{
 					name: 'Sidebar Foreground',
 					variable: '--sidebar-foreground',
 					usage: 'Sidebar text and icons'
-				},
-				{
-					name: 'Sidebar Primary',
-					variable: '--sidebar-primary',
-					usage: 'Sidebar primary actions'
-				},
-				{
-					name: 'Sidebar Primary Foreground',
-					variable: '--sidebar-primary-foreground',
-					usage: 'Text and icons on sidebar primary'
 				},
 				{
 					name: 'Sidebar Accent',
@@ -239,22 +208,22 @@
 					name: 'Sidebar Ring',
 					variable: '--sidebar-ring',
 					usage: 'Sidebar focus indicators'
-				},
-				{
-					name: 'Auth Panel',
-					variable: '--auth-panel',
-					usage: 'Authentication page panel'
 				}
 			]
 		},
 		{
-			title: 'Map And Chart',
-			description: 'Map rendering tokens and chart series colors.',
+			title: 'Map',
+			description: 'Map base, marker, network line, and popup tokens.',
 			tokens: [
 				{
 					name: 'Map Base',
 					variable: '--map-base',
-					usage: 'Base map color'
+					usage: 'Base map color (shared with --primary)'
+				},
+				{
+					name: 'Map Network Line',
+					variable: '--map-network-line',
+					usage: 'Farm-to-depot network lines and selected ring'
 				},
 				{
 					name: 'Map Place Primary',
@@ -264,42 +233,12 @@
 				{
 					name: 'Map Place Secondary',
 					variable: '--map-place-secondary',
-					usage: 'Secondary place markers'
-				},
-				{
-					name: 'Map Cluster Primary',
-					variable: '--map-cluster-primary',
-					usage: 'Cluster markers'
+					usage: 'Secondary place markers (depots)'
 				},
 				{
 					name: 'Map Popup',
 					variable: '--map-popup',
 					usage: 'Map popup surface'
-				},
-				{
-					name: 'Chart 1',
-					variable: '--chart-1',
-					usage: 'Chart series'
-				},
-				{
-					name: 'Chart 2',
-					variable: '--chart-2',
-					usage: 'Chart series'
-				},
-				{
-					name: 'Chart 3',
-					variable: '--chart-3',
-					usage: 'Chart series'
-				},
-				{
-					name: 'Chart 4',
-					variable: '--chart-4',
-					usage: 'Chart series'
-				},
-				{
-					name: 'Chart 5',
-					variable: '--chart-5',
-					usage: 'Chart series'
 				}
 			]
 		}

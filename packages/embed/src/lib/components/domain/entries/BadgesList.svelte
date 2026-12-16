@@ -51,7 +51,7 @@
 						title={badge.name}
 					/>
 				{:else}
-					<span class="rounded bg-muted px-2 py-1 text-xs">{badge.name}</span>
+					<span class="rounded-md bg-muted px-2 py-1 text-xs">{badge.name}</span>
 				{/if}
 			{/each}
 		</div>

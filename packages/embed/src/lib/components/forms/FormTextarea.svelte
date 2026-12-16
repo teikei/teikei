@@ -17,6 +17,7 @@
 <script lang="ts">
 	import * as Field from '$lib/components/ui/field';
 	import { Textarea } from '$lib/components/ui/textarea';
+	import { cn } from '$lib/utils/tailwind';
 	import { translateErrors } from '$lib/utils/translate-error';
 
 	let {
@@ -28,6 +29,7 @@
 		description,
 		labelExtra,
 		rows = 4,
+		class: className,
 		...textareaProps
 	}: FormTextareaProps = $props();
 
@@ -43,7 +45,14 @@
 	{:else}
 		<Field.Label for={id} class={hideLabel ? 'sr-only' : undefined}>{label}</Field.Label>
 	{/if}
-	<Textarea {id} bind:value {rows} aria-invalid={!!error || undefined} {...textareaProps} />
+	<Textarea
+		{id}
+		bind:value
+		{rows}
+		class={cn('bg-background', className)}
+		aria-invalid={!!error || undefined}
+		{...textareaProps}
+	/>
 	{#if description}
 		<Field.Description>{description}</Field.Description>
 	{/if}

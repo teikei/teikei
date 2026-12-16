@@ -300,6 +300,7 @@
 	<Sidebar.Footer class="border-t border-separator p-2">
 		<AppButton
 			type="button"
+			shape="pill"
 			class="w-full"
 			data-testid="entry-contact-toggle"
 			onclick={() => void goto(config.contactHref(properties.id))}

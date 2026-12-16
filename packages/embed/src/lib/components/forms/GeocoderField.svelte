@@ -224,7 +224,7 @@
 	<Field.Label for={id}
 		>{label}{#if required}<span aria-hidden="true"> *</span>{/if}</Field.Label
 	>
-	<InputGroup.Root>
+	<InputGroup.Root class="bg-background">
 		<InputGroup.Input
 			{id}
 			data-testid={testId}
@@ -249,7 +249,7 @@
 		{#if showSuggestions}
 			<div
 				data-testid={`${testId}-suggestions`}
-				class="absolute top-full right-0 left-0 z-[var(--z-map-overlay)] mt-1 overflow-hidden rounded-sm bg-popover text-popover-foreground shadow-lg ring-1 ring-foreground/5"
+				class="absolute top-full right-0 left-0 z-[var(--z-map-overlay)] mt-1 overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-lg ring-1 ring-foreground/5"
 			>
 				{#if isLoading}
 					<p class="px-3 py-2 text-sm text-muted-foreground">{m.editor_geocoder_loading()}</p>

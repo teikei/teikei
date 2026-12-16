@@ -94,7 +94,7 @@
 		bind:this={wrapperEl}
 		data-slot="multi-select"
 		class={cn(
-			'relative flex min-h-9 w-full flex-wrap items-center gap-1.5 rounded-lg border border-input bg-input/50 p-1.5 text-sm transition-[color,box-shadow,background-color]',
+			'relative flex min-h-9 w-full flex-wrap items-center gap-1.5 rounded-lg border border-input bg-background p-1.5 text-sm transition-[color,box-shadow,background-color]',
 			'focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30',
 			invalid &&
 				'border-destructive focus-within:border-destructive focus-within:ring-destructive/20',
@@ -132,7 +132,7 @@
 
 		{#if open}
 			<div
-				class="absolute top-full left-0 z-50 mt-1 w-full overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-lg ring-1 ring-foreground/5"
+				class="absolute top-full left-0 z-50 mt-1 w-full overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-lg ring-1 ring-foreground/5"
 			>
 				<Command.List class="max-h-56">
 					<Command.Empty>{emptyText}</Command.Empty>

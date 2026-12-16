@@ -18,11 +18,11 @@
 	let { status, message, ondismiss, ...restProps }: Props = $props();
 </script>
 
-<!-- Floats over the map, so it sits on the elevated card surface (shadow-md) and
+<!-- Floats over the map, so it sits on the elevated card surface (shadow-xl) and
      carries the status through the icon instead of a tinted border/fill. -->
 <Alert.Root
 	variant={status === 'error' ? 'destructive' : 'default'}
-	class={cn('py-4 shadow-md', status === 'success' && '*:[svg]:text-success')}
+	class={cn('py-4 shadow-xl', status === 'success' && '*:[svg]:text-success')}
 	{...restProps}
 >
 	{#if status === 'success'}

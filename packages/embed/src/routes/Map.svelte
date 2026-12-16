@@ -14,7 +14,7 @@
 	import '$lib/design/map-controls.css';
 	import { AccountTokenHandler, UserNavigation } from '$lib/components/domain/auth';
 	import MapSidebar from './MapSidebar.svelte';
-	import { EntryLayers, NetworkLayer, Popup } from '$lib/components/domain/map';
+	import { EntryLayers, MapLegend, NetworkLayer, Popup } from '$lib/components/domain/map';
 	import { networkSelection } from '$lib/stores/network-selection.svelte';
 	import { entryHoverKey } from '$lib/stores/hovered-entry.svelte';
 	import { MAP_SIDEBAR_WIDTH_PX, MAP_EDITOR_WIDTH_PX } from '$lib/config/layout';
@@ -551,6 +551,7 @@
 				/>
 			{/if}
 		</MapLibre>
+		<MapLegend />
 	{/if}
 </div>
 

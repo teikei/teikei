@@ -34,49 +34,25 @@
 			usage: 'Source value; client themes override this'
 		},
 		{
-			name: 'Small',
-			variable: '--radius-sm',
-			utility: 'rounded-sm',
-			usage: 'Reserved; unused today'
-		},
-		{
-			name: 'Medium',
+			name: 'Medium (Nested)',
 			variable: '--radius-md',
 			utility: 'rounded-md',
-			usage: 'Nested tier: list/entry rows, depot cards, dropdown/select/command items'
+			usage:
+				'Nested tier: profile & depot cards, list/entry rows, chips, badge tags, map popups, menu items'
 		},
 		{
-			name: 'Large',
+			name: 'Large (Controls & Popovers)',
 			variable: '--radius-lg',
 			utility: 'rounded-lg',
-			usage: 'Reserved; unused today'
-		},
-		{
-			name: 'Extra Large',
-			variable: '--radius-xl',
-			utility: 'rounded-xl',
 			usage:
-				'Control tier: buttons, inputs, textareas, selects, dropdown/select popovers, input-group'
+				'Control tier: in-panel buttons, inputs, textareas, selects, comboboxes, dropdown/search popovers'
 		},
 		{
-			name: '2XL',
-			variable: '--radius-2xl',
-			utility: 'rounded-2xl',
-			usage:
-				'Outside the two-tier system: sidebar floating/inset corners, alerts, skeletons, field-label'
-		},
-		{
-			name: '3XL',
-			variable: '--radius-3xl',
-			utility: 'rounded-3xl',
-			usage: 'Reserved; unused today'
-		},
-		{
-			name: '4XL',
+			name: '4XL (Map & Shell Containers)',
 			variable: '--radius-4xl',
 			utility: 'rounded-4xl',
 			usage:
-				'Container tier: cards, dialogs, sidebar shell, bottom sheet, search pill, map controls'
+				'Container tier: sidebar shell, bottom sheet (top corners), dialogs, standalone cards, MapLibre controls'
 		}
 	];
 

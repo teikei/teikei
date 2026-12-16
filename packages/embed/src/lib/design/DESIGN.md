@@ -20,17 +20,16 @@ Tokens live in two layers, both defined per theme in `theme-vars.css`:
   into:
   - shadcn-svelte tokens: `--background`, `--foreground`, `--card`, `--popover`, `--primary`,
     `--secondary`, `--muted`, `--accent`, `--destructive`, `--border`, `--input`, `--ring`,
-    `--chart-*`, `--sidebar*`.
-  - app tokens: `--success*`, `--warning`, `--overlay`, `--auth-panel`, `--separator`,
-    `--control-border`, `--chip-*`.
-  - map tokens: `--map-base`, `--map-place-*`, `--map-cluster-*`, `--map-marker-selected`,
-    `--map-network-line*`, `--map-popup*`, `--map-font-*`. They have no Tailwind utilities: the
-    map style reads them from TypeScript (`themes.ts` → `map-style.ts`), and `Popup.svelte`
-    uses `--map-popup*` directly in its scoped CSS.
+    `--sidebar*`.
+  - app tokens: `--success*`, `--warning`, `--overlay`, `--separator`.
+  - map tokens: `--map-base`, `--map-place-*`, `--map-network-line*`, `--map-popup*`,
+    `--map-font-*`. They have no Tailwind utilities: the map style reads them from TypeScript
+    (`themes.ts` → `map-style.ts`), and `Popup.svelte` uses `--map-popup*` directly in its scoped
+    CSS.
   - font tokens: `--font-family-body`, `--font-family-heading` (role names; any `--base-font-*` can back either).
   - `--radius`, the base for the derived `--radius-*` steps.
 
-Semantic tokens alias base **directly** (e.g. `--primary: var(--base-color-brand-600)`); there
+Semantic tokens alias base **directly** (e.g. `--primary: var(--base-color-map-base)`); there
 is no separate intermediate layer. `layout.css` re-exports them to Tailwind via `@theme inline`
 (e.g. `--color-primary: var(--primary)`), which generates utilities like `bg-primary`.
 
@@ -44,20 +43,20 @@ Avoid raw color values, `--base-*` tokens, and Tailwind default palette utilitie
 components. Add a layer-2 token first, then expose it through `src/routes/layout.css` if it
 needs a Tailwind utility.
 
-## Color Direction (Track C decisions)
+## Color Direction
 
-Decided once during the F14 consistency pass (see `openspec/changes/archive/2026-08-30-map-next-parity-ux/design-direction.md`):
-
-- **`--primary` is the deep, calm brand green** (`--base-color-brand-600`, ≈ `#2c5e51`), not the
-  saturated grass green. The grass green (`--base-color-green-600`) stays reserved for
-  `--success` so status feedback reads distinctly from brand chrome.
-- **The drawer panel is cream paper**: `--sidebar` and `--auth-panel` use
-  `--base-color-cream-100` (warm off-white ≈ `#edf0eb`), so white `--card` surfaces read as
-  elevated on paper. `--background` stays white (it is only visible behind the map canvas).
+- **`--primary` and `--map-base` share the same deep brand teal** (`--base-color-map-base`, `#266050`),
+  keeping UI chrome and map canvas in one color family. Saturated grass green
+  (`--base-color-green-600`) stays reserved for `--success` status feedback.
+- **One sage-tinted neutral scale (`--base-color-neutral-*`, hue `168°`)**: replaces separate olive
+  and cream ramps so cards, inputs, borders, separators, and the tinted `--sidebar` panel share one
+  undertone with the teal map, and every text/icon surface uses a single crisp ink (`neutral-950`).
+- **Tinted drawer & auth panel**: `--sidebar` uses `--base-color-neutral-100` (≈ `#ecf1ef`), so
+  white `--card` surfaces read as elevated on it. `--background` stays white (visible behind the map
+  canvas).
 - **One green family, one peach family**: markers/clusters/network lines use the `--map-*`
-  peach/salmon tokens; no new hues in components
-  beyond the status colors.
-- Neutrals are olive-tinted (`--base-color-olive-*`), not cool grays.
+  peach/teal tokens; no new hues in components beyond the status colors (`--success`, `--warning`,
+  `--destructive`).
 
 ## Typography Direction
 
@@ -73,79 +72,51 @@ Decided once during the F14 consistency pass (see `openspec/changes/archive/2026
   (`--base-font-serif` remains only as a base value, used by `client-demo` headings); do not
   reintroduce `font-serif` on controls, labels, buttons, or list cards.
 
-## Control Hierarchy (border contrast)
+## Interactive Controls & Inputs
 
-Interactive controls read at two altitudes, distinguished by resting border contrast:
-
-- **Shell controls** (first-level chrome): navigation/save/outline+secondary buttons and the
-  region-filter select. They use the darker `--control-border` (`--base-color-olive-600`),
-  which keeps ≥3:1 contrast against both the cream `--sidebar` and white `--card` so the
-  primary chrome stays legible and distinct.
-- **Form controls** (second-level): inputs, textareas, form selects, checkboxes, radios,
-  input-groups. They use the softer `--input` border (`--base-color-olive-200`) over a faint
-  `bg-input/50` fill — a quieter, filled luma-style field that recedes below the shell.
-
-The region-filter select reuses the shared `ui/select` trigger but opts back into the full
-shell look inline (`RegionFilters.svelte`) — `border-control-border` **and** the generous
-`rounded-2xl` shell radius, matching the nav buttons — because it is shell chrome, not a form
-field. Keeping both signals aligned (strong border + generous round) is deliberate: a
-shell-strength border on a form-radius (`rounded-lg`) corner reads as a half-promoted "mixed
-signal" next to the fully-rounded nav buttons and search pill. When adding a control, default to
-the form (soft) look; only reach for the shell treatment for genuine first-level chrome, and
-take both the border and the radius together.
+All interactive controls — buttons, search bar, selects, text inputs, textareas, comboboxes,
+checkboxes, and radios — share a single accessible resting treatment: a crisp white surface
+(`bg-background`) with the unified `--input` border (`--base-color-neutral-500`, ≥3.6:1 against
+`--sidebar` and ≥4.1:1 against white `--card`). Hierarchy between shell chrome (navigation buttons,
+region selects, search pill) and form fields is carried by corner radius (`rounded-4xl` /
+`rounded-2xl` vs. `rounded-lg`), size, and typography rather than lowering input contrast.
 
 ## Row Emphasis (hover/highlight)
 
-`--sidebar-accent` is the fill for an emphasized entry row in the sidebar list. It is tuned
-against the cream `--sidebar` panel, **not** against white: the previous
-`--base-color-olive-100` was picked for a white surface and measures 1.08:1 on cream, which
-is imperceptible.
+`--sidebar-accent` is the fill for an emphasized entry row in the sidebar list, tuned against the
+tinted `--sidebar` panel rather than white:
 
-- `teikei`: `--base-color-cream-200` (same hue family as the cream panel) — **1.64:1**
-  against `--sidebar`.
-- `client-demo`: the existing `--base-color-mist-200` — **1.54:1** against `--sidebar`
-  (`--base-color-mist-50`).
-- Floor: a row-emphasis fill needs **≥1.15:1** against its panel to be visible as a state
-  change. `--sidebar-accent-foreground` must stay ≥4.5:1 on the fill (olive-900 on
-  cream-200 is 9.3:1; ink-900 on mist-200 is 12.2:1).
+- `teikei`: `--base-color-neutral-300` against `--base-color-neutral-100` — **1.43:1** fill step,
+  with `--sidebar-accent-foreground` (`neutral-950`) at **11.4:1**.
+- `client-demo`: `--base-color-mist-300` against `--base-color-mist-100`.
+- Floor: a row-emphasis fill needs **≥1.15:1** against its panel to be visible as a state change,
+  and `--sidebar-accent-foreground` must stay ≥4.5:1 on the fill.
 
 Ratios are WCAG relative-luminance figures computed from the oklch token values.
 
 ## Radius & Elevation
 
-Radius reinforces the same two altitudes (Tailwind utilities generated from `--radius`):
-container surfaces keep the large signature radius; shell buttons stay pill-soft; form controls
-step down to a calmer corner; anything nested inside a container steps down further. Adjacent
-tiers land on different utilities so a control never reads as flush with a list row or menu item
-sitting next to it.
+Radius follows a 3-tier split between floating map chrome, in-panel controls/popovers, and nested
+items (Tailwind utilities generated from `--radius`):
 
-| Tier            | Utility       | Used by                                                                                                                             |
-| --------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Container       | `rounded-4xl` | Cards, dialogs/sheets, the desktop sidebar shell, the bottom sheet (top corners), the search pill, MapLibre control group           |
-| Shell control   | `rounded-2xl` | Buttons (nav/save/outline/secondary/ghost), the region-filter select (`RegionFilters.svelte`)                                       |
-| Form control    | `rounded-lg`  | Inputs, textareas, select + input-group triggers (checkboxes/radios keep their small `rounded-[5px]`/`rounded-full` shapes)         |
-| Control popover | `rounded-xl`  | select/dropdown-menu content, search/geocoder suggestion popovers                                                                   |
-| Nested          | `rounded-md`  | List/entry rows, depot cards inside a farm profile, profile chips (products, goals, membership), dropdown-menu/select/command items |
+| Tier           | Utility                        | Used by                                                                                                                                                                                                                                                                                          |
+| -------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Map & shell    | `rounded-4xl` / `rounded-full` | Sidebar shell, bottom sheet (top corners), dialogs, standalone auth cards, MapLibre control group (`rounded-4xl`); floating map nav and sidebar footer CTA (`AppButton shape="pill"`), search pill, map legend, and circular `IconButton`s (`rounded-full`, concentric with the sidebar corners) |
+| Control & menu | `rounded-lg`                   | All in-panel buttons (`AppButton`), inputs, textareas, selects (including `RegionFilters`), comboboxes, dropdown/select/search popovers                                                                                                                                                          |
+| Nested         | `rounded-md`                   | Profile section cards, depot cards, list/entry rows, profile chips (`display/Chip`), badge tags, map popups, dropdown/select/command items                                                                                                                                                       |
 
-Besides shell controls, `rounded-2xl` is also used by vendored shadcn primitives that have not
-been migrated to a tier (sidebar floating/inset corners, alerts, accordion, skeletons,
-field-label); do not treat those as a precedent for new components.
-
-Buttons are never full pills — `rounded-2xl` is a soft corner, not `rounded-full`. Small chip-like
-elements (association/certification badges, `kbd` hints) are an intentional exception and use
-`rounded-full` since at their height any of the ladder's larger steps would round out to a pill
-anyway. **Profile chips** (`display/Chip`: farm product chips, initiative goal chips, the membership
-status) are the deliberate counter-example: they are filled and tinted (`--chip-*`,
-`--success-muted`, `--warning`, `--destructive`), so they share one look on the nested
-`rounded-md` tier and read as tags rather than status pills.
+Small exceptions keep their standard shapes (checkboxes `rounded-[5px]`, radios/avatars/sheet drag
+handle `rounded-full`). **Profile chips** (`display/Chip`: farm product chips, initiative goal
+chips, membership status) stay on the nested `rounded-md` tier so they read as tags rather than
+floating pills.
 
 Elevation (Tailwind `shadow-*`):
 
-| Level     | Utility     | Used by                                                          |
-| --------- | ----------- | ---------------------------------------------------------------- |
-| Resting   | `shadow-md` | Cards, sidebar shell, bottom sheet, user-nav pills, map controls |
-| Transient | `shadow-lg` | Dropdowns, select/command popovers                               |
-| Modal     | `shadow-xl` | Dialogs, sheets                                                  |
+| Level     | Utility     | Used by                                                                                                |
+| --------- | ----------- | ------------------------------------------------------------------------------------------------------ |
+| Nested    | `shadow-sm` | White cards nested inside the tinted sidebar (`ProfileSection`, depot cards)                           |
+| Transient | `shadow-lg` | Dropdowns, select/command/geocoder popovers                                                            |
+| Map/Modal | `shadow-xl` | Everything floating over the dark map (sidebar, bottom sheet, user nav, legend, zoom, banner), dialogs |
 
 MapLibre's native controls are aligned to the same tokens via scoped global CSS in
 `src/routes/Map.svelte` (they cannot take Tailwind classes).
@@ -180,9 +151,9 @@ Profile/editor vertical rhythm (read and edit mode share it by construction):
 - 4px inside text clusters (name → meta line)
 
 Section separators, the sticky save bar, and drawer header/footer borders use the `--separator`
-token (`divide-separator` / `border-separator`), a mid-tone neutral that stays readable on the
-cream `--sidebar` panel; `--border` (olive-200) remains the default for component borders on
-white surfaces.
+token (`divide-separator` / `border-separator`), a mid-tone neutral (`neutral-300`) that stays
+readable on the tinted `--sidebar` panel; `--border` (`neutral-200`) remains the default for
+component borders on white surfaces.
 
 ## Profile Sections (read/edit parity)
 

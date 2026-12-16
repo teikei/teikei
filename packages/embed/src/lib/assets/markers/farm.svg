@@ -1,6 +1,15 @@
-<svg width="80" height="50" viewBox="0 0 80 50" xmlns="http://www.w3.org/2000/svg">
-    <g fill="none" fill-rule="evenodd">
-        <path d="M21.15 0C6.233 0 .071 9.543.001 21.025L0 50h52V25h7.837V0H21.148z" fill="#FFA08C"/>
-        <path d="M66 50V26H53v24H38l.002-29.234C38.077 9.285 47.449 0 59 0c11.552 0 20.924 9.285 21 20.766V50H66z" fill="#FFC8AF"/>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+	<circle cx="18" cy="18" r="17.5" fill="#ffa08c" />
+	<g
+		transform="translate(5.4 5.4) scale(1.05)"
+		fill="none"
+		stroke="#fff8f4"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+	>
+		<path d="M5 11.5L12 5l7 6.5" stroke-width="1.8" />
+		<path d="M6.8 10.5V18a1 1 0 0 0 1 1h8.4a1 1 0 0 0 1-1v-7.5" stroke-width="1.65" />
+		<path d="M10.2 19v-4.2a1.8 1.8 0 0 1 3.6 0V19" stroke-width="1.65" />
+		<path d="M15.8 7.6V5.5h1.6v3.6" stroke-width="1.5" />
+	</g>
 </svg>

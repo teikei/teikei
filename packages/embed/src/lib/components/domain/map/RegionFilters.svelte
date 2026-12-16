@@ -49,15 +49,10 @@
 	<div class="flex min-w-0 flex-col gap-1">
 		<span class="px-1 text-xs text-muted-foreground">{m.map_sidebar_country_label()}</span>
 		<Select.Root type="single" value={selectedCountry} onValueChange={onCountrySelect}>
-			<!-- Shell-level control: keep the prominent --control-border and the generous
-			     shell radius (rounded-2xl), not the softer/less-rounded form defaults. -->
-			<Select.Trigger
-				id="country-browse-select"
-				class="w-full cursor-pointer rounded-2xl border-control-border"
-			>
+			<Select.Trigger id="country-browse-select" class="w-full cursor-pointer bg-background">
 				{selectedCountryLabel}
 			</Select.Trigger>
-			<Select.Content class="z-[var(--z-map-overlay)]">
+			<Select.Content class="z-[var(--z-map-overlay)] rounded-lg">
 				<Select.Group>
 					{#each countryOptions as option (option.value)}
 						<Select.Item value={option.value} label={option.label} />
@@ -74,15 +69,10 @@
 			onValueChange={(value) => onStateSelect?.(value === ALL_REGIONS_VALUE ? null : value)}
 			disabled={stateOptions.length === 0}
 		>
-			<!-- Shell-level control: keep the prominent --control-border and the generous
-			     shell radius (rounded-2xl), not the softer/less-rounded form defaults. -->
-			<Select.Trigger
-				id="region-browse-select"
-				class="w-full cursor-pointer rounded-2xl border-control-border"
-			>
+			<Select.Trigger id="region-browse-select" class="w-full cursor-pointer bg-background">
 				{selectedStateLabel}
 			</Select.Trigger>
-			<Select.Content class="z-[var(--z-map-overlay)]">
+			<Select.Content class="z-[var(--z-map-overlay)] rounded-lg">
 				<Select.Group>
 					<Select.Item value={ALL_REGIONS_VALUE} label={m.map_sidebar_all_regions()} />
 					{#each stateOptions as option (option.value)}
