@@ -1,7 +1,8 @@
 <script lang="ts">
+	import * as m from '$lib/paraglide/messages.js';
 	import type { EntryProperties } from '$lib/types/entries';
 	import { getPlaceIcon } from '$lib/utils/marker-icons';
-	import { translateCategory, translateType } from '$lib/utils/translations';
+	import { translateCategory, translateGoal, translateType } from '$lib/utils/translations';
 	import { cn } from '$lib/utils/tailwind';
 	import MembershipStatus from './MembershipStatus.svelte';
 
@@ -22,37 +23,50 @@
 
 	const address = $derived(formatAddress(entry));
 
-	// Membership status is a farm-only concept (colored dot + short label).
+	// Membership status is a farm-only concept.
 	const acceptsNewMembers = $derived(entry.type === 'Farm' ? entry.acceptsNewMembers : undefined);
 
-	// Distinct product categories, translated, for a compact one-line summary.
-	const productSummary = $derived.by(() => {
-		if (entry.type !== 'Farm') return '';
-		const categories: string[] = [];
-		for (const product of entry.products ?? []) {
-			const category = translateCategory(product.category);
-			if (!categories.includes(category)) categories.push(category);
+	// Compact third-line summary: product categories for farms, prefixed goals for initiatives.
+	const secondarySummary = $derived.by(() => {
+		if (entry.type === 'Farm') {
+			const categories: string[] = [];
+			for (const product of entry.products ?? []) {
+				const category = translateCategory(product.category);
+				if (!categories.includes(category)) categories.push(category);
+			}
+			return categories.join(', ');
 		}
-		return categories.join(', ');
+
+		if (entry.type === 'Initiative') {
+			const goals = (entry.goals ?? []).map((goal) => translateGoal(goal.name)).join(', ');
+			return goals ? `${m.editor_section_goals()}: ${goals}` : '';
+		}
+
+		return '';
 	});
 </script>
 
-<div class="flex w-full min-w-0 items-start gap-3 rounded-md transition-colors">
+<div
+	class={cn(
+		'flex w-full min-w-0 items-center gap-3 rounded-md transition-colors',
+		entry.type !== 'Depot' && 'min-h-20'
+	)}
+>
 	<div class="flex shrink-0 items-center justify-center">
 		<img class={cn(iconSize, 'object-contain')} src={icon} alt={typeLabel} />
 	</div>
-	<div class="flex min-w-0 flex-col gap-0.5">
-		<span class="truncate font-medium text-foreground">{entry.name}</span>
-		<div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-			{#if acceptsNewMembers}
-				<MembershipStatus {acceptsNewMembers} />
-			{/if}
-		</div>
+	<div class="flex min-w-0 flex-col">
+		<span class="truncate text-sm font-medium text-foreground">{entry.name}</span>
 		{#if address}
 			<span class="truncate text-sm text-muted-foreground">{address}</span>
 		{/if}
-		{#if productSummary}
-			<span class="truncate text-xs text-muted-foreground">{productSummary}</span>
+		{#if secondarySummary}
+			<span class="truncate text-xs text-muted-foreground">{secondarySummary}</span>
+		{/if}
+		{#if acceptsNewMembers}
+			<div class="mt-1 flex flex-wrap items-center gap-1">
+				<MembershipStatus {acceptsNewMembers} />
+			</div>
 		{/if}
 	</div>
 </div>

@@ -89,7 +89,7 @@
 				<Sidebar.MenuItem data-testid="entry-item">
 					<Sidebar.MenuButton
 						size="lg"
-						class="h-auto py-3 data-highlighted:bg-sidebar-accent"
+						class="h-auto py-2 data-highlighted:bg-sidebar-accent"
 						data-testid="entry-row"
 						data-entry-key={key}
 						data-highlighted={hoveredEntry.key === key ? '' : undefined}
