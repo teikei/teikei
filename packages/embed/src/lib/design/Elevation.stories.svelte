@@ -9,7 +9,7 @@
 			docs: {
 				description: {
 					component:
-						'Elevation is not tokenized separately — the app uses Tailwind\'s `shadow-*` scale, restricted to a three-step ladder so all floating chrome reads consistently (see DESIGN.md "Radius & Elevation"). MapLibre controls replicate `shadow-md` via scoped CSS in `Map.svelte`.'
+						'Elevation is not tokenized separately — the app uses Tailwind\'s `shadow-*` scale, restricted to a three-step ladder so surfaces read consistently (see DESIGN.md "Radius & Elevation"). MapLibre controls replicate `shadow-xl` via scoped CSS in `map-controls.css`.'
 				}
 			}
 		}
@@ -26,22 +26,23 @@
 
 	const elevationSteps: ElevationStep[] = [
 		{
-			name: 'Resting',
-			utility: 'shadow-md',
-			shadowClass: 'shadow-md',
-			usage: 'Cards, sidebar shell, bottom sheet, user-nav pills, map controls'
+			name: 'Nested',
+			utility: 'shadow-sm',
+			shadowClass: 'shadow-sm',
+			usage: 'White cards nested inside the tinted sidebar (profile sections, depot cards)'
 		},
 		{
 			name: 'Transient',
 			utility: 'shadow-lg',
 			shadowClass: 'shadow-lg',
-			usage: 'Dropdowns, select and command popovers'
+			usage: 'Dropdowns, select, geocoder, and command popovers'
 		},
 		{
-			name: 'Modal',
+			name: 'Map Chrome & Modals',
 			utility: 'shadow-xl',
 			shadowClass: 'shadow-xl',
-			usage: 'Dialogs and sheets'
+			usage:
+				'All surfaces floating over the map (sidebar, bottom sheet, user nav, legend, zoom controls, banner) and modals'
 		}
 	];
 </script>

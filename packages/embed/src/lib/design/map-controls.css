@@ -22,7 +22,7 @@
 
 /*
  * Align MapLibre's native controls with the app's floating chrome: card
- * surface, the rounded-4xl radius step, and the resting shadow-md elevation
+ * surface, the rounded-4xl radius step, and the shadow-xl map-chrome elevation
  * (see DESIGN.md "Radius & Elevation"). Values reference the same semantic
  * tokens the Tailwind utilities are generated from.
  */
@@ -31,10 +31,10 @@
 	border-radius: calc(var(--radius) * 2.6); /* = rounded-4xl */
 	border: 1px solid var(--border);
 	background: var(--card);
-	/* = shadow-md, on the foreground token like the popup card */
+	/* = shadow-xl, matching all floating map chrome */
 	box-shadow:
-		0 4px 6px -1px color-mix(in srgb, var(--foreground) 10%, transparent),
-		0 2px 4px -2px color-mix(in srgb, var(--foreground) 10%, transparent);
+		0 20px 25px -5px color-mix(in srgb, var(--foreground) 10%, transparent),
+		0 8px 10px -6px color-mix(in srgb, var(--foreground) 10%, transparent);
 }
 
 .maplibregl-ctrl-group button {

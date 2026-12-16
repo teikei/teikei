@@ -125,7 +125,7 @@
 	data-snap={snap}
 	data-testid={testId}
 	class={cn(
-		'bottom-sheet fixed inset-x-0 bottom-0 flex flex-col overflow-hidden rounded-t-4xl border border-sidebar-border bg-sidebar shadow-md',
+		'bottom-sheet fixed inset-x-0 bottom-0 flex flex-col overflow-hidden rounded-t-4xl border border-sidebar-border bg-sidebar shadow-xl',
 		'z-[var(--z-map-sidebar)]',
 		dragging ? 'select-none' : 'transition-[height] duration-200 ease-out',
 		className

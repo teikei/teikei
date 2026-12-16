@@ -110,7 +110,7 @@
 				variant="floating"
 				collapsible="none"
 				class={cn(
-					'w-full rounded-4xl border border-sidebar-border shadow-md transition-[height] duration-200 ease-in-out',
+					'w-full rounded-4xl border border-sidebar-border shadow-xl transition-[height] duration-200 ease-in-out',
 					rootHeightClass
 				)}
 			>

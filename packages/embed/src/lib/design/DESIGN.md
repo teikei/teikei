@@ -112,11 +112,11 @@ floating pills.
 
 Elevation (Tailwind `shadow-*`):
 
-| Level     | Utility     | Used by                                                          |
-| --------- | ----------- | ---------------------------------------------------------------- |
-| Resting   | `shadow-md` | Cards, sidebar shell, bottom sheet, user-nav pills, map controls |
-| Transient | `shadow-lg` | Dropdowns, select/command popovers                               |
-| Modal     | `shadow-xl` | Dialogs, sheets                                                  |
+| Level     | Utility     | Used by                                                                                                |
+| --------- | ----------- | ------------------------------------------------------------------------------------------------------ |
+| Nested    | `shadow-sm` | White cards nested inside the tinted sidebar (`ProfileSection`, depot cards)                           |
+| Transient | `shadow-lg` | Dropdowns, select/command/geocoder popovers                                                            |
+| Map/Modal | `shadow-xl` | Everything floating over the dark map (sidebar, bottom sheet, user nav, legend, zoom, banner), dialogs |
 
 MapLibre's native controls are aligned to the same tokens via scoped global CSS in
 `src/routes/Map.svelte` (they cannot take Tailwind classes).
