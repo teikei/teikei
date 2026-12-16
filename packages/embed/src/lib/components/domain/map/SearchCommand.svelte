@@ -102,7 +102,7 @@
 		<Command.List
 			data-testid="search-suggestions"
 			class={cn(
-				'absolute top-full right-0 left-0 z-[var(--z-map-overlay)] mt-1',
+				'absolute top-full right-0 left-0 z-[var(--z-map-overlay)] mt-1 max-h-[min(60vh,24rem)]',
 				'rounded-xl border border-input bg-background shadow-md'
 			)}
 		>

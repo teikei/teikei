@@ -1,4 +1,5 @@
 import { render } from 'vitest-browser-svelte';
+import { page } from 'vitest/browser';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { EntryFeatureCollection, MainEntryFeature } from '$lib/types/entries';
 
@@ -445,7 +446,7 @@ describe('MapSidebar', () => {
 			.poll(() => document.querySelectorAll('[data-testid="entry-item"]').length)
 			.toBe(200);
 		expect(document.querySelector('[data-testid="entries-cap-indicator"]')?.textContent).toContain(
-			'250 Einträge · 200 angezeigt'
+			'250 Einträge im Kartenbereich · 200 angezeigt'
 		);
 	});
 
@@ -459,7 +460,11 @@ describe('MapSidebar', () => {
 			.poll(() => !!document.querySelector('[data-testid="entry-contact-form"]'))
 			.toBe(true);
 		expect(document.querySelectorAll('[data-testid="entry-contact-back"]').length).toBe(1);
-		expect(document.querySelectorAll('[data-testid="detail-search-back"]').length).toBe(0);
+		expect(
+			document
+				.querySelector('[data-testid="entry-contact-back"]')
+				?.parentElement?.querySelector('img')
+		).toBeTruthy();
 		// The only aria-labelled input in the sidebar is the search field.
 		expect(document.querySelectorAll('input[aria-label]').length).toBe(0);
 	});
@@ -486,17 +491,103 @@ describe('MapSidebar', () => {
 		expect(document.activeElement).toBe(messageField);
 	});
 
-	it('detail view keeps the slim search header alongside the profile actions', async () => {
+	it('detail view header has back, icon, title and actions but no search or close', async () => {
 		pageState.url = new URL('http://localhost/#/farms/farm-1');
 		pageState.data = { detailData: createFarmDetail('farm-1', 'Farm One') };
 
 		render(MapSidebar, { props: { entries: emptyEntries } });
 
 		await expect
-			.poll(() => !!document.querySelector('[data-testid="detail-search-back"]'))
+			.poll(() => !!document.querySelector('[data-testid="entry-detail-back"]'))
 			.toBe(true);
-		expect(document.querySelector('input[aria-label]')).toBeTruthy();
-		expect(document.querySelector('[data-testid="entry-detail-close"]')).toBeTruthy();
+		const header = document.querySelector('[data-testid="entry-detail-back"]')?.parentElement;
+		expect(header?.querySelector('h2')?.textContent).toContain('Farm One');
+		expect(header?.querySelector('img')).toBeTruthy();
+		expect(header?.querySelector('[data-testid="entry-detail-share"]')).toBeTruthy();
+		expect(document.querySelector('input[aria-label]')).toBeNull();
+		expect(document.querySelector('[data-testid="entry-detail-close"]')).toBeNull();
+	});
+
+	it('closeSelection leaves an open profile and returns to the map', async () => {
+		pageState.url = new URL('http://localhost/#/farms/farm-1');
+		pageState.data = { detailData: createFarmDetail('farm-1', 'Farm One') };
+		const onRestoreDetailView = vi.fn();
+
+		const view = render(MapSidebar, { props: { entries: emptyEntries, onRestoreDetailView } });
+
+		await expect
+			.poll(() => !!document.querySelector('[data-testid="entry-detail-back"]'))
+			.toBe(true);
+		gotoMock.mockClear();
+
+		expect(view.component.closeSelection()).toBe(true);
+		expect(onRestoreDetailView).toHaveBeenCalledOnce();
+		expect(gotoMock).toHaveBeenCalledWith('#/');
+	});
+
+	it('closeSelection is ignored on the list and in the contact view', async () => {
+		pageState.url = new URL('http://localhost/#/farms/farm-1/contact');
+		pageState.data = { contactData: createFarmDetail('farm-1', 'Farm One') };
+
+		const contact = render(MapSidebar, { props: { entries: emptyEntries } });
+		await expect
+			.poll(() => !!document.querySelector('[data-testid="entry-contact-form"]'))
+			.toBe(true);
+		gotoMock.mockClear();
+		expect(contact.component.closeSelection()).toBe(false);
+		contact.unmount();
+
+		pageState.url = new URL('http://localhost/#/');
+		pageState.data = {};
+		const list = render(MapSidebar, { props: { entries: emptyEntries } });
+		expect(list.component.closeSelection()).toBe(false);
+		expect(gotoMock).not.toHaveBeenCalled();
+	});
+
+	it('a failed profile load shows only a back button', async () => {
+		pageState.url = new URL('http://localhost/#/farms/missing');
+		pageState.data = { loadError: 'not-found' };
+
+		render(MapSidebar, { props: { entries: emptyEntries } });
+
+		await expect
+			.poll(() => !!document.querySelector('[data-testid="detail-error-state"]'))
+			.toBe(true);
+		expect(document.querySelectorAll('[data-testid="entry-detail-back"]').length).toBe(1);
+		expect(document.querySelector('input[aria-label]')).toBeNull();
+	});
+
+	it('focusSearch is a no-op while a profile is open', async () => {
+		pageState.url = new URL('http://localhost/#/farms/farm-1');
+		pageState.data = { detailData: createFarmDetail('farm-1', 'Farm One') };
+
+		const view = render(MapSidebar, { props: { entries: emptyEntries } });
+
+		await expect
+			.poll(() => document.querySelector('[data-testid="entry-detail-back"]'))
+			.toBeTruthy();
+		const back = document.querySelector('[data-testid="entry-detail-back"]') as HTMLElement;
+		back.focus();
+
+		view.component.focusSearch();
+		await new Promise((resolve) => requestAnimationFrame(resolve));
+
+		expect(document.activeElement).toBe(back);
+		expect(gotoMock).not.toHaveBeenCalledWith('#/');
+	});
+
+	it('closeSelection is ignored in the editor', async () => {
+		pageState.url = new URL('http://localhost/#/farms/new');
+		pageState.data = {
+			editorData: { mode: 'create', entryType: 'Farm', products: [], goals: [], badges: [] }
+		};
+
+		const view = render(MapSidebar, { props: { entries: emptyEntries } });
+
+		await expect.poll(() => !!document.querySelector('[data-testid="entry-editor"]')).toBe(true);
+		gotoMock.mockClear();
+		expect(view.component.closeSelection()).toBe(false);
+		expect(gotoMock).not.toHaveBeenCalled();
 	});
 
 	it('exposes accessible labels for key sidebar controls', async () => {
@@ -521,5 +612,48 @@ describe('MapSidebar', () => {
 
 		const searchInput = document.querySelector('input[aria-label]');
 		expect(searchInput?.getAttribute('aria-label')).toBeTruthy();
+	});
+
+	it('places the scope switch below the search row', async () => {
+		pageState.url = new URL('http://localhost/#/');
+		pageState.data = {};
+
+		render(MapSidebar, { props: { entries: emptyEntries } });
+
+		await expect
+			.poll(() => !!document.querySelector('[data-testid="scope-all-entries"]'))
+			.toBe(true);
+		const searchInput = document.querySelector('input[aria-label]');
+		const scopeButton = document.querySelector('[data-testid="scope-all-entries"]');
+		if (!searchInput || !scopeButton) {
+			throw new Error('Expected the search input and the scope switch');
+		}
+		expect(
+			searchInput.compareDocumentPosition(scopeButton) & Node.DOCUMENT_POSITION_FOLLOWING
+		).toBeTruthy();
+	});
+
+	it('shows search suggestions in the collapsed desktop sidebar without expanding it', async () => {
+		await page.viewport(1280, 800);
+		pageState.url = new URL('http://localhost/#/');
+		pageState.data = {};
+
+		render(MapSidebar, {
+			props: {
+				entries: {
+					type: 'FeatureCollection',
+					features: [createFarmDetail('farm-1', 'Farm One')]
+				}
+			}
+		});
+
+		await expect.poll(() => !!document.querySelector('[data-testid="entries-list"]')).toBe(true);
+		await page.getByTestId('sidebar-collapse-toggle').click();
+		await expect.poll(() => !!document.querySelector('[data-testid="entries-list"]')).toBe(false);
+
+		await page.getByRole('combobox').fill('Zu');
+
+		await expect.element(page.getByTestId('search-suggestions')).toBeVisible();
+		expect(document.querySelector('[data-testid="entries-list"]')).toBeNull();
 	});
 });

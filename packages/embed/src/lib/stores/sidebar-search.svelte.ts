@@ -9,8 +9,6 @@ const { displayLocale } = config;
 
 export interface SidebarSearchSources {
 	isMyEntriesScope: () => boolean;
-	collapsed: () => boolean;
-	isMobile: () => boolean;
 }
 
 export interface SidebarSearch {
@@ -38,14 +36,11 @@ export function createSidebarSearch(sources: SidebarSearchSources): SidebarSearc
 	let isFocused = $state(false);
 	let latestRequestId = $state(0);
 
-	// On mobile the search input stays reachable at the peek snap (collapsed), and
-	// focusing it lifts the sheet to full (raiseToFull); keep the panel available
-	// there regardless of `collapsed`. Not focus-gated, so a tap on a suggestion
-	// (which blurs the input first) still lands.
+	// Not gated on the collapsed sidebar: the panel floats outside the compact
+	// card, so searching never forces the sidebar open. Not focus-gated either, so
+	// a tap on a suggestion (which blurs the input first) still lands.
 	const showSuggestions = $derived(
-		(!sources.collapsed() || sources.isMobile()) &&
-			!sources.isMyEntriesScope() &&
-			value.trim().length >= MIN_SEARCH_CHARS
+		!sources.isMyEntriesScope() && value.trim().length >= MIN_SEARCH_CHARS
 	);
 
 	async function loadSuggestions(query: string) {

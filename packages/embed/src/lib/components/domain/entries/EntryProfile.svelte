@@ -21,7 +21,8 @@
 		mode: 'read' | 'edit';
 		/** Whether the signed-in user owns this entry (Edit action, contact CTA). */
 		canEdit?: boolean;
-		onClose: () => void;
+		/** Leaves the read-mode profile; edit mode exits through the save bar. */
+		onBack?: () => void;
 		onEdit?: () => void;
 		onCancel?: () => void | Promise<void>;
 		onSaved?: (entry: MainEntryFeature) => void | Promise<void>;
@@ -36,7 +37,6 @@
 
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import XIcon from '@lucide/svelte/icons/x';
 	import LinkIcon from '@lucide/svelte/icons/link';
 	import ExternalLinkIcon from '@lucide/svelte/icons/external-link';
 	import { defaults, superForm } from 'sveltekit-superforms';
@@ -46,6 +46,7 @@
 	import { AppButton, IconButton } from '$lib/components/actions';
 	import { Paragraph } from '$lib/components/typography';
 	import { EditorAccountInfo, EditorSaveBar } from '$lib/components/forms';
+	import EntryHeader from './EntryHeader.svelte';
 	import IdentitySection from './sections/IdentitySection.svelte';
 	import DescriptionSection from './sections/DescriptionSection.svelte';
 	import { formatEntryAddress } from '$lib/utils/entry-format';
@@ -76,7 +77,7 @@
 		entry,
 		mode,
 		canEdit = false,
-		onClose,
+		onBack,
 		onEdit,
 		onCancel,
 		onSaved,
@@ -213,66 +214,54 @@
 	const title = $derived(isCreate ? config.createTitle : (properties?.name ?? config.editTitle));
 </script>
 
-<Sidebar.Header class="border-b border-separator p-2">
-	<div class="flex items-start justify-between gap-2">
-		<div class="flex min-w-0 flex-1 items-start gap-3">
-			<div class="shrink-0 text-muted-foreground">
-				<img class="size-9 object-contain" src={icon} alt={title} />
-			</div>
-			<div class="mt-1 flex min-w-0 flex-1 flex-col gap-1">
-				<!-- The entry name is the header heading in both modes (F4.2); the
-				     editable name field lives inside the Identity section. -->
-				<h2 class="text-lg leading-tight font-semibold text-foreground">{title}</h2>
-				{#if mode === 'read'}
-					{#if address}
-						<Paragraph size="small" muted data-testid="entry-detail-address">
-							{address}
-						</Paragraph>
-					{/if}
-					{#if websiteUrl}
-						<a
-							href={websiteUrl}
-							target="_blank"
-							rel="noopener noreferrer"
-							data-testid="entry-detail-website"
-							class="flex w-fit max-w-full items-center gap-1 text-sm text-primary hover:underline"
-						>
-							<span class="truncate">{websiteUrl}</span>
-							<ExternalLinkIcon class="size-3 shrink-0" />
-						</a>
-					{/if}
-					{@render headerMeta?.()}
-				{/if}
-			</div>
-		</div>
-		<!-- Edit mode keeps a single Cancel affordance in the sticky save bar (F4.3). -->
+<EntryHeader
+	{icon}
+	{title}
+	backLabel={m.nav_go_back()}
+	backTestId="entry-detail-back"
+	onBack={mode === 'read' ? onBack : undefined}
+>
+	{#snippet meta()}
 		{#if mode === 'read'}
-			<div class="flex shrink-0 items-center gap-1">
-				{#if canEdit && onEdit}
-					<AppButton variant="outline" data-testid="entry-detail-edit" onclick={onEdit}>
-						{m.map_sidebar_action_edit()}
-					</AppButton>
-				{/if}
-				<IconButton
-					class="shrink-0"
-					data-testid="entry-detail-share"
-					label={m.entry_share_action()}
-					onclick={() => void handleShare()}
+			{#if address}
+				<Paragraph size="small" muted data-testid="entry-detail-address">
+					{address}
+				</Paragraph>
+			{/if}
+			{#if websiteUrl}
+				<a
+					href={websiteUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					data-testid="entry-detail-website"
+					class="flex w-fit max-w-full items-center gap-1 text-sm text-primary hover:underline"
 				>
-					<LinkIcon />
-				</IconButton>
-				<IconButton
-					class="shrink-0"
-					data-testid="entry-detail-close"
-					label={m.map_token_feedback_dismiss()}
-					onclick={onClose}
-				>
-					<XIcon />
-				</IconButton>
-			</div>
+					<span class="truncate">{websiteUrl}</span>
+					<ExternalLinkIcon class="size-3 shrink-0" />
+				</a>
+			{/if}
+			{@render headerMeta?.()}
 		{/if}
-	</div>
-</Sidebar.Header>
+	{/snippet}
+	<!-- Edit mode keeps a single Cancel affordance in the sticky save bar (F4.3). -->
+	{#snippet actions()}
+		{#if mode === 'read'}
+			{#if canEdit && onEdit}
+				<AppButton variant="outline" data-testid="entry-detail-edit" onclick={onEdit}>
+					{m.map_sidebar_action_edit()}
+				</AppButton>
+			{/if}
+			<IconButton
+				class="shrink-0"
+				data-testid="entry-detail-share"
+				label={m.entry_share_action()}
+				onclick={() => void handleShare()}
+			>
+				<LinkIcon />
+			</IconButton>
+		{/if}
+	{/snippet}
+</EntryHeader>
 
 <SidebarScrollArea>
 	{#if mode === 'edit'}

@@ -33,7 +33,7 @@
 <Story name="Farm" asChild>
 	<div class="relative h-screen bg-muted">
 		<SidebarShell mode="detail">
-			<FarmProfile entry={storyFarmFeature} mode="read" onClose={noop} />
+			<FarmProfile entry={storyFarmFeature} mode="read" onBack={noop} />
 		</SidebarShell>
 	</div>
 </Story>
@@ -46,7 +46,7 @@
 				mode="read"
 				canEdit
 				ownedDepotIds={new Set([String(storyDepotFeature.properties.id)])}
-				onClose={noop}
+				onBack={noop}
 				onEdit={noop}
 				onAddDepot={noop}
 			/>
@@ -57,7 +57,7 @@
 <Story name="Initiative" asChild>
 	<div class="relative h-screen bg-muted">
 		<SidebarShell mode="detail">
-			<InitiativeProfile entry={storyInitiativeFeature} mode="read" onClose={noop} />
+			<InitiativeProfile entry={storyInitiativeFeature} mode="read" onBack={noop} />
 		</SidebarShell>
 	</div>
 </Story>

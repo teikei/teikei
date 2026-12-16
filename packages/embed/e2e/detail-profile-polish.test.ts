@@ -144,12 +144,72 @@ test('back from a detail view restores the previous list scroll position', async
 	// Open a detail (last, currently-visible row so Playwright doesn't re-scroll).
 	await page.getByTestId('entry-row').last().click();
 	await expect.poll(() => page.url(), { timeout: 15000 }).toMatch(/#\/farms\/farm-\d+/);
-	await expect(page.getByTestId('detail-search-back')).toBeVisible({ timeout: 15000 });
+	await expect(page.getByTestId('entry-detail-back')).toBeVisible({ timeout: 15000 });
 
 	// Back restores the list and its scroll position (not a reset to the top).
-	await page.getByTestId('detail-search-back').click();
+	await page.getByTestId('entry-detail-back').click();
 	await expect(page.getByTestId('entry-row').first()).toBeVisible({ timeout: 15000 });
 	await expect
 		.poll(async () => list.evaluate((el) => el.scrollTop), { timeout: 15000 })
 		.toBeGreaterThan(scrolledTo - 30);
+});
+
+test('Escape on a profile opened from the list returns to the list', async ({ page }) => {
+	await page.route(/\/entries(?:\/)?(?:\?.*)?$/, (route) =>
+		fulfillJson(route, {
+			type: 'FeatureCollection',
+			features: [farmMarker('farm-a', 'Farm A', CENTER)]
+		})
+	);
+	await mockFarmDetail(page, richFarmDetail);
+
+	await page.goto('/#/');
+	// Clicking the row unmounts it, so focus falls back to <body>: Escape must
+	// still reach the app.
+	await page.getByTestId('entry-row').first().click();
+	await expect(page.getByTestId('entry-detail-back')).toBeVisible({ timeout: 15000 });
+
+	await page.keyboard.press('Escape');
+
+	await expect.poll(() => page.url(), { timeout: 15000 }).not.toContain('#/farms/');
+	await expect(page.getByTestId('entry-row').first()).toBeVisible({ timeout: 15000 });
+});
+
+test('Escape in the list search only closes the suggestions', async ({ page }) => {
+	await page.route(/\/entries(?:\/)?(?:\?.*)?$/, (route) =>
+		fulfillJson(route, {
+			type: 'FeatureCollection',
+			features: [farmMarker('farm-a', 'Farm A', CENTER)]
+		})
+	);
+	await page.route(/\/autocomplete(?:\/)?(?:\?.*)?$/, (route) =>
+		fulfillJson(route, [{ id: 'farm-a', title: 'Farm A', type: 'farm' }])
+	);
+
+	await page.goto('/#/');
+	const search = page.getByPlaceholder(/Search|Suchen|Rechercher/);
+	await search.fill('Farm');
+	await expect(page.getByTestId('search-suggestions')).toBeVisible({ timeout: 15000 });
+
+	await search.press('Escape');
+
+	await expect(page.getByTestId('search-suggestions')).toBeHidden();
+	await expect(search).toHaveValue('Farm');
+	await expect(page.getByTestId('entry-row').first()).toBeVisible();
+});
+
+test('Escape in the contact form keeps the task open', async ({ page }) => {
+	await page.route(/\/entries(?:\/)?(?:\?.*)?$/, (route) =>
+		fulfillJson(route, { type: 'FeatureCollection', features: [] })
+	);
+	await mockFarmDetail(page, richFarmDetail);
+
+	await page.goto('/#/farms/farm-a/contact');
+	await expect(page.getByTestId('entry-contact-form')).toBeVisible({ timeout: 15000 });
+	await page.getByTestId('entry-contact-back').focus();
+
+	await page.keyboard.press('Escape');
+
+	await expect(page.getByTestId('entry-contact-form')).toBeVisible();
+	expect(page.url()).toContain('#/farms/farm-a/contact');
 });

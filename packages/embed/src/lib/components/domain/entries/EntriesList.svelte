@@ -30,7 +30,7 @@
 	function formatCountLabel(): string {
 		return hasCappedEntries
 			? m.map_sidebar_entries_capped({ total: totalCount, shown: features.length })
-			: m.map_sidebar_entries_count({ count: totalCount });
+			: m.map_sidebar_entries_in_view({ count: totalCount });
 	}
 
 	const countLabel = $derived(formatCountLabel());

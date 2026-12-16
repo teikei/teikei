@@ -49,24 +49,6 @@
 </script>
 
 <Sidebar.Header>
-	{#if isUserAuthenticated}
-		<div class="mb-2 grid grid-cols-2 gap-2" data-testid="scope-switch">
-			<AppButton
-				variant={isMyEntriesScope ? 'outline' : 'default'}
-				onclick={onOpenAllEntriesScope}
-				data-testid="scope-all-entries"
-			>
-				{m.map_sidebar_scope_all_entries()}
-			</AppButton>
-			<AppButton
-				variant={isMyEntriesScope ? 'default' : 'outline'}
-				onclick={onOpenMyEntriesScope}
-				data-testid="scope-my-entries"
-			>
-				{m.map_sidebar_scope_my_entries()}
-			</AppButton>
-		</div>
-	{/if}
 	<div class="flex items-center gap-2">
 		<IconButton
 			class="shrink-0 max-md:size-11"
@@ -89,6 +71,24 @@
 			disabled={isMyEntriesScope}
 		/>
 	</div>
+	{#if isUserAuthenticated}
+		<div class="mt-2 grid grid-cols-2 gap-2" data-testid="scope-switch">
+			<AppButton
+				variant={isMyEntriesScope ? 'outline' : 'default'}
+				onclick={onOpenAllEntriesScope}
+				data-testid="scope-all-entries"
+			>
+				{m.map_sidebar_scope_all_entries()}
+			</AppButton>
+			<AppButton
+				variant={isMyEntriesScope ? 'default' : 'outline'}
+				onclick={onOpenMyEntriesScope}
+				data-testid="scope-my-entries"
+			>
+				{m.map_sidebar_scope_my_entries()}
+			</AppButton>
+		</div>
+	{/if}
 	{#if !collapsed && !isMyEntriesScope}
 		<RegionFilters
 			{countryOptions}

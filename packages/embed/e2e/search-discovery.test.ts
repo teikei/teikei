@@ -1,7 +1,7 @@
 import { expect, test, type Route } from '@playwright/test';
 
 function entriesCountLabel(count: number): RegExp {
-	return new RegExp(`^${count} (Entries|Einträge|Entrées)$`);
+	return new RegExp(`^${count} (Einträge im Kartenbereich|entrées dans la zone de la carte)$`);
 }
 
 async function fulfillJson(route: Route, body: unknown) {
@@ -188,6 +188,41 @@ test('grouped command search shows headings and a designed empty state', async (
 	await expect(page.getByTestId('search-empty')).toBeVisible({ timeout: 15000 });
 });
 
+test('collapsed desktop sidebar shows search suggestions over the map', async ({ page }) => {
+	await page.setViewportSize({ width: 1280, height: 800 });
+	await page.route(/\/autocomplete(?:\/)?(?:\?.*)?$/, async (route) => {
+		const body = route.request().postDataJSON() as { text?: string };
+		if (body?.text?.toLowerCase().includes('farm')) {
+			await fulfillJson(route, [{ id: 'farm-main', title: 'Farm Main', type: 'farm' }]);
+			return;
+		}
+		await fulfillJson(route, []);
+	});
+	await page.route(/\/farms\/farm-main(?:\?.*)?$/, (route) =>
+		fulfillJson(route, farmDetailResponse('farm-main', 'Farm Main', [11.576124, 48.137154]))
+	);
+
+	await page.goto('/#/');
+	const countLabel = page.getByText(/Einträge im Kartenbereich|entrées dans la zone de la carte/);
+	await expect(countLabel).toBeVisible({ timeout: 15000 });
+	await page.getByTestId('sidebar-collapse-toggle').click();
+	await expect(countLabel).toBeHidden();
+
+	await page.getByPlaceholder(/Search|Suchen|Rechercher/).fill('Farm');
+	const suggestions = page.getByTestId('search-suggestions');
+	const option = suggestions.getByRole('option', { name: 'Farm Main' });
+	await expect(option).toBeVisible({ timeout: 15000 });
+	// Typing keeps the sidebar collapsed; the panel floats below the compact card.
+	await expect(countLabel).toBeHidden();
+	const shellBox = await page.getByTestId('map-sidebar-shell').boundingBox();
+	const optionBox = await option.boundingBox();
+	expect(shellBox && optionBox && optionBox.y > shellBox.y + shellBox.height).toBe(true);
+
+	await option.click({ noWaitAfter: true });
+	await expect.poll(() => page.url(), { timeout: 15000 }).toContain('#/farms/farm-main');
+	await expect(page.getByRole('heading', { name: 'Farm Main' })).toBeVisible({ timeout: 15000 });
+});
+
 test('slash shortcut focuses the drawer search', async ({ page }) => {
 	await page.route(/\/autocomplete(?:\/)?(?:\?.*)?$/, (route) => fulfillJson(route, []));
 
@@ -205,32 +240,14 @@ test('slash shortcut focuses the drawer search', async ({ page }) => {
 	await expect(search).toBeFocused({ timeout: 15000 });
 });
 
-test('searching from an open farm profile replaces it', async ({ page }) => {
-	await page.route(/\/autocomplete(?:\/)?(?:\?.*)?$/, async (route) => {
-		const body = route.request().postDataJSON() as { text?: string };
-		if (body?.text?.toLowerCase().includes('zur')) {
-			await fulfillJson(route, [{ id: 'farm-zurich', title: 'Farm Zurich', type: 'farm' }]);
-			return;
-		}
-		await fulfillJson(route, []);
-	});
+test('an open farm profile has no search field', async ({ page }) => {
 	await page.route(/\/farms\/farm-main(?:\?.*)?$/, (route) =>
 		fulfillJson(route, farmDetailResponse('farm-main', 'Farm Main', [11.576124, 48.137154]))
-	);
-	await page.route(/\/farms\/farm-zurich(?:\?.*)?$/, (route) =>
-		fulfillJson(route, farmDetailResponse('farm-zurich', 'Farm Zurich', [8.541694, 47.376887]))
 	);
 
 	await page.goto('/#/farms/farm-main');
 	await expect(page.getByRole('heading', { name: 'Farm Main' })).toBeVisible({ timeout: 15000 });
-	// The slim persistent header keeps a back button + search over the profile.
-	await expect(page.getByTestId('detail-search-back')).toBeVisible();
-
-	const search = page.getByPlaceholder(/Search|Suchen|Rechercher/);
-	await search.fill('Zur');
-	const suggestions = page.getByTestId('search-suggestions');
-	await suggestions.getByRole('option', { name: 'Farm Zurich' }).click({ noWaitAfter: true });
-
-	await expect.poll(() => page.url(), { timeout: 15000 }).toContain('#/farms/farm-zurich');
-	await expect(page.getByRole('heading', { name: 'Farm Zurich' })).toBeVisible({ timeout: 15000 });
+	await expect(page.getByTestId('entry-detail-back')).toBeVisible();
+	await expect(page.getByPlaceholder(/Search|Suchen|Rechercher/)).toHaveCount(0);
+	await expect(page.getByTestId('entry-detail-close')).toHaveCount(0);
 });
