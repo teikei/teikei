@@ -4,6 +4,23 @@
 }
 
 /*
+ * From tablet width up the sidebar floats beside the map, so the control stack
+ * can sit at half the map height. MapLibre gives each control a 10px top
+ * margin; dropping it on the first one keeps the stack itself centred while
+ * preserving the gap between controls.
+ */
+@media (min-width: 768px) {
+	.maplibregl-ctrl-top-right {
+		top: 50%;
+		transform: translateY(-50%);
+	}
+
+	.maplibregl-ctrl-top-right > .maplibregl-ctrl:first-child {
+		margin-top: 0;
+	}
+}
+
+/*
  * Align MapLibre's native controls with the app's floating chrome: card
  * surface, the rounded-4xl radius step, and the resting shadow-md elevation
  * (see DESIGN.md "Radius & Elevation"). Values reference the same semantic
@@ -34,6 +51,29 @@
 		width: 44px;
 		height: 44px;
 	}
+}
+
+/*
+ * Let the map show through instead of MapLibre's white attribution box. The
+ * map surface is dark in every theme, so the text uses the same light
+ * foreground as the map popup, with a map-coloured halo over labels and lines.
+ */
+.maplibregl-ctrl.maplibregl-ctrl-attrib,
+.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact,
+.maplibregl-ctrl.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button {
+	background-color: transparent;
+}
+
+.maplibregl-ctrl.maplibregl-ctrl-attrib,
+.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact,
+.maplibregl-ctrl.maplibregl-ctrl-attrib a {
+	color: var(--map-popup-foreground);
+	text-shadow: 0 0 3px var(--map-base);
+}
+
+/* MapLibre draws the info icon in black; flip it to match the light text. */
+.maplibregl-ctrl.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button {
+	filter: invert(1);
 }
 
 .maplibregl-ctrl-attrib {
