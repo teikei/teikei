@@ -40,7 +40,7 @@
 </script>
 
 {#if mode === 'edit'}
-	<ProfileSection testId="profile-section-goals" title={m.editor_section_goals()}>
+	<ProfileSection card testId="profile-section-goals" title={m.editor_section_goals()}>
 		<Field.Set>
 			<Field.Legend variant="label" class="sr-only">{m.editor_section_goals()}</Field.Legend>
 			<Field.Group class="gap-2">
