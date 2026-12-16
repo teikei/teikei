@@ -3,6 +3,7 @@ import EntriesList from './EntriesList.svelte';
 import EntryCard from './EntryCard.svelte';
 import EntryContactForm from './EntryContactForm.svelte';
 import EntryContactView from './EntryContactView.svelte';
+import EntryHeader from './EntryHeader.svelte';
 import EntryRowActions from './EntryRowActions.svelte';
 import MembershipStatus from './MembershipStatus.svelte';
 import MyEntriesCreateActions from './MyEntriesCreateActions.svelte';
@@ -21,6 +22,7 @@ export {
 	EntryCard,
 	EntryContactForm,
 	EntryContactView,
+	EntryHeader,
 	EntryRowActions,
 	MembershipStatus,
 	MyEntriesCreateActions,

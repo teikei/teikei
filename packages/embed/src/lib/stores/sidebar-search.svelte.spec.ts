@@ -53,16 +53,16 @@ function issueRequest(search: SidebarSearch, query: string): Deferred {
 
 describe('createSidebarSearch', () => {
 	let search: SidebarSearch;
+	let isMyEntriesScope = false;
 	let cleanup: () => void;
 
 	beforeEach(() => {
+		isMyEntriesScope = false;
 		vi.useFakeTimers();
 		getAutocompleteSuggestionsMock.mockReset().mockResolvedValue([]);
 		cleanup = $effect.root(() => {
 			search = createSidebarSearch({
-				isMyEntriesScope: () => false,
-				collapsed: () => false,
-				isMobile: () => false
+				isMyEntriesScope: () => isMyEntriesScope
 			});
 		});
 		flushSync();
@@ -132,5 +132,23 @@ describe('createSidebarSearch', () => {
 
 		expect(search.suggestions).toEqual([]);
 		expect(search.isLoading).toBe(false);
+	});
+
+	it('shows suggestions from the minimum query length, independent of the collapsed sidebar', () => {
+		search.value = 'a';
+		flushSync();
+		expect(search.showSuggestions).toBe(false);
+
+		search.value = 'ab';
+		flushSync();
+		expect(search.showSuggestions).toBe(true);
+	});
+
+	it('hides suggestions in my-entries scope', () => {
+		isMyEntriesScope = true;
+		search.value = 'abc';
+		flushSync();
+
+		expect(search.showSuggestions).toBe(false);
 	});
 });

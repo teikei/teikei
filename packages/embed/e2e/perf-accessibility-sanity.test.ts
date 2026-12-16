@@ -62,7 +62,7 @@ test('sidebar caps rendered rows for large all-entries lists and exposes cap ind
 	const listRows = page.getByTestId('entry-item');
 	await expect(listRows).toHaveCount(200, { timeout: 15000 });
 	await expect(page.getByTestId('entries-cap-indicator')).toHaveText(
-		'250 Einträge · 200 angezeigt'
+		'250 Einträge im Kartenbereich · 200 angezeigt'
 	);
 });
 
@@ -158,7 +158,7 @@ test('entries list is named by the visible count indicator when capped', async (
 
 	await expect(page.getByTestId('entry-item')).toHaveCount(200, { timeout: 15000 });
 	await expect(page.getByTestId('entries-list')).toHaveAccessibleName(
-		'250 Einträge · 200 angezeigt'
+		'250 Einträge im Kartenbereich · 200 angezeigt'
 	);
 });
 
@@ -167,7 +167,9 @@ test('entries list is named by the visible count indicator when uncapped', async
 	await page.goto('/#/');
 
 	await expect(page.getByTestId('entry-item')).toHaveCount(3, { timeout: 15000 });
-	await expect(page.getByTestId('entries-list')).toHaveAccessibleName('3 Einträge');
+	await expect(page.getByTestId('entries-list')).toHaveAccessibleName(
+		'3 Einträge im Kartenbereich'
+	);
 });
 
 // The count must be a single element whose text changes, never two swapped by an
@@ -179,7 +181,9 @@ test('the entry count is a live region that survives the capped/uncapped switch'
 	await page.goto('/#/');
 
 	const capped = page.getByTestId('entries-cap-indicator');
-	await expect(capped).toHaveText('250 Einträge · 200 angezeigt', { timeout: 15000 });
+	await expect(capped).toHaveText('250 Einträge im Kartenbereich · 200 angezeigt', {
+		timeout: 15000
+	});
 	await expect(capped).toHaveAttribute('aria-live', 'polite');
 	await capped.evaluate((el) => ((el as HTMLElement & { marked?: boolean }).marked = true));
 
@@ -191,7 +195,7 @@ test('the entry count is a live region that survives the capped/uncapped switch'
 	await expect(capped).toHaveCount(0, { timeout: 15000 });
 
 	const count = page.locator('[data-slot="sidebar-group-label"] [aria-live="polite"]');
-	await expect(count).toHaveText(/^\d+ Einträge$/);
+	await expect(count).toHaveText(/^\d+ Einträge im Kartenbereich$/);
 	const sameNode = await count.evaluate(
 		(el) => (el as HTMLElement & { marked?: boolean }).marked === true
 	);

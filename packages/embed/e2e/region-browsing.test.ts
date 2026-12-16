@@ -1,10 +1,11 @@
 import { expect, test, type Page, type Route } from '@playwright/test';
 
 function entriesCountLabel(count: number): RegExp {
-	return new RegExp(`^${count} (Entries|Einträge|Entrées)$`);
+	return new RegExp(`^${count} (Einträge im Kartenbereich|entrées dans la zone de la carte)$`);
 }
 
-const ANY_ENTRIES_COUNT_LABEL = /^\d+ (Entries|Einträge|Entrées)$/;
+const ANY_ENTRIES_COUNT_LABEL =
+	/^\d+ (Einträge im Kartenbereich|entrées dans la zone de la carte)$/;
 
 async function fulfillJson(route: Route, body: unknown) {
 	await route.fulfill({

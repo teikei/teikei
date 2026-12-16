@@ -13,7 +13,7 @@
 		editorData?: EntryEditorData;
 		/** Whether the signed-in user owns this initiative (Edit action). */
 		canEdit?: boolean;
-		onClose: () => void;
+		onBack?: () => void;
 		onEdit?: () => void;
 		onCancel?: () => void | Promise<void>;
 		onSaved?: (entry: MainEntryFeature) => void | Promise<void>;
@@ -24,7 +24,7 @@
 		mode,
 		editorData,
 		canEdit = false,
-		onClose,
+		onBack,
 		onEdit,
 		onCancel,
 		onSaved
@@ -42,7 +42,7 @@
 	{entry}
 	{mode}
 	{canEdit}
-	{onClose}
+	{onBack}
 	{onEdit}
 	{onCancel}
 	{onSaved}

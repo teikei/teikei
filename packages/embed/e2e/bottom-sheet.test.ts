@@ -139,7 +139,7 @@ test('detail sheet opens at half, expands to full, and peeks back to the map kee
 		await tapMarkerUntilDetail(page, '#/farms/farm-sheet');
 
 		// Detail opens at half height.
-		await expect(page.getByTestId('entry-detail-close')).toBeVisible({ timeout: 15000 });
+		await expect(page.getByTestId('entry-detail-back')).toBeVisible({ timeout: 15000 });
 		await expect.poll(() => shellHeight(page)).toBeGreaterThan(300);
 		await expect.poll(() => shellHeight(page)).toBeLessThan(620);
 
@@ -151,7 +151,7 @@ test('detail sheet opens at half, expands to full, and peeks back to the map kee
 		await dragHandleTo(page, 820);
 		await expect.poll(() => shellHeight(page)).toBeLessThan(210);
 		expect(page.url()).toContain('#/farms/farm-sheet');
-		await expect(page.getByTestId('entry-detail-close')).toBeVisible();
+		await expect(page.getByTestId('entry-detail-back')).toBeVisible();
 	} finally {
 		await context.close();
 	}
@@ -190,7 +190,7 @@ test('mobile focus lifts the selected entry into the upper half, above the sheet
 		// detail sheet and pans/focuses the entry (no flaky WebGL marker click).
 		await page.goto('/#/farms/farm-sheet');
 
-		await expect(page.getByTestId('entry-detail-close')).toBeVisible({ timeout: 15000 });
+		await expect(page.getByTestId('entry-detail-back')).toBeVisible({ timeout: 15000 });
 
 		// The entry popup should sit in the upper half of the viewport, clear of the
 		// half-height sheet at the bottom (rather than being pushed off-screen by the

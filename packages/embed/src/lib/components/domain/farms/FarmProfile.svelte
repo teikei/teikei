@@ -22,7 +22,7 @@
 		/** Whether the signed-in user owns this farm (Edit action + depot affordances). */
 		canEdit?: boolean;
 		ownedDepotIds?: ReadonlySet<string>;
-		onClose: () => void;
+		onBack?: () => void;
 		onEdit?: () => void;
 		onCancel?: () => void | Promise<void>;
 		onSaved?: (entry: MainEntryFeature) => void | Promise<void>;
@@ -40,7 +40,7 @@
 		editorData,
 		canEdit = false,
 		ownedDepotIds,
-		onClose,
+		onBack,
 		onEdit,
 		onCancel,
 		onSaved,
@@ -77,7 +77,7 @@
 	{entry}
 	{mode}
 	{canEdit}
-	{onClose}
+	{onBack}
 	{onEdit}
 	{onCancel}
 	{onSaved}

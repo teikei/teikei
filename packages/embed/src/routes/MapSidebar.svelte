@@ -14,6 +14,7 @@
 	import {
 		EntriesList,
 		EntryContactView,
+		EntryHeader,
 		MyEntriesCreateActions,
 		MyEntriesList,
 		ProfileSkeleton
@@ -21,7 +22,7 @@
 	import { DepotEditor } from '$lib/components/domain/depots';
 	import { FarmProfile } from '$lib/components/domain/farms';
 	import { InitiativeProfile } from '$lib/components/domain/initiatives';
-	import { MapSidebarHeader, SlimSearchHeader } from '$lib/components/domain/map';
+	import { MapSidebarHeader } from '$lib/components/domain/map';
 	import { networkSelection } from '$lib/stores/network-selection.svelte';
 	import { createEntrySelection } from '$lib/stores/entry-selection.svelte';
 	import { createSidebarCollapse } from '$lib/stores/sidebar-collapse.svelte';
@@ -124,9 +125,7 @@
 		onEntryClick: (feature, options) => onEntryClick?.(feature, options)
 	});
 	const search = createSidebarSearch({
-		isMyEntriesScope: () => scope.isMyEntriesScope,
-		collapsed: () => collapse.collapsed,
-		isMobile: () => isMobile.current
+		isMyEntriesScope: () => scope.isMyEntriesScope
 	});
 	const entryActions = createEntryActions({
 		ownedFarmIds: () => owned.farms,
@@ -148,11 +147,11 @@
 	}
 
 	// Expose search focusing for the app-root keyboard shortcut (`/` and ⌘K).
-	// Task levels deliberately hide the search, so this is a no-op there.
+	// Only the list level has a search, so this is a no-op everywhere else.
 	export function focusSearch() {
-		// No search surface on task levels, and the input is disabled in my-entries
-		// scope — focusing a disabled input is a silent no-op, so bail.
-		if (view.isTaskLevel || scope.isMyEntriesScope) {
+		// The input is disabled in my-entries scope — focusing a disabled input is
+		// a silent no-op, so bail.
+		if (view.isNonListMode || scope.isMyEntriesScope) {
 			return;
 		}
 		collapse.expand();
@@ -187,13 +186,22 @@
 		onDetailClose?.();
 	}
 
-	// "Back" (slim persistent header) returns to the list as it was: restore the
-	// pre-detail map viewport and the list scroll position, unlike the plain close
-	// (X) which leaves the map where the detail framed it (F12.3).
+	// Back returns to the list as it was: restore the pre-detail map viewport and
+	// the list scroll position (F12.3).
 	function handleDetailBack() {
 		selection.requestScrollRestore();
 		onRestoreDetailView?.();
 		handleCloseDetail();
+	}
+
+	// Escape on the app root leaves a profile (or its load error) like Back. Task
+	// levels ignore it so unsaved editor/contact input is never dropped.
+	export function closeSelection(): boolean {
+		if (view.shellMode !== 'detail') {
+			return false;
+		}
+		handleDetailBack();
+		return true;
 	}
 
 	// Back from the contact view (and a successful send) returns to the profile.
@@ -253,21 +261,15 @@
 	}
 </script>
 
-<!-- Slim persistent header keeps search reachable from an open profile; selecting
-     a result replaces the profile (handleSearchSuggestionSelect navigates). Task
-     levels — editors, creation forms, the contact form — render no search
-     (F10 focused-task rule; see "Sidebar navigation" in packages/embed/README.md). -->
-{#snippet detailSearchHeader()}
-	<SlimSearchHeader
-		bind:searchValue={() => search.value, (value) => (search.value = value)}
-		bind:searchInputEl={() => search.inputEl, (value) => (search.inputEl = value)}
-		suggestions={search.suggestions}
-		isLoading={search.isLoading}
-		showSearchSuggestions={search.showSuggestions}
+<!-- Profiles and task levels have no search (see "Sidebar navigation" in
+     packages/embed/README.md); a failed profile load keeps only the way back. -->
+{#snippet detailErrorHeader()}
+	<EntryHeader
+		backLabel={m.nav_go_back()}
+		backTestId="entry-detail-back"
 		onBack={handleDetailBack}
 	/>
 {/snippet}
-
 <SidebarShell
 	bind:collapsed={() => collapse.collapsed, (value) => (collapse.collapsed = value)}
 	mode={view.shellMode}
@@ -275,14 +277,14 @@
 	{#if view.isNavigatingToDataRoute}
 		<ProfileSkeleton />
 	{:else if loadError === 'not-found'}
-		{@render detailSearchHeader()}
+		{@render detailErrorHeader()}
 		<ErrorState
 			title={m.errors_not_found_title()}
 			description={m.errors_not_found_description()}
 			testId="detail-error-state"
 		/>
 	{:else if loadError}
-		{@render detailSearchHeader()}
+		{@render detailErrorHeader()}
 		<ErrorState onRetry={() => void invalidateAll()} testId="detail-error-state" />
 	{:else if view.showDepotEditor && depotEditorData}
 		{#key `${depotEditorData.mode}:${depotDetailData?.properties.id ?? 'new'}:${depotReturnFarmId ?? ''}`}
@@ -302,7 +304,6 @@
 				{editorData}
 				canEdit={detailData ? owned.mainEntries.has(detailData.properties.id) : false}
 				ownedDepotIds={owned.depots}
-				onClose={handleCloseDetail}
 				onCancel={handleEditorCancel}
 				onSaved={handleEditorSaved}
 				onDepotSelect={handleDepotSelectFromProfile}
@@ -319,7 +320,6 @@
 				mode="edit"
 				{editorData}
 				canEdit={detailData ? owned.mainEntries.has(detailData.properties.id) : false}
-				onClose={handleCloseDetail}
 				onCancel={handleEditorCancel}
 				onSaved={handleEditorSaved}
 			/>
@@ -343,14 +343,13 @@
 			{/key}
 		{/if}
 	{:else if view.isFarmDetail && detailData}
-		{@render detailSearchHeader()}
 		{#key `farm:${detailData.properties.id}`}
 			<FarmProfile
 				entry={detailData}
 				mode="read"
 				canEdit={owned.mainEntries.has(detailData.properties.id)}
 				ownedDepotIds={owned.depots}
-				onClose={handleCloseDetail}
+				onBack={handleDetailBack}
 				onEdit={handleEditFromDetail}
 				onDepotSelect={handleDepotSelectFromProfile}
 				onDepotEdit={handleDepotEditFromProfile}
@@ -360,13 +359,12 @@
 			/>
 		{/key}
 	{:else if view.isInitiativeDetail && detailData}
-		{@render detailSearchHeader()}
 		{#key `initiative:${detailData.properties.id}`}
 			<InitiativeProfile
 				entry={detailData}
 				mode="read"
 				canEdit={owned.mainEntries.has(detailData.properties.id)}
-				onClose={handleCloseDetail}
+				onBack={handleDetailBack}
 				onEdit={handleEditFromDetail}
 			/>
 		{/key}

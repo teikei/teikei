@@ -33,7 +33,7 @@
 		getRegionBounds,
 		getRegionOptionsForCountry
 	} from '$lib/utils/regions';
-	import { isSearchShortcut } from '$lib/utils/keyboard';
+	import { isCloseSelectionShortcut, isSearchShortcut } from '$lib/utils/keyboard';
 	import { buildMapAttribution } from '$lib/utils/map-attribution';
 	import { isInternalDesignRouteHash } from '$lib/utils/routes';
 	import { createMyEntriesStore } from '$lib/stores/my-entries.svelte';
@@ -428,17 +428,46 @@
 	const layerOpacity = $derived(focusedEntryData ? 0.5 : 1);
 	const showSidebar = $derived(!isInternalDesignRouteHash(page.url.hash));
 
-	// `/` and ⌘K focus the drawer search. The listener lives on the app-root
-	// element (below), so it only ever sees keystrokes originating inside the app
-	// — an embed can never capture keys typed in the surrounding host page.
+	// `/` and ⌘K focus the drawer search; Escape leaves an open profile. The
+	// listener lives on the app-root element (below), so it only ever sees
+	// keystrokes originating inside the app — an embed can never capture keys
+	// typed in the surrounding host page.
 	function handleAppRootKeydown(event: KeyboardEvent) {
-		if (!isSearchShortcut(event)) {
+		if (isSearchShortcut(event)) {
+			event.preventDefault();
+			sidebarComponent?.focusSearch();
+		} else if (isCloseSelectionShortcut(event) && sidebarComponent?.closeSelection()) {
+			event.preventDefault();
+		}
+	}
+
+	// Opening a profile from the list unmounts the clicked row, which drops focus
+	// to <body> where the app-root listener cannot hear Escape. Accept such
+	// body-targeted keystrokes only while the app was the last thing the user
+	// interacted with, so keys meant for the host page still never reach us.
+	let isLastInteractionInApp = false;
+
+	function trackLastInteraction(event: Event) {
+		// SvelteKit resets focus to <body> after each navigation; that is not the
+		// user leaving the app.
+		if (event.target === document.body) {
 			return;
 		}
-		event.preventDefault();
-		sidebarComponent?.focusSearch();
+		isLastInteractionInApp = event.target instanceof Node && !!mapRoot?.contains(event.target);
+	}
+
+	function handleDocumentKeydown(event: KeyboardEvent) {
+		if (event.target === document.body && isLastInteractionInApp) {
+			handleAppRootKeydown(event);
+		}
 	}
 </script>
+
+<svelte:document
+	onpointerdown={trackLastInteraction}
+	onfocusin={trackLastInteraction}
+	onkeydown={handleDocumentKeydown}
+/>
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="map-container" bind:this={mapRoot} onkeydown={handleAppRootKeydown}>

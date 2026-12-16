@@ -158,15 +158,15 @@ test('opening detail from collapsed mobile sheet expands into bounded, closable 
 		await expect.poll(() => page.url(), { timeout: 15000 }).toContain('#/farms/farm-mobile');
 
 		const shell = page.getByTestId('map-sidebar-shell');
-		const closeButton = shell.getByTestId('entry-detail-close');
-		await expect(closeButton).toBeVisible({ timeout: 15000 });
+		const backButton = shell.getByTestId('entry-detail-back');
+		await expect(backButton).toBeVisible({ timeout: 15000 });
 
 		const box = await shell.boundingBox();
 		expect(box).not.toBeNull();
 		expect(box!.y).toBeGreaterThanOrEqual(0);
 		expect(box!.height).toBeLessThanOrEqual(844);
 
-		await closeButton.click();
+		await backButton.click();
 		await expect.poll(() => page.url(), { timeout: 15000 }).toContain('#/');
 	} finally {
 		await context.close();

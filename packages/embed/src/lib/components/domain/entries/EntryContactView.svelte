@@ -1,10 +1,9 @@
 <script lang="ts">
-	import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
-	import * as Sidebar from '$lib/components/ui/sidebar/index.js';
 	import { SidebarScrollArea } from '$lib/components/layout';
-	import { IconButton } from '$lib/components/actions';
+	import EntryHeader from './EntryHeader.svelte';
 	import EntryContactForm from './EntryContactForm.svelte';
 	import { toastSuccess } from '$lib/utils/toast';
+	import { getPlaceIcon } from '$lib/utils/marker-icons';
 	import type { MainEntryType } from '$lib/types/entries';
 	import * as m from '$lib/paraglide/messages.js';
 
@@ -37,21 +36,13 @@
 	}
 </script>
 
-<Sidebar.Header class="border-b border-separator">
-	<div class="flex items-center gap-2">
-		<IconButton
-			class="shrink-0 max-md:size-11"
-			data-testid="entry-contact-back"
-			label={m.entry_contact_back()}
-			onclick={onBack}
-		>
-			<ArrowLeftIcon />
-		</IconButton>
-		<h2 class="min-w-0 flex-1 truncate text-lg leading-tight font-semibold text-foreground">
-			{entryName}
-		</h2>
-	</div>
-</Sidebar.Header>
+<EntryHeader
+	icon={getPlaceIcon(entryType)}
+	title={entryName}
+	backLabel={m.entry_contact_back()}
+	backTestId="entry-contact-back"
+	{onBack}
+/>
 
 <SidebarScrollArea>
 	<div class="p-4">
