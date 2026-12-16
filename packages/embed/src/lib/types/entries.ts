@@ -65,6 +65,7 @@ export interface FarmProperties extends BaseEntryProperties {
 export interface DepotProperties extends BaseEntryProperties {
 	type: 'Depot';
 	deliveryDays?: string | null;
+	farmIds?: string[];
 	farms?: FeatureCollection<Point, FarmProperties>;
 }
 

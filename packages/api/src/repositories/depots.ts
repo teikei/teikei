@@ -113,6 +113,24 @@ export const createDepotsRepository = (db: Database) => {
         .execute()
     )
 
+  const findFarmIds = (depotIds: readonly string[], trx: Database) =>
+    forEntries(depotIds, (ids) =>
+      trx
+        .selectFrom('farmsDepots')
+        .innerJoin('farms', 'farms.id', 'farmsDepots.farmId')
+        .select(['farmsDepots.depotId as entryId', 'farms.id'])
+        .where('farmsDepots.depotId', 'in', ids)
+        .where('farms.active', '=', true)
+        .orderBy('farms.id')
+        .execute()
+    )
+
+  // The map listing shape: each depot with the ids of its active farms.
+  const withFarmIds = async <R extends Row>(rows: R[], trx: Database) => {
+    const farmIds = byEntry(await findFarmIds(rows.map(toId), trx), toId)
+    return rows.map((row) => ({ ...row, farmIds: farmIds(row.id) }))
+  }
+
   const findOwners = <C extends OwnerColumn>(
     depotIds: readonly string[],
     columns: readonly C[],
@@ -169,11 +187,11 @@ export const createDepotsRepository = (db: Database) => {
     },
 
     // For the entries map, without the owner-only address columns.
-    findMapEntries: (trx: Database = db) =>
-      findActive({}, PUBLIC_ENTRY_COLUMNS, trx),
+    findMapEntries: async (trx: Database = db) =>
+      withFarmIds(await findActive({}, PUBLIC_ENTRY_COLUMNS, trx), trx),
 
-    findOwnedMapEntries: (userId: string, trx: Database = db) =>
-      findOwnedBy(userId, true, trx),
+    findOwnedMapEntries: async (userId: string, trx: Database = db) =>
+      withFarmIds(await findOwnedBy(userId, true, trx), trx),
 
     findAllOwned: (userId: string, trx: Database = db) =>
       findOwnedBy(userId, false, trx),
