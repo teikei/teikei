@@ -17,11 +17,13 @@ See proposal.md for motivation and `specs/map-sidebar/spec.md` for the required 
 ## Goals / Non-Goals
 
 **Goals:**
+
 - Use one consistent header for entry detail and contact views, with back as the only way out.
 - Let users search from the collapsed desktop sidebar without it expanding.
 - Add an Escape shortcut that never fights dialogs, comboboxes, the suggestions panel, or unsaved forms.
 
 **Non-Goals:**
+
 - No changes to editor or creation-form headers (task levels). Their only exit stays the save bar's Cancel.
 - No changes to the mobile bottom-sheet snap logic or collapse policy (forbid-collapse, forced collapse on the auth-modal route).
 - No changes to legacy `packages/map`.

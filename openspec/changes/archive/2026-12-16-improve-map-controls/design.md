@@ -7,9 +7,11 @@ See proposal.md for motivation. The embed map (`packages/embed/src/routes/Map.sv
 ## Goals / Non-Goals
 
 **Goals:**
+
 - Meet the `map-controls` spec using MapLibre's own control containers, props and handlers, plus CSS in the existing design file.
 
 **Non-Goals:**
+
 - Custom control components, changing the attribution content, `GeocoderPreviewMap.svelte`, and the legacy `packages/map`.
 
 ## Decisions

@@ -14,6 +14,7 @@ Consumers look for pickup points (depots) near them, but the farm that supplies 
 ## Capabilities
 
 ### New Capabilities
+
 - `public-entries-listing`: what the bulk `GET /entries` listing returns for the map, here the depot→farm ids.
 - `map-sidebar-entry-list`: which entries the embed map sidebar lists for the current viewport.
 

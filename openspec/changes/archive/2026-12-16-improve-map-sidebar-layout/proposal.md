@@ -17,9 +17,11 @@ The map sidebar in `packages/embed` mixes navigation patterns (a back arrow and 
 ## Capabilities
 
 ### New Capabilities
+
 - `map-sidebar`: layout and navigation of the map sidebar in the embed frontend: browse list header (search, scope switch, filters), search suggestions, the entry detail and contact headers, how to leave a selected entry (back, Escape), and the entries count label.
 
 ### Modified Capabilities
+
 <!-- none: the only existing spec is account-management, which is unaffected -->
 
 ## Impact
