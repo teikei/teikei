@@ -53,6 +53,29 @@
 	}
 }
 
+/*
+ * Let the map show through instead of MapLibre's white attribution box. The
+ * map surface is dark in every theme, so the text uses the same light
+ * foreground as the map popup, with a map-coloured halo over labels and lines.
+ */
+.maplibregl-ctrl.maplibregl-ctrl-attrib,
+.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact,
+.maplibregl-ctrl.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button {
+	background-color: transparent;
+}
+
+.maplibregl-ctrl.maplibregl-ctrl-attrib,
+.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact,
+.maplibregl-ctrl.maplibregl-ctrl-attrib a {
+	color: var(--map-popup-foreground);
+	text-shadow: 0 0 3px var(--map-base);
+}
+
+/* MapLibre draws the info icon in black; flip it to match the light text. */
+.maplibregl-ctrl.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button {
+	filter: invert(1);
+}
+
 .maplibregl-ctrl-attrib {
 	border-radius: calc(var(--radius) * 0.8); /* = rounded-md */
 }

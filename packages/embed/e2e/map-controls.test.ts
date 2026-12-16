@@ -104,3 +104,13 @@ test('control stack sits at half the map height on desktop', async ({ page }) =>
 	const mapCentre = mapBox.y + mapBox.height / 2;
 	expect(Math.abs(stackCentre - mapCentre)).toBeLessThanOrEqual(4);
 });
+
+test('attribution has no background of its own', async ({ page }) => {
+	await mockMap(page);
+	await page.setViewportSize({ width: 1280, height: 900 });
+	await page.goto('/#/');
+
+	const attribution = page.locator('.maplibregl-ctrl-attrib');
+	await expect(attribution).toBeVisible({ timeout: 15000 });
+	await expect(attribution).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+});
