@@ -199,15 +199,20 @@ const FarmForm = (props) => {
                 source='economicalBehavior'
               />
               <Spacer />
-              {/* <ReferenceArrayInput */}
-              {/*  fullWidth */}
-              {/*  variant="standard" */}
-              {/*  source="products" */}
-              {/*  margin="none" */}
-              {/*  reference="admin/products" */}
-              {/* > */}
-              {/*  <SelectArrayInput optionText="name" /> */}
-              {/* </ReferenceArrayInput> */}
+              <ReferenceArrayInput
+                variant='standard'
+                source='products'
+                margin='none'
+                reference='admin/products'
+                perPage={100}
+              >
+                <SelectArrayInput
+                  optionText='name'
+                  variant='standard'
+                  fullWidth
+                  translateChoice={false}
+                />
+              </ReferenceArrayInput>
               <ReferenceArrayInput
                 variant='standard'
                 source='badges'
