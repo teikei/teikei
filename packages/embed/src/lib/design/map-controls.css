@@ -4,6 +4,23 @@
 }
 
 /*
+ * From tablet width up the sidebar floats beside the map, so the control stack
+ * can sit at half the map height. MapLibre gives each control a 10px top
+ * margin; dropping it on the first one keeps the stack itself centred while
+ * preserving the gap between controls.
+ */
+@media (min-width: 768px) {
+	.maplibregl-ctrl-top-right {
+		top: 50%;
+		transform: translateY(-50%);
+	}
+
+	.maplibregl-ctrl-top-right > .maplibregl-ctrl:first-child {
+		margin-top: 0;
+	}
+}
+
+/*
  * Align MapLibre's native controls with the app's floating chrome: card
  * surface, the rounded-4xl radius step, and the resting shadow-md elevation
  * (see DESIGN.md "Radius & Elevation"). Values reference the same semantic

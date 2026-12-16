@@ -89,3 +89,18 @@ test('map cannot be rotated by dragging with the right mouse button', async ({ p
 	const after = await stableMapScreenshot(page);
 	expect(after.equals(before)).toBe(true);
 });
+
+test('control stack sits at half the map height on desktop', async ({ page }) => {
+	await mockMap(page);
+	await page.setViewportSize({ width: 1280, height: 900 });
+	await page.goto('/#/');
+
+	const controls = page.locator('.maplibregl-ctrl-top-right');
+	await expect(controls.locator('.maplibregl-ctrl-geolocate')).toBeVisible({ timeout: 15000 });
+
+	const mapBox = (await page.locator('.maplibregl-map').boundingBox())!;
+	const stackBox = (await controls.boundingBox())!;
+	const stackCentre = stackBox.y + stackBox.height / 2;
+	const mapCentre = mapBox.y + mapBox.height / 2;
+	expect(Math.abs(stackCentre - mapCentre)).toBeLessThanOrEqual(4);
+});

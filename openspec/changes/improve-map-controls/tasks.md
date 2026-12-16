@@ -8,8 +8,8 @@
 
 ## 2. Control placement
 
-- [ ] 2.1 In `packages/embed/src/lib/design/map-controls.css`, add a `@media (min-width: 768px)` rule that centres `.maplibregl-ctrl-top-right` vertically (`top: 50%; transform: translateY(-50%)`) and zeroes the vertical margins of its controls. Keep the current mobile placement.
-- [ ] 2.2 Extend `e2e/map-controls.test.ts` to check that, at 1280×900, the control stack's vertical centre is within 4px of half the map height. Verify that test and the existing `e2e/auth-overlay-responsive.test.ts` mobile reachability test both pass.
+- [x] 2.1 In `packages/embed/src/lib/design/map-controls.css`, add a `@media (min-width: 768px)` rule that centres `.maplibregl-ctrl-top-right` vertically (`top: 50%; transform: translateY(-50%)`) and zeroes the vertical margins of its controls. Keep the current mobile placement.
+- [x] 2.2 Extend `e2e/map-controls.test.ts` to check that, at 1280×900, the control stack's vertical centre is within 4px of half the map height. Verify that test and the existing `e2e/auth-overlay-responsive.test.ts` mobile reachability test both pass.
 
 ## 3. Transparent attribution
 
