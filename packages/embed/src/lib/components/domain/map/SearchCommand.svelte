@@ -95,7 +95,7 @@
 		{placeholder}
 		{disabled}
 		aria-label={placeholder}
-		wrapperClass="h-9 rounded-4xl border border-input bg-background max-md:h-11 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30"
+		wrapperClass="h-9 rounded-full border border-input bg-background max-md:h-11 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30"
 		onkeydown={handleKeydown}
 	/>
 	{#if panelOpen}
@@ -103,7 +103,7 @@
 			data-testid="search-suggestions"
 			class={cn(
 				'absolute top-full right-0 left-0 z-[var(--z-map-overlay)] mt-1 max-h-[min(60vh,24rem)]',
-				'rounded-xl border border-border bg-background shadow-md'
+				'rounded-lg border border-border bg-background shadow-md'
 			)}
 		>
 			{#if isLoading}

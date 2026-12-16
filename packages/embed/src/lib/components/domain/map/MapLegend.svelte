@@ -25,7 +25,7 @@
 	aria-label={m.map_legend_label()}
 	data-testid="map-legend"
 	class={cn(
-		'inline-flex rounded-4xl border border-border bg-card px-3 py-2 text-xs font-medium text-foreground shadow-md',
+		'inline-flex rounded-full border border-border bg-card px-3 py-2 text-xs font-medium text-foreground shadow-md',
 		placement === 'overlay' && 'map-legend--overlay'
 	)}
 >

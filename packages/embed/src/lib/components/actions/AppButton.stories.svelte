@@ -11,6 +11,10 @@
 				control: 'inline-radio',
 				options: ['default', 'outline', 'destructive', 'ghost']
 			},
+			shape: {
+				control: 'inline-radio',
+				options: ['default', 'pill']
+			},
 			disabled: {
 				control: 'boolean'
 			}
@@ -27,6 +31,12 @@
 <Story name="Outline" args={{ variant: 'outline', disabled: false }}>
 	{#snippet template(args)}
 		<AppButton {...args}>Cancel</AppButton>
+	{/snippet}
+</Story>
+
+<Story name="Floating Pill" args={{ variant: 'outline', shape: 'pill', disabled: false }}>
+	{#snippet template(args)}
+		<AppButton {...args}>Einträge bearbeiten</AppButton>
 	{/snippet}
 </Story>
 

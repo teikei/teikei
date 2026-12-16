@@ -14,8 +14,8 @@
 		</div>
 	</div>
 	<div class="flex gap-2">
-		<Skeleton class="h-9 w-28 rounded-xl" />
-		<Skeleton class="h-9 w-20 rounded-xl" />
+		<Skeleton class="h-9 w-28 rounded-lg" />
+		<Skeleton class="h-9 w-20 rounded-lg" />
 	</div>
 	{#each [0, 1, 2] as section (section)}
 		<Separator class="bg-separator" />

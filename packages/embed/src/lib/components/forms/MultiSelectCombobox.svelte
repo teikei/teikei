@@ -132,7 +132,7 @@
 
 		{#if open}
 			<div
-				class="absolute top-full left-0 z-50 mt-1 w-full overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-lg ring-1 ring-foreground/5"
+				class="absolute top-full left-0 z-50 mt-1 w-full overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-lg ring-1 ring-foreground/5"
 			>
 				<Command.List class="max-h-56">
 					<Command.Empty>{emptyText}</Command.Empty>

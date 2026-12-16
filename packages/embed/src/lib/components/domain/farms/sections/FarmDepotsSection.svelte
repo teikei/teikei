@@ -89,7 +89,7 @@
 			<Accordion.Root
 				type="multiple"
 				bind:value={openItems}
-				class="rounded-xl border border-separator bg-card shadow-sm"
+				class="rounded-md border border-separator bg-card shadow-sm"
 			>
 				{#each depotFeatures as depot (depot.properties.id)}
 					{@const isOwned = ownedDepotIds.has(depot.properties.id)}
