@@ -18,7 +18,7 @@
 
 ## 4. Integration
 
-- [ ] 4.1 Run `pnpm --filter embed lint`, `pnpm --filter embed check`, `pnpm --filter embed test:unit -- --run` and the full mocked e2e suite (`pnpm --filter embed test:e2e`), and verify all pass.
+- [x] 4.1 Run `pnpm --filter embed lint`, `pnpm --filter embed check`, `pnpm --filter embed test:unit -- --run` and the full mocked e2e suite (`pnpm --filter embed test:e2e`), and verify all pass.
 
 ## Workflow follow-up
 
