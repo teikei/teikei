@@ -374,6 +374,14 @@
 	);
 
 	$effect(() => {
+		// Without a compass there is no way to reset bearing or pitch, so keep the map flat and north-up.
+		if (!map) return;
+		map.touchZoomRotate.disableRotation();
+		map.touchPitch.disable();
+		map.keyboard.disableRotation();
+	});
+
+	$effect(() => {
 		if (!map || !pendingFocus) return;
 		const pending = pendingFocus;
 		pendingFocus = null;
@@ -474,11 +482,13 @@
 			minZoom={zoom.min}
 			maxZoom={zoom.max}
 			attributionControl={attributionControlOptions}
+			dragRotate={false}
+			pitchWithRotate={false}
 			onzoom={() => {
 				currentZoom = map?.getZoom() || initialZoom;
 			}}
 		>
-			<NavigationControl position={mapControlsPosition} />
+			<NavigationControl position={mapControlsPosition} showCompass={false} />
 			<GeolocateControl position={mapControlsPosition} />
 
 			<EntryLayers

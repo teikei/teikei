@@ -2,9 +2,9 @@
 
 ## 1. Compass removal and north-up map
 
-- [ ] 1.1 In `packages/embed/src/routes/Map.svelte`, pass `showCompass={false}` to `NavigationControl`, and pass `dragRotate={false}` and `pitchWithRotate={false}` to `MapLibre`. Verify by checking that the rendered page has no `.maplibregl-ctrl-compass`.
-- [ ] 1.2 Add an `$effect` in `Map.svelte` that calls `map.touchZoomRotate.disableRotation()` and `map.keyboard.disableRotation()` once `map` is bound. Verify that `pnpm --filter embed check` passes.
-- [ ] 1.3 Add a Playwright test, `packages/embed/e2e/map-controls.test.ts` (mocked project), that asserts: the zoom in, zoom out and geolocate buttons are visible; no `.maplibregl-ctrl-compass` exists; and the map bearing stays 0 after a right-button drag on the canvas. Verify it passes with `pnpm --filter embed test:e2e -- map-controls`.
+- [x] 1.1 In `packages/embed/src/routes/Map.svelte`, pass `showCompass={false}` to `NavigationControl`, and pass `dragRotate={false}` and `pitchWithRotate={false}` to `MapLibre`. Verify by checking that the rendered page has no `.maplibregl-ctrl-compass`.
+- [x] 1.2 Add an `$effect` in `Map.svelte` that calls `map.touchZoomRotate.disableRotation()` and `map.keyboard.disableRotation()` once `map` is bound. Verify that `pnpm --filter embed check` passes.
+- [x] 1.3 Add a Playwright test, `packages/embed/e2e/map-controls.test.ts` (mocked project), that asserts: the zoom in, zoom out and geolocate buttons are visible; no `.maplibregl-ctrl-compass` exists; and the map bearing stays 0 after a right-button drag on the canvas. Verify it passes with `pnpm --filter embed test:e2e -- map-controls`.
 
 ## 2. Control placement
 
