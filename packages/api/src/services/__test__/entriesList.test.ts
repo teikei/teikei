@@ -90,3 +90,83 @@ describe('entry list services', () => {
     expect(await admin('GET', 'admin/users/1/entries')).toEqual(entries)
   })
 })
+
+// The depots in the map listings carry the ids of their active farms.
+describe('depot farm ids in the entry listings', () => {
+  let server: Awaited<ReturnType<typeof startTestServer>>
+  let activeFarmId: string
+  let inactiveFarmId: string
+  let lonelyDepotId: string
+
+  type Feature = {
+    properties: { type: string; id: string; farmIds?: string[] }
+  }
+  const depotFarmIds = (body: { features: Feature[] }, id: string) =>
+    body.features.find(
+      ({ properties }) => properties.type === 'Depot' && properties.id === id
+    )?.properties.farmIds
+
+  beforeAll(async () => {
+    server = await startTestServer()
+    const { db } = server
+    const farm = (name: string, active: boolean) =>
+      db
+        .insertInto('farms')
+        .values({
+          name,
+          city: 'Berlin',
+          latitude: 52.5,
+          longitude: 13.4,
+          active
+        })
+        .returning('id')
+        .executeTakeFirstOrThrow()
+    activeFarmId = String((await farm('Aktiv', true)).id)
+    inactiveFarmId = String((await farm('Inaktiv', false)).id)
+    // Seeded depot 1 supplied by seeded farm 1, the new active farm and the
+    // inactive one; inserted out of id order.
+    await db
+      .insertInto('farmsDepots')
+      .values([
+        { farmId: activeFarmId, depotId: 1 },
+        { farmId: inactiveFarmId, depotId: 1 },
+        { farmId: 1, depotId: 1 }
+      ])
+      .execute()
+    lonelyDepotId = String(
+      (
+        await db
+          .insertInto('depots')
+          .values({
+            name: 'Ohne Höfe',
+            city: 'Leipzig',
+            latitude: 51.3,
+            longitude: 12.4
+          })
+          .returning('id')
+          .executeTakeFirstOrThrow()
+      ).id
+    )
+  })
+
+  afterAll(() => server.close())
+
+  it('lists the ids of the active farms of each depot, ordered by id', async () => {
+    const { body } = await server.guest('GET', 'entries')
+
+    expect(depotFarmIds(body, '1')).toEqual(['1', activeFarmId])
+  })
+
+  it('lists no farm ids for a depot without farms', async () => {
+    const { body } = await server.guest('GET', 'entries')
+
+    expect(depotFarmIds(body, lonelyDepotId)).toEqual([])
+  })
+
+  it("lists the farm ids of the signed-in user's own depots", async () => {
+    const owner = await server.login(SUPERADMIN)
+    const { body } = await owner('GET', 'entries?mine=true')
+
+    expect(depotFarmIds(body, '1')).toEqual(['1', activeFarmId])
+  })
+})
