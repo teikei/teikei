@@ -29,7 +29,7 @@
 </script>
 
 {#if mode === 'edit'}
-	<ProfileSection testId="profile-section-badges" title={m.editor_section_badges()}>
+	<ProfileSection card testId="profile-section-badges" title={m.editor_section_badges()}>
 		<Field.Set>
 			<Field.Legend variant="label" class="sr-only">{m.editor_section_badges()}</Field.Legend>
 			<Field.Group class="flex flex-col gap-2">
@@ -67,7 +67,7 @@
 		</Field.Set>
 	</ProfileSection>
 {:else if properties && properties.badges?.length}
-	<ProfileSection testId="profile-section-badges" title={m.editor_section_badges()}>
+	<ProfileSection card testId="profile-section-badges" title={m.editor_section_badges()}>
 		<BadgesList badges={properties.badges} category="associations" showTitle={false} />
 		<BadgesList badges={properties.badges} category="certifications" />
 	</ProfileSection>

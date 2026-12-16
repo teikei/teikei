@@ -34,6 +34,8 @@
 	<!-- Read mode shows the description as plain prose without a heading; the
 	     "Beschreibung" heading is kept only in edit mode to label the field. -->
 	<ProfileSection testId="profile-section-description">
-		<Paragraph class="text-sm whitespace-pre-line">{properties.description}</Paragraph>
+		<Paragraph class="text-sm leading-relaxed whitespace-pre-line">
+			{properties.description}
+		</Paragraph>
 	</ProfileSection>
 {/if}
