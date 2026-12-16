@@ -20,17 +20,16 @@ Tokens live in two layers, both defined per theme in `theme-vars.css`:
   into:
   - shadcn-svelte tokens: `--background`, `--foreground`, `--card`, `--popover`, `--primary`,
     `--secondary`, `--muted`, `--accent`, `--destructive`, `--border`, `--input`, `--ring`,
-    `--chart-*`, `--sidebar*`.
-  - app tokens: `--success*`, `--warning`, `--overlay`, `--auth-panel`, `--separator`,
-    `--control-border`, `--chip-*`.
-  - map tokens: `--map-base`, `--map-place-*`, `--map-cluster-*`, `--map-marker-selected`,
-    `--map-network-line*`, `--map-popup*`, `--map-font-*`. They have no Tailwind utilities: the
-    map style reads them from TypeScript (`themes.ts` → `map-style.ts`), and `Popup.svelte`
-    uses `--map-popup*` directly in its scoped CSS.
+    `--sidebar*`.
+  - app tokens: `--success*`, `--warning`, `--overlay`, `--separator`.
+  - map tokens: `--map-base`, `--map-place-*`, `--map-network-line*`, `--map-popup*`,
+    `--map-font-*`. They have no Tailwind utilities: the map style reads them from TypeScript
+    (`themes.ts` → `map-style.ts`), and `Popup.svelte` uses `--map-popup*` directly in its scoped
+    CSS.
   - font tokens: `--font-family-body`, `--font-family-heading` (role names; any `--base-font-*` can back either).
   - `--radius`, the base for the derived `--radius-*` steps.
 
-Semantic tokens alias base **directly** (e.g. `--primary: var(--base-color-brand-600)`); there
+Semantic tokens alias base **directly** (e.g. `--primary: var(--base-color-map-base)`); there
 is no separate intermediate layer. `layout.css` re-exports them to Tailwind via `@theme inline`
 (e.g. `--color-primary: var(--primary)`), which generates utilities like `bg-primary`.
 
@@ -44,20 +43,20 @@ Avoid raw color values, `--base-*` tokens, and Tailwind default palette utilitie
 components. Add a layer-2 token first, then expose it through `src/routes/layout.css` if it
 needs a Tailwind utility.
 
-## Color Direction (Track C decisions)
+## Color Direction
 
-Decided once during the F14 consistency pass (see `openspec/changes/archive/2026-08-30-map-next-parity-ux/design-direction.md`):
-
-- **`--primary` is the deep, calm brand green** (`--base-color-brand-600`, ≈ `#2c5e51`), not the
-  saturated grass green. The grass green (`--base-color-green-600`) stays reserved for
-  `--success` so status feedback reads distinctly from brand chrome.
-- **The drawer panel is cream paper**: `--sidebar` and `--auth-panel` use
-  `--base-color-cream-100` (warm off-white ≈ `#edf0eb`), so white `--card` surfaces read as
-  elevated on paper. `--background` stays white (it is only visible behind the map canvas).
+- **`--primary` and `--map-base` share the same deep brand teal** (`--base-color-map-base`, `#266050`),
+  keeping UI chrome and map canvas in one color family. Saturated grass green
+  (`--base-color-green-600`) stays reserved for `--success` status feedback.
+- **One sage-tinted neutral scale (`--base-color-neutral-*`, hue `168°`)**: replaces separate olive
+  and cream ramps so cards, inputs, borders, separators, and the tinted `--sidebar` panel share one
+  undertone with the teal map, and every text/icon surface uses a single crisp ink (`neutral-950`).
+- **Tinted drawer & auth panel**: `--sidebar` uses `--base-color-neutral-100` (≈ `#ecf1ef`), so
+  white `--card` surfaces read as elevated on it. `--background` stays white (visible behind the map
+  canvas).
 - **One green family, one peach family**: markers/clusters/network lines use the `--map-*`
-  peach/salmon tokens; no new hues in components
-  beyond the status colors.
-- Neutrals are olive-tinted (`--base-color-olive-*`), not cool grays.
+  peach/teal tokens; no new hues in components beyond the status colors (`--success`, `--warning`,
+  `--destructive`).
 
 ## Typography Direction
 
@@ -73,41 +72,25 @@ Decided once during the F14 consistency pass (see `openspec/changes/archive/2026
   (`--base-font-serif` remains only as a base value, used by `client-demo` headings); do not
   reintroduce `font-serif` on controls, labels, buttons, or list cards.
 
-## Control Hierarchy (border contrast)
+## Interactive Controls & Inputs
 
-Interactive controls read at two altitudes, distinguished by resting border contrast:
-
-- **Shell controls** (first-level chrome): navigation/save/outline+secondary buttons and the
-  region-filter select. They use the darker `--control-border` (`--base-color-olive-600`),
-  which keeps ≥3:1 contrast against both the cream `--sidebar` and white `--card` so the
-  primary chrome stays legible and distinct.
-- **Form controls** (second-level): inputs, textareas, form selects, checkboxes, radios,
-  input-groups. They use the softer `--input` border (`--base-color-olive-200`) over a faint
-  `bg-input/50` fill — a quieter, filled luma-style field that recedes below the shell.
-
-The region-filter select reuses the shared `ui/select` trigger but opts back into the full
-shell look inline (`RegionFilters.svelte`) — `border-control-border` **and** the generous
-`rounded-2xl` shell radius, matching the nav buttons — because it is shell chrome, not a form
-field. Keeping both signals aligned (strong border + generous round) is deliberate: a
-shell-strength border on a form-radius (`rounded-lg`) corner reads as a half-promoted "mixed
-signal" next to the fully-rounded nav buttons and search pill. When adding a control, default to
-the form (soft) look; only reach for the shell treatment for genuine first-level chrome, and
-take both the border and the radius together.
+All interactive controls — buttons, search bar, selects, text inputs, textareas, comboboxes,
+checkboxes, and radios — share a single accessible resting treatment: a crisp white surface
+(`bg-background`) with the unified `--input` border (`--base-color-neutral-500`, ≥3.6:1 against
+`--sidebar` and ≥4.1:1 against white `--card`). Hierarchy between shell chrome (navigation buttons,
+region selects, search pill) and form fields is carried by corner radius (`rounded-4xl` /
+`rounded-2xl` vs. `rounded-lg`), size, and typography rather than lowering input contrast.
 
 ## Row Emphasis (hover/highlight)
 
-`--sidebar-accent` is the fill for an emphasized entry row in the sidebar list. It is tuned
-against the cream `--sidebar` panel, **not** against white: the previous
-`--base-color-olive-100` was picked for a white surface and measures 1.08:1 on cream, which
-is imperceptible.
+`--sidebar-accent` is the fill for an emphasized entry row in the sidebar list, tuned against the
+tinted `--sidebar` panel rather than white:
 
-- `teikei`: `--base-color-cream-200` (same hue family as the cream panel) — **1.64:1**
-  against `--sidebar`.
-- `client-demo`: the existing `--base-color-mist-200` — **1.54:1** against `--sidebar`
-  (`--base-color-mist-50`).
-- Floor: a row-emphasis fill needs **≥1.15:1** against its panel to be visible as a state
-  change. `--sidebar-accent-foreground` must stay ≥4.5:1 on the fill (olive-900 on
-  cream-200 is 9.3:1; ink-900 on mist-200 is 12.2:1).
+- `teikei`: `--base-color-neutral-300` against `--base-color-neutral-100` — **1.43:1** fill step,
+  with `--sidebar-accent-foreground` (`neutral-950`) at **11.4:1**.
+- `client-demo`: `--base-color-mist-300` against `--base-color-mist-100`.
+- Floor: a row-emphasis fill needs **≥1.15:1** against its panel to be visible as a state change,
+  and `--sidebar-accent-foreground` must stay ≥4.5:1 on the fill.
 
 Ratios are WCAG relative-luminance figures computed from the oklch token values.
 
@@ -135,9 +118,9 @@ Buttons are never full pills — `rounded-2xl` is a soft corner, not `rounded-fu
 elements (association/certification badges, `kbd` hints) are an intentional exception and use
 `rounded-full` since at their height any of the ladder's larger steps would round out to a pill
 anyway. **Profile chips** (`display/Chip`: farm product chips, initiative goal chips, the membership
-status) are the deliberate counter-example: they are filled and tinted (`--chip-*`,
-`--success-muted`, `--warning`, `--destructive`), so they share one look on the nested
-`rounded-md` tier and read as tags rather than status pills.
+status) are the deliberate counter-example: they are filled and tinted (`--success-muted`,
+`--warning`, `--destructive`), so they share one look on the nested `rounded-md` tier and read as
+tags rather than status pills.
 
 Elevation (Tailwind `shadow-*`):
 
@@ -180,9 +163,9 @@ Profile/editor vertical rhythm (read and edit mode share it by construction):
 - 4px inside text clusters (name → meta line)
 
 Section separators, the sticky save bar, and drawer header/footer borders use the `--separator`
-token (`divide-separator` / `border-separator`), a mid-tone neutral that stays readable on the
-cream `--sidebar` panel; `--border` (olive-200) remains the default for component borders on
-white surfaces.
+token (`divide-separator` / `border-separator`), a mid-tone neutral (`neutral-300`) that stays
+readable on the tinted `--sidebar` panel; `--border` (`neutral-200`) remains the default for
+component borders on white surfaces.
 
 ## Profile Sections (read/edit parity)
 

@@ -1,4 +1,5 @@
 import EntryLayers from './EntryLayers.svelte';
+import MapLegend from './MapLegend.svelte';
 import MapSidebarHeader from './MapSidebarHeader.svelte';
 import NetworkLayer from './NetworkLayer.svelte';
 import Popup from './Popup.svelte';
@@ -9,6 +10,7 @@ import SymbolMarkerLayer from './SymbolMarkerLayer.svelte';
 
 export {
 	EntryLayers,
+	MapLegend,
 	MapSidebarHeader,
 	NetworkLayer,
 	Popup,

@@ -45,7 +45,7 @@
 <Dialog.Root {open} onOpenChange={handleOpenChange}>
 	{#if variant === 'plain'}
 		<Dialog.Content
-			class="flex h-[100dvh] max-h-[100dvh] w-[100vw] max-w-none flex-col overflow-hidden bg-auth-panel p-0 sm:max-w-none md:h-auto md:max-h-[90vh] md:w-[90vw] md:max-w-md"
+			class="flex h-[100dvh] max-h-[100dvh] w-[100vw] max-w-none flex-col overflow-hidden bg-sidebar p-0 sm:max-w-none md:h-auto md:max-h-[90vh] md:w-[90vw] md:max-w-md"
 		>
 			<Dialog.Title class="sr-only">{title}</Dialog.Title>
 			<div class="flex styled-scrollbar min-h-0 flex-1 flex-col overflow-y-auto p-6 sm:p-8">

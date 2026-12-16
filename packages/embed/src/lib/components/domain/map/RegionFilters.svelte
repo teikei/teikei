@@ -49,12 +49,8 @@
 	<div class="flex min-w-0 flex-col gap-1">
 		<span class="px-1 text-xs text-muted-foreground">{m.map_sidebar_country_label()}</span>
 		<Select.Root type="single" value={selectedCountry} onValueChange={onCountrySelect}>
-			<!-- Shell-level control: keep the prominent --control-border and the generous
-			     shell radius (rounded-2xl), not the softer/less-rounded form defaults. -->
-			<Select.Trigger
-				id="country-browse-select"
-				class="w-full cursor-pointer rounded-2xl border-control-border"
-			>
+			<!-- Shell-level control: keep the generous shell radius (rounded-2xl) matching nav buttons. -->
+			<Select.Trigger id="country-browse-select" class="w-full cursor-pointer rounded-2xl">
 				{selectedCountryLabel}
 			</Select.Trigger>
 			<Select.Content class="z-[var(--z-map-overlay)]">
@@ -74,12 +70,8 @@
 			onValueChange={(value) => onStateSelect?.(value === ALL_REGIONS_VALUE ? null : value)}
 			disabled={stateOptions.length === 0}
 		>
-			<!-- Shell-level control: keep the prominent --control-border and the generous
-			     shell radius (rounded-2xl), not the softer/less-rounded form defaults. -->
-			<Select.Trigger
-				id="region-browse-select"
-				class="w-full cursor-pointer rounded-2xl border-control-border"
-			>
+			<!-- Shell-level control: keep the generous shell radius (rounded-2xl) matching nav buttons. -->
+			<Select.Trigger id="region-browse-select" class="w-full cursor-pointer rounded-2xl">
 				{selectedStateLabel}
 			</Select.Trigger>
 			<Select.Content class="z-[var(--z-map-overlay)]">

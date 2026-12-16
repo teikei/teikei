@@ -114,3 +114,15 @@ test('attribution has no background of its own', async ({ page }) => {
 	await expect(attribution).toBeVisible({ timeout: 15000 });
 	await expect(attribution).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 });
+
+test('map shows a legend for farms, initiatives, and depots', async ({ page }) => {
+	await mockMap(page);
+	await page.setViewportSize({ width: 1280, height: 900 });
+	await page.goto('/#/');
+
+	const legend = page.getByTestId('map-legend');
+	await expect(legend).toBeVisible({ timeout: 15000 });
+	await expect(legend.getByText(/Höfe|Fermes/)).toBeVisible();
+	await expect(legend.getByText(/Initiativen|Initiatives/)).toBeVisible();
+	await expect(legend.getByText(/Abholstellen|Depots|Dépôts/)).toBeVisible();
+});

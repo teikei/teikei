@@ -14,134 +14,80 @@
 	/* Base radius */
 	--base-radius: 0.625rem;
 
-	/* Base colors */
+	/* Base colors: one sage-tinted neutral scale (hue 168°), one brand teal pair,
+	   one warm peach map accent pair, and semantic status colors. */
 	--base-color-white: oklch(1 0 0);
-	--base-color-olive-50: oklch(0.988 0.003 106.5);
-	--base-color-olive-100: oklch(0.966 0.005 106.5);
-	--base-color-olive-200: oklch(0.93 0.007 106.5);
-	--base-color-olive-300: oklch(0.844 0.0153 158.19);
-	--base-color-olive-400: oklch(0.737 0.021 106.9);
-	--base-color-olive-600: oklch(0.58 0.031 107.3);
-	--base-color-olive-900: oklch(0.228 0.013 107.4);
-	--base-color-olive-950: oklch(0.153 0.006 107.1);
-	/* Warm off-white panel paper (design-direction "cream", ≈ #edf0eb). */
-	--base-color-cream-100: oklch(0.954 0.006 170.4);
-	/* Row emphasis (hover/highlight) on the cream panel — same hue family, one
-	   step down in lightness so the fill is perceptible on cream-100. */
-	--base-color-cream-200: oklch(0.88 0.008 170.4);
-	--base-color-green-50: oklch(0.982 0.018 155.826);
-	--base-color-green-300: oklch(0.87 0.14 154);
-	--base-color-green-500: oklch(0.72 0.19 150);
-	--base-color-green-600: oklch(0.63 0.17 149);
-	--base-color-green-700: oklch(0.53 0.14 150);
-	--base-color-green-900: oklch(0.39 0.09 153);
-	--base-color-green-950: oklch(0.27 0.06 153);
-	/* Deep calm brand greens (design-direction ≈ #2c5e51 / #3f7a63). */
-	--base-color-brand-500: oklch(0.532 0.073 166.3);
-	--base-color-brand-600: oklch(0.443 0.059 174.3);
-	--base-color-red-600: oklch(0.577 0.245 27.325);
-	--base-color-yellow-300: oklch(0.905 0.182 98.111);
-	--base-color-yellow-500: oklch(0.795 0.184 86.047);
-	--base-color-yellow-600: oklch(0.681 0.162 75.834);
-	--base-color-yellow-700: oklch(0.554 0.135 66.442);
-	--base-color-yellow-800: oklch(0.476 0.114 61.907);
-	/* Warm amber for the animal-products chip (light fill + dark warm text). */
-	--base-color-amber-100: oklch(0.945 0.035 78);
-	--base-color-amber-900: oklch(0.415 0.062 55);
+	--base-color-neutral-100: oklch(0.954 0.007 168);
+	--base-color-neutral-200: oklch(0.905 0.009 168);
+	--base-color-neutral-300: oklch(0.84 0.012 168);
+	--base-color-neutral-500: oklch(0.58 0.015 168);
+	--base-color-neutral-950: oklch(0.185 0.012 168);
 	--base-color-scrim: oklch(0 0 0 / 30%);
-	--base-color-map-popup: oklch(0.267 0.052 194.7);
-	--base-color-map-popup-foreground: var(--base-color-white);
 	--base-color-map-base: #266050;
+	--base-color-map-network: #1f4e42;
 	--base-color-map-place-primary: #ffa08c;
 	--base-color-map-place-secondary: #ffc8af;
-	--base-color-map-network: #1f4e42;
+	--base-color-green-50: oklch(0.982 0.018 155.826);
+	--base-color-green-300: oklch(0.85 0.12 152);
+	--base-color-green-600: oklch(0.58 0.16 150);
+	--base-color-green-950: oklch(0.27 0.06 153);
+	--base-color-yellow-600: oklch(0.62 0.15 72);
+	--base-color-red-600: oklch(0.577 0.245 27.325);
 
 	/* typography */
 	--font-family-body: var(--base-font-inter);
 	--font-family-heading: var(--base-font-inter);
 
-	/* app tokens */
+	/* app status tokens */
 	--success: var(--base-color-green-600);
 	--success-muted: var(--base-color-green-50);
 	--success-foreground: var(--base-color-green-950);
 	--success-border: var(--base-color-green-300);
 	--warning: var(--base-color-yellow-600);
 	--overlay: var(--base-color-scrim);
-	--auth-panel: var(--base-color-cream-100);
-	/* Product-category chips (farm food offer): filled, category-coded. Plant =
-	   brand-adjacent green, animal = warm amber, beverages/other = olive neutral. */
-	--chip-food: var(--base-color-green-50);
-	--chip-food-foreground: var(--base-color-green-950);
 
 	/* map tokens */
 	--map-base: var(--base-color-map-base);
 	--map-place-primary: var(--base-color-map-place-primary);
 	--map-place-secondary: var(--base-color-map-place-secondary);
-	--map-cluster-primary: var(--base-color-map-place-primary);
-	/* Selected/hovered marker emphasis (spec F13) — salmon from the peach family. */
-	--map-marker-selected: var(--base-color-map-place-primary);
-	/* Translucent deep-green backdrop behind grouped cluster icons. */
-	--map-cluster-circle: color-mix(in srgb, var(--base-color-map-base) 82%, transparent);
 	--map-network-line: var(--base-color-map-network);
 	--map-network-line-width: 3;
 	--map-font-regular: var(--base-font-roboto-regular);
 	--map-font-bold: var(--base-font-roboto-bold);
-	--map-popup: var(--base-color-map-popup);
-	--map-popup-foreground: var(--base-color-map-popup-foreground);
+	--map-popup: var(--base-color-map-network);
+	--map-popup-foreground: var(--base-color-white);
 
 	/* shadcn tokens */
 	--radius: var(--base-radius);
 	--background: var(--base-color-white);
-	--foreground: var(--base-color-olive-950);
+	--foreground: var(--base-color-neutral-950);
 	--card: var(--base-color-white);
-	--card-foreground: var(--base-color-olive-950);
+	--card-foreground: var(--base-color-neutral-950);
 	--popover: var(--base-color-white);
-	--popover-foreground: var(--base-color-olive-950);
-	/* Brand green: deep, calm (design-direction Track C) — the saturated grass
-	   green (--base-color-green-600) stays reserved for --success. */
-	--primary: var(--base-color-brand-600);
-	--primary-foreground: var(--base-color-green-50);
-	--secondary: var(--base-color-olive-100);
-	--secondary-foreground: var(--base-color-green-900);
-	--muted: var(--base-color-olive-100);
-	--muted-foreground: var(--base-color-olive-600);
-	--accent: var(--base-color-olive-100);
-	--accent-foreground: var(--base-color-olive-900);
+	--popover-foreground: var(--base-color-neutral-950);
+	/* Brand teal matches the map base; saturated green stays reserved for --success. */
+	--primary: var(--base-color-map-base);
+	--primary-foreground: var(--base-color-white);
+	--secondary: var(--base-color-neutral-100);
+	--secondary-foreground: var(--base-color-neutral-950);
+	--muted: var(--base-color-neutral-100);
+	--muted-foreground: var(--base-color-neutral-500);
+	--accent: var(--base-color-neutral-100);
+	--accent-foreground: var(--base-color-neutral-950);
 	--destructive: var(--base-color-red-600);
-	--border: var(--base-color-olive-200);
-	--input: var(--base-color-olive-200);
-	/* Resting boundary for prominent "shell" controls — navigation/save/outline
-	   buttons and the region-filter select — that must read as first-level chrome.
-	   Needs ≥3:1 contrast against both --sidebar (cream) and white --card, which
-	   --border/--input (olive-200) fall well short of. Second-level form controls
-	   (inputs, selects, textareas, checkboxes) intentionally use the softer
-	   --input instead, for a quieter luma-style feel. */
-	--control-border: var(--base-color-olive-600);
-	/* Section separators (profile/editor divide rules, sticky save-bar and
-	   drawer header/footer borders): must read clearly on the cream --sidebar
-	   panel, where --border (olive-200) all but disappears. */
-	--separator: var(--base-color-olive-300);
-	--ring: var(--base-color-olive-400);
-	--chart-1: var(--base-color-yellow-300);
-	--chart-2: var(--base-color-yellow-500);
-	--chart-3: var(--base-color-yellow-600);
-	--chart-4: var(--base-color-yellow-700);
-	--chart-5: var(--base-color-yellow-800);
-	/* Cream paper panel: white cards read as elevated on it (design-direction). */
-	--sidebar: var(--base-color-cream-100);
-	--sidebar-foreground: var(--base-color-olive-950);
-	--sidebar-primary: var(--base-color-brand-600);
-	--sidebar-primary-foreground: var(--base-color-green-50);
-	/* Tuned against the cream --sidebar, not white: olive-100 measured 1.08:1
-	   there and was invisible. See DESIGN.md "Row Emphasis (hover/highlight)". */
-	--sidebar-accent: var(--base-color-cream-200);
-	--sidebar-accent-foreground: var(--base-color-olive-900);
-	--sidebar-border: var(--base-color-olive-200);
-	/* Focus ring for sidebar rows, which set outline-hidden — this is their only
-	   focus indicator, so it needs ≥3:1 (WCAG 2.2 SC 1.4.11) against both the cream
-	   --sidebar and the white --card. olive-400 measured 2.04:1 on cream; olive-600
-	   (the --control-border altitude) measures 3.734:1 / 4.260:1. */
-	--sidebar-ring: var(--base-color-olive-600);
+	--border: var(--base-color-neutral-200);
+	/* Unified interactive control & input border (≥3.7:1 on both --sidebar and white --card). */
+	--input: var(--base-color-neutral-500);
+	/* Section separators on the tinted --sidebar panel (1.43:1 against neutral-100). */
+	--separator: var(--base-color-neutral-300);
+	--ring: var(--base-color-neutral-500);
+	/* Soft sage-paper drawer & auth panel so white --card surfaces read as elevated. */
+	--sidebar: var(--base-color-neutral-100);
+	--sidebar-foreground: var(--base-color-neutral-950);
+	--sidebar-accent: var(--base-color-neutral-300);
+	--sidebar-accent-foreground: var(--base-color-neutral-950);
+	--sidebar-border: var(--base-color-neutral-200);
+	--sidebar-ring: var(--base-color-neutral-500);
 }
 
 [data-theme='client-demo'],
@@ -158,69 +104,47 @@
 
 	/* Base colors */
 	--base-color-white: oklch(1 0 0);
-	--base-color-ink-950: oklch(0.141 0.005 285.823);
-	--base-color-ink-900: oklch(0.21 0.006 285.885);
-	--base-color-ink-600: oklch(0.552 0.016 285.938);
-	--base-color-mist-50: oklch(0.985 0 0);
-	--base-color-mist-100: oklch(0.967 0.001 286.375);
-	--base-color-mist-200: oklch(0.92 0.004 286.32);
-	--base-color-mist-400: oklch(0.705 0.015 286.067);
+	--base-color-mist-100: oklch(0.967 0.002 286);
+	--base-color-mist-200: oklch(0.92 0.004 286);
+	--base-color-mist-300: oklch(0.84 0.008 286);
+	--base-color-ink-500: oklch(0.585 0.014 286);
+	--base-color-ink-600: oklch(0.51 0.016 286);
+	--base-color-ink-950: oklch(0.141 0.005 286);
+	--base-color-scrim: oklch(0 0 0 / 30%);
 	--base-color-brand-700: oklch(0.421 0.069 164.145);
-	--base-color-brand-50: oklch(0.982 0.018 155.826);
+	--base-color-map-base: #266050;
+	--base-color-map-network: #1f4e42;
+	--base-color-map-place-primary: #ffa08c;
+	--base-color-map-place-secondary: #ffc8af;
 	--base-color-green-50: oklch(0.982 0.018 155.826);
 	--base-color-green-300: oklch(0.845 0.12 157);
 	--base-color-green-600: oklch(0.52 0.13 157);
 	--base-color-green-950: oklch(0.21 0.045 160);
-	--base-color-yellow-600: oklch(0.58 0.13 85);
-	/* Warm amber for the animal-products chip (light fill + dark warm text). */
-	--base-color-amber-100: oklch(0.945 0.035 78);
-	--base-color-amber-900: oklch(0.415 0.062 55);
+	--base-color-yellow-600: oklch(0.6 0.14 78);
 	--base-color-red-600: oklch(0.577 0.245 27.325);
-	--base-color-red-foreground: oklch(1 0 0);
-	--base-color-scrim: oklch(0 0 0 / 30%);
-	--base-color-map-popup: oklch(0.267 0.052 194.7);
-	--base-color-map-popup-foreground: var(--base-color-white);
-	--base-color-map-base: #266050;
-	--base-color-map-place-primary: #ffa08c;
-	--base-color-map-place-secondary: #ffc8af;
-	--base-color-map-network: #266050;
-	--base-color-chart-1: oklch(0.646 0.222 41.116);
-	--base-color-chart-2: oklch(0.6 0.118 184.704);
-	--base-color-chart-3: oklch(0.398 0.07 227.392);
-	--base-color-chart-4: oklch(0.828 0.189 84.429);
-	--base-color-chart-5: oklch(0.769 0.188 70.08);
 
 	/* typography */
 	--font-family-body: var(--base-font-inter);
 	--font-family-heading: var(--base-font-serif);
 
-	/* app tokens */
+	/* app status tokens */
 	--success: var(--base-color-green-600);
 	--success-muted: var(--base-color-green-50);
 	--success-foreground: var(--base-color-green-950);
 	--success-border: var(--base-color-green-300);
 	--warning: var(--base-color-yellow-600);
 	--overlay: var(--base-color-scrim);
-	--auth-panel: var(--base-color-mist-100);
-	/* Product-category chips; see the teikei theme for usage. */
-	--chip-food: var(--base-color-green-50);
-	--chip-food-foreground: var(--base-color-green-950);
 
 	/* map tokens */
 	--map-base: var(--base-color-map-base);
 	--map-place-primary: var(--base-color-map-place-primary);
 	--map-place-secondary: var(--base-color-map-place-secondary);
-	--map-cluster-primary: var(--base-color-map-place-primary);
-	/* Selected/hovered marker emphasis (spec F13) — salmon from the peach family. */
-	--map-marker-selected: var(--base-color-map-place-primary);
-	/* Translucent deep-green backdrop behind grouped cluster icons. */
-	--map-cluster-circle: color-mix(in srgb, var(--base-color-map-base) 82%, transparent);
 	--map-network-line: var(--base-color-map-network);
 	--map-network-line-width: 3;
 	--map-font-regular: var(--base-font-roboto-regular);
 	--map-font-bold: var(--base-font-roboto-bold);
-	--map-popup: var(--base-color-map-popup);
-	--map-popup-foreground: var(--base-color-map-popup-foreground);
+	--map-popup: var(--base-color-map-network);
+	--map-popup-foreground: var(--base-color-white);
 
 	/* shadcn tokens */
 	--radius: var(--base-radius);
@@ -231,31 +155,22 @@
 	--popover: var(--base-color-white);
 	--popover-foreground: var(--base-color-ink-950);
 	--primary: var(--base-color-brand-700);
-	--primary-foreground: var(--base-color-brand-50);
+	--primary-foreground: var(--base-color-white);
 	--secondary: var(--base-color-mist-100);
-	--secondary-foreground: var(--base-color-ink-900);
+	--secondary-foreground: var(--base-color-ink-950);
 	--muted: var(--base-color-mist-100);
 	--muted-foreground: var(--base-color-ink-600);
 	--accent: var(--base-color-mist-100);
-	--accent-foreground: var(--base-color-ink-900);
+	--accent-foreground: var(--base-color-ink-950);
 	--destructive: var(--base-color-red-600);
 	--border: var(--base-color-mist-200);
-	--input: var(--base-color-mist-200);
-	--control-border: var(--base-color-ink-600);
-	/* Section separators; see the teikei theme for usage. */
-	--separator: var(--base-color-mist-400);
+	--input: var(--base-color-ink-500);
+	--separator: var(--base-color-mist-300);
 	--ring: var(--base-color-brand-700);
-	--chart-1: var(--base-color-chart-1);
-	--chart-2: var(--base-color-chart-2);
-	--chart-3: var(--base-color-chart-3);
-	--chart-4: var(--base-color-chart-4);
-	--chart-5: var(--base-color-chart-5);
-	--sidebar: var(--base-color-mist-50);
+	--sidebar: var(--base-color-mist-100);
 	--sidebar-foreground: var(--base-color-ink-950);
-	--sidebar-primary: var(--base-color-brand-700);
-	--sidebar-primary-foreground: var(--base-color-brand-50);
-	--sidebar-accent: var(--base-color-mist-200);
-	--sidebar-accent-foreground: var(--base-color-ink-900);
+	--sidebar-accent: var(--base-color-mist-300);
+	--sidebar-accent-foreground: var(--base-color-ink-950);
 	--sidebar-border: var(--base-color-mist-200);
 	--sidebar-ring: var(--base-color-brand-700);
 }
