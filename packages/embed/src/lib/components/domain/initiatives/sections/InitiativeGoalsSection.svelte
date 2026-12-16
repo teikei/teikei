@@ -48,6 +48,7 @@
 					<Field.Field orientation="horizontal">
 						<Checkbox
 							id={`goal-${goal.id}`}
+							class="bg-background"
 							checked={$formData.goals.includes(String(goal.id))}
 							onCheckedChange={(checked) => handleGoalToggle(String(goal.id), checked === true)}
 						/>

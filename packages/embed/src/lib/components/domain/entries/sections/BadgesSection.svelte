@@ -37,6 +37,7 @@
 					<Field.Field orientation="horizontal">
 						<Checkbox
 							id={`${idPrefix}-${badge.id}`}
+							class="bg-background"
 							checked={$formData.badges.includes(String(badge.id))}
 							onCheckedChange={(checked) => handleBadgeToggle(String(badge.id), checked === true)}
 						/>

@@ -228,6 +228,7 @@
 					<Checkbox
 						id="depot-editor-connect-foreign-farms"
 						data-testid="depot-input-connect-foreign-farms"
+						class="bg-background"
 						bind:checked={connectForeignFarms}
 					/>
 					<Field.Label for="depot-editor-connect-foreign-farms" class="font-normal">

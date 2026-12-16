@@ -224,7 +224,7 @@
 	<Field.Label for={id}
 		>{label}{#if required}<span aria-hidden="true"> *</span>{/if}</Field.Label
 	>
-	<InputGroup.Root>
+	<InputGroup.Root class="bg-background">
 		<InputGroup.Input
 			{id}
 			data-testid={testId}

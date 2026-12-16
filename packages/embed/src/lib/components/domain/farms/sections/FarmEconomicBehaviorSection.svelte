@@ -25,7 +25,11 @@
 {#if mode === 'edit'}
 	<ProfileSection card testId="profile-section-economic" title={m.editor_section_economic()}>
 		<Field.Field orientation="horizontal">
-			<Checkbox id="acts-ecological" bind:checked={$formData.actsEcological} />
+			<Checkbox
+				id="acts-ecological"
+				class="bg-background"
+				bind:checked={$formData.actsEcological}
+			/>
 			<Field.Label for="acts-ecological" class="font-normal">
 				{m.editor_field_acts_ecological()}
 			</Field.Label>

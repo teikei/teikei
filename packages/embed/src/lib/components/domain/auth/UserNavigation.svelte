@@ -55,7 +55,7 @@
 					</AppButton>
 				{/snippet}
 			</DropdownMenu.Trigger>
-			<DropdownMenu.Content align="end">
+			<DropdownMenu.Content align="end" class="rounded-lg">
 				<DropdownMenu.Item onclick={handleManageEntries}>
 					<List class="size-4" />
 					{m.nav_my_entries()}

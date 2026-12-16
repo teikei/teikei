@@ -25,7 +25,7 @@
 <Button
 	{variant}
 	size="icon"
-	class={cn('rounded-full', className)}
+	class={cn('rounded-full', variant === 'outline' && 'border-input dark:hover:bg-muted', className)}
 	{...restProps}
 	aria-label={label}
 >

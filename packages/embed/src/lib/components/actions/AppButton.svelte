@@ -27,7 +27,11 @@
 <Button
 	{variant}
 	size="default"
-	class={cn(shape === 'pill' && 'rounded-full', className)}
+	class={cn(
+		shape === 'pill' ? 'rounded-full' : 'rounded-lg',
+		variant === 'outline' && 'border-input dark:hover:bg-muted',
+		className
+	)}
 	{...restProps}
 >
 	{@render children?.()}

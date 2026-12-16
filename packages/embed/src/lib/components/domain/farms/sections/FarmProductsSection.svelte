@@ -59,6 +59,7 @@
 							<Field.Field orientation="horizontal">
 								<Checkbox
 									id={`product-${product.id}`}
+									class="bg-background"
 									checked={$formData.products.includes(String(product.id))}
 									onCheckedChange={(checked) =>
 										handleProductToggle(String(product.id), checked === true)}
