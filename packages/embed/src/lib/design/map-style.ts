@@ -4,7 +4,7 @@ import {
 	type OsmOptions,
 	type TileJSONSpecification
 } from '@versatiles/style';
-import type { StyleSpecification } from 'maplibre-gl';
+import type { ExpressionSpecification, StyleSpecification } from 'maplibre-gl';
 import chroma from 'chroma-js';
 import type { MapDesignTokens } from '$lib/design/themes';
 
@@ -30,8 +30,21 @@ function createMapColorScale(baseColor: string): MapColorScale {
 	) as MapColorScale;
 }
 
+// Light tints of the base colour, for features drawn on the dark map canvas: labels are near
+// white, country borders lighter than state borders.
+function createMapTints(baseColor: string) {
+	const tint = (amount: number) => chroma.mix('#ffffff', baseColor, amount, 'lab').hex();
+
+	return {
+		label: tint(0.08),
+		countryBoundary: tint(0.2),
+		stateBoundary: tint(0.4)
+	};
+}
+
 function createDefaultColors(theme: MapDesignTokens): ColorsOptions {
 	const map = createMapColorScale(theme.baseColor);
+	const tints = createMapTints(theme.baseColor);
 
 	return {
 		background: map[450],
@@ -68,12 +81,12 @@ function createDefaultColors(theme: MapDesignTokens): ColorsOptions {
 		transitSubway: map[450],
 		transitCycle: map[300],
 		transitFoot: map[300],
-		boundary: map[600],
-		boundaryDisputed: map[600],
-		label: map[950],
-		labelHalo: map[350],
-		labelWater: map[900],
-		labelHousenumber: map[900],
+		boundary: tints.countryBoundary,
+		boundaryDisputed: tints.countryBoundary,
+		label: tints.label,
+		labelHalo: map[800],
+		labelWater: tints.label,
+		labelHousenumber: tints.label,
 
 		// Not part of the design yet — these features are not styled
 		// deliberately, they just take the base shade.
@@ -102,6 +115,57 @@ const osmTileJson: TileJSONSpecification = {
 	vector_layers: []
 };
 
+type StyleLayer = StyleSpecification['layers'][number];
+type LinePaint = NonNullable<Extract<StyleLayer, { type: 'line' }>['paint']>;
+
+function zoomInterpolate(...stops: number[]): ExpressionSpecification {
+	return ['interpolate', ['linear'], ['zoom'], ...stops];
+}
+
+const stateBoundaryWidth = [7, 1.5, 10, 2.5, 14, 3];
+const stateBoundaryCasingWidth = stateBoundaryWidth.map((value, index) =>
+	index % 2 === 0 ? value : value + 2
+);
+
+// The versatiles colour options cover line colours only. Widths, dashes and opacity of the
+// boundary layers are set on the generated layers, so borders stay visible on the dark canvas
+// and country borders stay stronger than state borders. Tiles carry state lines from z7 only.
+function styleBoundaryLayers(layers: StyleLayer[], theme: MapDesignTokens) {
+	const map = createMapColorScale(theme.baseColor);
+	const tints = createMapTints(theme.baseColor);
+
+	const paint: Record<string, LinePaint> = {
+		'boundary-state': {
+			'line-color': tints.stateBoundary,
+			'line-opacity': 1,
+			'line-width': zoomInterpolate(...stateBoundaryWidth)
+		},
+		'boundary-state:outline': {
+			'line-color': map[800],
+			'line-opacity': 1,
+			'line-width': zoomInterpolate(...stateBoundaryCasingWidth)
+		},
+		'boundary-country': { 'line-width': zoomInterpolate(0, 0, 3, 1, 7, 2, 10, 4) },
+		'boundary-country-disputed': { 'line-width': zoomInterpolate(0, 0, 3, 1, 7, 2, 10, 4) },
+		'boundary-country:outline': { 'line-color': map[800], 'line-opacity': 1 },
+		'boundary-country-disputed:outline': { 'line-color': map[800], 'line-opacity': 1 }
+	};
+
+	for (const [id, linePaint] of Object.entries(paint)) {
+		const layer = layers.find((candidate) => candidate.id === id);
+
+		if (layer?.type !== 'line') {
+			throw new Error(`Basemap style has no line layer "${id}" to style`);
+		}
+
+		layer.paint = { ...layer.paint, ...linePaint };
+
+		if (id === 'boundary-state') {
+			delete layer.paint['line-dasharray'];
+		}
+	}
+}
+
 export function getMapStyle(
 	styleOptions: Omit<OsmOptions, 'theme'> & {
 		theme: MapDesignTokens;
@@ -123,11 +187,13 @@ export function getMapStyle(
 		projection: 'mercator',
 		sky: false,
 		...osmOptions
-	});
+	}) as StyleSpecification;
+
+	styleBoundaryLayers(style.layers, theme);
 
 	if (transitionDuration != null) {
 		style.transition = { duration: transitionDuration, delay: 0 };
 	}
 
-	return style as StyleSpecification;
+	return style;
 }
