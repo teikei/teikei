@@ -98,7 +98,11 @@ export const routeBuilders = {
 			)}`
 	},
 	discovery: {
-		location: (id: string) => toHashRoute(`/locations/${encodeURIComponent(id)}`),
+		// Named places (cities) link by their number; the geocoder expands it.
+		location: (id: string) =>
+			toHashRoute(
+				`/locations/${encodeURIComponent(id.replace(/^here:cm:namedplace:(?=\d+$)/, ''))}`
+			),
 		position: (lat: number | string, lon: number | string) => toHashRoute(`/position/${lat},${lon}`)
 	},
 	mainEntryDetail: (resource: MainEntryResource, id: string) => {

@@ -25,7 +25,9 @@ export default (app: Application) => {
   const entriesSearch = createEntriesSearchRepository(app.get('kysely'))
 
   const parseSuggestion = (item: HereItem): Suggestion | null => {
-    if (!item.address) {
+    // Districts (Landkreise, Stadtkreise, Bezirke) only repeat the city of the
+    // same name.
+    if (!item.address || item.administrativeAreaType === 'county') {
       return null
     }
 

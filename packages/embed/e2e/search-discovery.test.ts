@@ -133,6 +133,39 @@ test('search location selection and position deep-link recenter map list', async
 	await expect(page.getByText('Farm Main')).toBeHidden();
 });
 
+test('city selection links by place number and frames the whole place', async ({ page }) => {
+	await page.route(/\/autocomplete(?:\/)?(?:\?.*)?$/, (route) =>
+		fulfillJson(route, [
+			{ id: 'here:cm:namedplace:20236524', title: 'Alpenland', type: 'location' }
+		])
+	);
+	const geocodedIds: string[] = [];
+	await page.route(/\/geocoder(?:\/)?(?:\?.*)?$/, (route) => {
+		geocodedIds.push((route.request().postDataJSON() as { locationid: string }).locationid);
+		// Display area spanning Zurich and Munich.
+		return fulfillJson(route, {
+			id: 'here:cm:namedplace:20236524',
+			latitude: 47.75,
+			longitude: 10,
+			bbox: [8.4, 47.3, 11.7, 48.2]
+		});
+	});
+
+	await page.goto('/#/position/47.376887,8.541694');
+	await expect(page.getByText(entriesCountLabel(1))).toBeVisible({ timeout: 15000 });
+	await page.getByPlaceholder(/Search|Suchen|Rechercher/).fill('Alpen');
+	await page
+		.getByTestId('search-suggestions')
+		.getByRole('option', { name: 'Alpenland' })
+		.click({ noWaitAfter: true });
+
+	await expect.poll(() => page.url(), { timeout: 15000 }).toContain('#/locations/20236524');
+	expect(geocodedIds).toContain('20236524');
+	await expect(page.getByText(entriesCountLabel(2))).toBeVisible({ timeout: 15000 });
+	await expect(page.getByText('Farm Zurich')).toBeVisible();
+	await expect(page.getByText('Farm Main')).toBeVisible();
+});
+
 function farmDetailResponse(id: string, name: string, coordinates: [number, number]) {
 	return {
 		type: 'Feature',
@@ -179,9 +212,10 @@ test('grouped command search shows headings and a designed empty state', async (
 		timeout: 15000
 	});
 	await expect(suggestions.getByRole('option', { name: 'Farm Main' })).toBeVisible();
-	// Grouped section headings (Locations / Farms) render above their results.
-	await expect(suggestions.getByText('Orte')).toBeVisible();
-	await expect(suggestions.getByText('Höfe')).toBeVisible();
+	// Grouped section headings render above their results, entries before places.
+	const placesBox = await suggestions.getByText('Orte').boundingBox();
+	const farmsBox = await suggestions.getByText('Höfe').boundingBox();
+	expect(farmsBox && placesBox && farmsBox.y < placesBox.y).toBe(true);
 
 	// A query with no matches shows the designed empty state, not a blank panel.
 	await search.fill('zzz');
