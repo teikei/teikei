@@ -15,7 +15,7 @@
 
 ## 4. Documentation
 
-- [ ] 4.1 Add a short note to `packages/embed/src/lib/design/DESIGN.md` under the map tokens: basemap labels are light tints with a dark halo on the dark canvas; state borders are light solid lines from z7 (tile data starts there); country borders are stronger than state borders; colours are derived from `--map-base` in `map-style.ts`.
+- [x] 4.1 Add a short note to `packages/embed/src/lib/design/DESIGN.md` under the map tokens: basemap labels are light tints with a dark halo on the dark canvas; state borders are light solid lines from z7 (tile data starts there); country borders are stronger than state borders; colours are derived from `--map-base` in `map-style.ts`.
 
 ## 5. Visual check and integration
 

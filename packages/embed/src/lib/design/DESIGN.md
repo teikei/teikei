@@ -26,6 +26,10 @@ Tokens live in two layers, both defined per theme in `theme-vars.css`:
     `--map-font-*`. They have no Tailwind utilities: the map style reads them from TypeScript
     (`themes.ts` → `map-style.ts`), and `Popup.svelte` uses `--map-popup*` directly in its scoped
     CSS.
+  - basemap labels and borders have no tokens of their own: `map-style.ts` derives them from
+    `--map-base`. Labels are light tints with a dark halo on the dark canvas; state borders are
+    light solid lines from zoom 7 (the tiles carry them from there); country borders are wider and
+    lighter than state borders. `map-style.spec.ts` checks their contrast for every theme.
   - font tokens: `--font-family-body`, `--font-family-heading` (role names; any `--base-font-*` can back either).
   - `--radius`, the base for the derived `--radius-*` steps.
 
