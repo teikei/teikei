@@ -178,7 +178,6 @@ api/build
 
 
 # AI
-.claude
 .continue
 .cursor
 .codex
@@ -186,4 +185,18 @@ api/build
 .context
 .superset
 .ai
-.agents
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/openspec*/
+!.claude/skills/.openspec-target
+!.claude/skills/shadcn-svelte
+!.claude/skills/svelte-code-writer
+!.claude/skills/svelte-core-bestpractices
+.agents/*
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/openspec*/
+!.agents/skills/.openspec-target
+!.agents/skills/shadcn-svelte
+!.agents/skills/svelte-code-writer
+!.agents/skills/svelte-core-bestpractices
