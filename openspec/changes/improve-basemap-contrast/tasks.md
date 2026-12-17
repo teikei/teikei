@@ -11,7 +11,7 @@
 
 ## 3. Unit test
 
-- [ ] 3.1 Add `packages/embed/src/lib/design/map-style.spec.ts` (vitest `server` project). It builds `getMapStyle()` for every distinct `--base-color-map-base` value in `src/lib/design/theme-vars.css` and asserts, from the generated layers' paint properties, the spec's label, halo, state border and country border requirements: contrast thresholds via `chroma.contrast`; `boundary-state` minzoom 7, opacity 1 at z7, no dasharray; country width ≥ state width at z7, z10 and z14. Evaluate zoom expressions with a small local evaluator for `interpolate`/`linear` stops if `@maplibre/maplibre-gl-style-spec` is not a direct dependency (do not add a dependency just for the test). Verify it passes with `npm run test:unit -- --run --project server src/lib/design/map-style.spec.ts`, and that it fails when the post-processing step is removed.
+- [x] 3.1 Add `packages/embed/src/lib/design/map-style.spec.ts` (vitest `server` project). It builds `getMapStyle()` for every distinct `--base-color-map-base` value in `src/lib/design/theme-vars.css` and asserts, from the generated layers' paint properties, the spec's label, halo, state border and country border requirements: contrast thresholds via `chroma.contrast`; `boundary-state` minzoom 7, opacity 1 at z7, no dasharray; country width ≥ state width at z7, z10 and z14. Evaluate zoom expressions with a small local evaluator for `interpolate`/`linear` stops if `@maplibre/maplibre-gl-style-spec` is not a direct dependency (do not add a dependency just for the test). Verify it passes with `npm run test:unit -- --run --project server src/lib/design/map-style.spec.ts`, and that it fails when the post-processing step is removed.
 
 ## 4. Documentation
 
