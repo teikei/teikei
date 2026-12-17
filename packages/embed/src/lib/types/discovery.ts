@@ -8,4 +8,6 @@ export interface DiscoveryFocus {
 	longitude: number;
 	id?: string;
 	coords?: string;
+	/** Area to frame, as `[west, south, east, north]`; location focus only. */
+	bbox?: [number, number, number, number];
 }

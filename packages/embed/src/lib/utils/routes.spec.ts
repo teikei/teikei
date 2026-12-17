@@ -37,6 +37,22 @@ describe('routes utils', () => {
 		);
 	});
 
+	it('links named places by their number and other places by their full id', () => {
+		const city = routeBuilders.discovery.location('here:cm:namedplace:20236524');
+		const street = routeBuilders.discovery.location('here:af:streetsection:abc');
+
+		expect(city).toBe('#/locations/20236524');
+		expect(street).toBe('#/locations/here%3Aaf%3Astreetsection%3Aabc');
+		expect(parseHashRoute(city)).toMatchObject({
+			kind: 'location',
+			params: { id: '20236524' }
+		});
+		expect(parseHashRoute(street)).toMatchObject({
+			kind: 'location',
+			params: { id: 'here:af:streetsection:abc' }
+		});
+	});
+
 	it('parses canonical dynamic routes with params and query', () => {
 		const parsed = parseHashRoute('#/farms/farm-123/edit?tab=contact');
 

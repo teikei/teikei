@@ -33,13 +33,13 @@
 		inputEl = $bindable(null)
 	}: Props = $props();
 
-	// Grouped, icon-labelled sections in a fixed order (Locations first, matching
-	// the Google-Maps model of geography-then-entries).
+	// Grouped, icon-labelled sections in a fixed order: entries first, places
+	// from the geocoder last.
 	const GROUPS: { type: AutocompleteSuggestionType; heading: () => string }[] = [
-		{ type: 'location', heading: m.map_sidebar_search_group_locations },
 		{ type: 'farm', heading: m.map_sidebar_search_group_farms },
 		{ type: 'depot', heading: m.map_sidebar_search_group_depots },
-		{ type: 'initiative', heading: m.map_sidebar_search_group_initiatives }
+		{ type: 'initiative', heading: m.map_sidebar_search_group_initiatives },
+		{ type: 'location', heading: m.map_sidebar_search_group_locations }
 	];
 
 	const grouped = $derived(

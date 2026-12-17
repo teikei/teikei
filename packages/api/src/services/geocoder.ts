@@ -19,6 +19,8 @@ export type HereItem = {
     countryCode: string
   }
   position: { lat: number; lng: number }
+  // Only in lookup results; the area to show the place in.
+  mapView?: { west: number; south: number; east: number; north: number }
 }
 
 // TODO better error handling
@@ -32,13 +34,17 @@ export default (app: Application) => {
         throw new BadRequest('locationid is required')
       }
 
+      // Frontends link to named places by their number alone.
+      const locationId = /^\d+$/.test(data.locationid)
+        ? `here:cm:namedplace:${data.locationid}`
+        : data.locationid
       const response = await axios.get<HereItem>(LOOKUP_URL, {
         params: {
           apikey: config.apiKey,
-          id: data.locationid
+          id: locationId
         }
       })
-      const { id, address, position } = response.data
+      const { id, address, position, mapView } = response.data
 
       return {
         id,
@@ -49,7 +55,10 @@ export default (app: Application) => {
         state: address.state,
         country: address.countryCode,
         longitude: position.lng,
-        latitude: position.lat
+        latitude: position.lat,
+        ...(mapView && {
+          bbox: [mapView.west, mapView.south, mapView.east, mapView.north]
+        })
       }
     }
   }

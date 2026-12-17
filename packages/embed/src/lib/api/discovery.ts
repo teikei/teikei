@@ -31,6 +31,7 @@ export interface GeocoderLocationResponse {
 	country?: string;
 	longitude: number;
 	latitude: number;
+	bbox?: [number, number, number, number];
 }
 
 export async function getAutocompleteSuggestions(

@@ -12,7 +12,8 @@ export const load: PageLoad = ({ params }) =>
 				kind: 'location' as const,
 				id: params.id,
 				latitude: geocodeResult.latitude,
-				longitude: geocodeResult.longitude
+				longitude: geocodeResult.longitude,
+				bbox: geocodeResult.bbox
 			}
 		};
 	});

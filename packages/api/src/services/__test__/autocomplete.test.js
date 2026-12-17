@@ -1,3 +1,4 @@
+import axios from 'axios'
 import {
   getTestDbConnectionString,
   setupIntegrationTestDb,
@@ -44,7 +45,63 @@ describe('autocomplete service', () => {
     expect(app.service('autocomplete').remove).toEqual(undefined)
   })
 
-  it('creates autocomplete suggestions', () => {
-    // TODO extract here maps to component/service and mock it
+  describe('suggestions', () => {
+    const hereItem = (id, label, administrativeAreaType) => ({
+      id,
+      title: label,
+      administrativeAreaType,
+      position: { lat: 51.3, lng: 9.5 },
+      address: { label, countryCode: 'DEU' }
+    })
+    const suggestion = (id, title, administrativeAreaType) => ({
+      id,
+      title,
+      position: { lat: 51.3, lng: 9.5 },
+      type: 'location',
+      administrativeAreaType,
+      countryCode: 'DEU'
+    })
+
+    beforeEach(() => {
+      vi.spyOn(axios, 'get').mockResolvedValue({
+        data: {
+          items: [
+            hereItem('here:cm:namedplace:1', 'Kassel, Hessen', 'city'),
+            hereItem('here:cm:namedplace:2', 'Landkreis Kassel', 'county'),
+            hereItem('here:cm:namedplace:3', 'Hessen, Deutschland', 'state')
+          ]
+        }
+      })
+    })
+
+    it('leaves out districts but keeps cities and states', async () => {
+      expect(
+        await app
+          .service('autocomplete')
+          .create({ text: 'Kassel' }, { query: {} })
+      ).toEqual([
+        suggestion('here:cm:namedplace:1', 'Kassel, Hessen', 'city'),
+        suggestion('here:cm:namedplace:3', 'Hessen, Deutschland', 'state')
+      ])
+    })
+
+    it('lists matching entries before places', async () => {
+      await app
+        .get('kysely')
+        .insertInto('farms')
+        .values({ name: 'Kasseler Hof', city: 'Kassel' })
+        .execute()
+      await app.service('searchindex').create({})
+
+      const result = await app
+        .service('autocomplete')
+        .create({ text: 'Kassel' }, { query: { entries: 'true' } })
+
+      expect(result.map(({ title }) => title)).toEqual([
+        'Kasseler Hof',
+        'Kassel, Hessen',
+        'Hessen, Deutschland'
+      ])
+    })
   })
 })

@@ -231,6 +231,15 @@
 		pendingFocus = null;
 		pendingDiscoveryFocus = null;
 
+		if (focus.bbox) {
+			map.fitBounds(focus.bbox, {
+				padding: currentFitPadding(),
+				maxZoom: zoom.searchResult,
+				duration: FOCUS_DURATION_MS
+			});
+			return;
+		}
+
 		map.flyTo({
 			center: [focus.longitude, focus.latitude],
 			zoom: zoom.searchResult,
