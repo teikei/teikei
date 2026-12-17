@@ -19,8 +19,8 @@
 
 ## 5. Visual check and integration
 
-- [ ] 5.1 Run the embed dev server and screenshot the map at z6 (default Germany view), z8 and z12 in the `teikei` and `client-demo` themes. Confirm that labels are readable, state borders are visible from z7 and weaker than country borders, and that labels do not overpower the peach markers or the network lines. Adjust the tint mix amounts if needed, keeping the unit test green.
-- [ ] 5.2 In `packages/embed`, run `npm run lint`, `npm run check`, `npm run test:unit -- --run` and the mocked e2e suite (`npm run test:e2e`), and verify all pass.
+- [x] 5.1 Run the embed dev server and screenshot the map at z6 (default Germany view), z8 and z12 in the `teikei` and `client-demo` themes. Confirm that labels are readable, state borders are visible from z7 and weaker than country borders, and that labels do not overpower the peach markers or the network lines. Adjust the tint mix amounts if needed, keeping the unit test green.
+- [x] 5.2 In `packages/embed`, run `npm run lint`, `npm run check`, `npm run test:unit -- --run` and the mocked e2e suite (`npm run test:e2e`), and verify all pass.
 
 ## Workflow follow-up
 
