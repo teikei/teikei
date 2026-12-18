@@ -86,13 +86,14 @@
 			{#each features as feature (`${feature.properties?.type}-${feature.properties?.id}`)}
 				{@const props = feature.properties}
 				{@const key = entryHoverKey(props)}
+				{@const isHighlighted = hoveredEntry.key === key}
 				<Sidebar.MenuItem data-testid="entry-item">
 					<Sidebar.MenuButton
 						size="lg"
-						class="h-auto py-2 data-highlighted:bg-sidebar-accent"
+						class="-mx-2 h-auto w-auto rounded-none border-t border-sidebar-border bg-white px-5 py-1 transition-colors duration-300 hover:bg-transparent data-highlighted:bg-transparent"
 						data-testid="entry-row"
 						data-entry-key={key}
-						data-highlighted={hoveredEntry.key === key ? '' : undefined}
+						data-highlighted={isHighlighted ? '' : undefined}
 						onclick={(event: MouseEvent) => handleRowClick(event, feature)}
 						onmouseenter={() => hoveredEntry.setHover(props, 'list')}
 						onmouseleave={() => hoveredEntry.clear(props)}
@@ -105,7 +106,7 @@
 								data-sveltekit-preload-data="tap"
 								{...rowProps}
 							>
-								<EntryCard entry={props} />
+								<EntryCard entry={props} {isHighlighted} />
 							</a>
 						{/snippet}
 					</Sidebar.MenuButton>
