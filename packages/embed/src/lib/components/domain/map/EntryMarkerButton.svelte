@@ -62,12 +62,12 @@
 
 	.marker-icon {
 		position: relative;
-		width: 32px;
-		height: 32px;
+		width: 30px;
+		height: 30px;
 		transition:
 			transform 150ms ease,
 			filter 150ms ease;
-		transform-origin: center;
+		transform-origin: bottom center;
 		filter: var(--marker-drop-shadow);
 	}
 
