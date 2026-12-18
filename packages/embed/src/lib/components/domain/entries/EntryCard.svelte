@@ -49,14 +49,14 @@
 
 <div
 	class={cn(
-		'flex w-full min-w-0 items-center gap-3 rounded-md transition-colors',
+		'flex w-full min-w-0 items-center gap-4 transition-colors',
 		entry.type !== 'Depot' && 'min-h-20'
 	)}
 >
 	<div class="relative isolate flex shrink-0 items-center justify-center">
 		<span
 			class={cn(
-				'absolute -inset-3 z-0 rounded-full bg-white transition-opacity duration-300',
+				'absolute -inset-2 z-0 rounded-full bg-card transition-opacity duration-300',
 				isHighlighted ? 'opacity-100' : 'opacity-0'
 			)}
 			aria-hidden="true"

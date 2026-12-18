@@ -90,7 +90,7 @@
 				<Sidebar.MenuItem data-testid="entry-item">
 					<Sidebar.MenuButton
 						size="lg"
-						class="-mx-2 h-auto w-auto rounded-none border-t border-sidebar-border bg-white px-5 py-1 transition-colors duration-300 hover:bg-transparent data-highlighted:bg-transparent"
+						class="-mx-2 h-auto w-auto rounded-none border-t border-sidebar-border bg-card px-5 py-1 transition-colors duration-300 hover:bg-transparent data-highlighted:bg-transparent"
 						data-testid="entry-row"
 						data-entry-key={key}
 						data-highlighted={isHighlighted ? '' : undefined}
