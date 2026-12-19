@@ -14,9 +14,11 @@ The map search mixes community entries and places in a way that buries what peop
 ## Capabilities
 
 ### New Capabilities
+
 - `place-search`: what the map search returns and how selecting a place result is addressed in the URL and shown on the map.
 
 ### Modified Capabilities
+
 <!-- none -->
 
 ## Impact

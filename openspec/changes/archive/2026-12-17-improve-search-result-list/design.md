@@ -14,10 +14,12 @@ See proposal.md (Why) for motivation and `specs/place-search/spec.md` for the re
 ## Goals / Non-Goals
 
 **Goals:**
+
 - Keep each fix in one place, so that every caller gets it: the county filter and ID expansion in the API, and group order in `SearchCommand`.
 - Keep old links (full IDs) and the legacy map working.
 
 **Non-Goals:**
+
 - No change to `packages/map`, to `/position/…` focus, or to the entry address field (`GeocoderField`).
 - No map preview inside the sidebar. "Show a map area" is read as framing the place's area on the main map (Kassel shown as a whole city).
 - No change to the order within a group, or to how entries are matched.
@@ -25,29 +27,35 @@ See proposal.md (Why) for motivation and `specs/place-search/spec.md` for the re
 ## Decisions
 
 ### 1. Reorder `GROUPS` instead of rendering the flat API order
+
 Move `location` to the end of `GROUPS` (farm, depot, initiative, location) and update the comment above it.
-*Alternative:* drop the grouping and render the API order. Rejected because the type headings and icons are an established part of the panel (#924), and the API order would only put entries first, not group them.
+_Alternative:_ drop the grouping and render the API order. Rejected because the type headings and icons are an established part of the panel (#924), and the API order would only put entries first, not group them.
 
 ### 2. Filter counties in `parseSuggestion`
+
 Return `null` for `administrativeAreaType === 'county'`. Null results are already dropped, so the existing filter handles them.
-*Alternative:* filter in the embed. Rejected because the widget, the sidebar and future callers would each need the filter, and the API would keep sending results that nobody shows.
+_Alternative:_ filter in the embed. Rejected because the widget, the sidebar and future callers would each need the filter, and the API would keep sending results that nobody shows.
 
 ### 3. Shorten in the route builder, expand in the API
+
 - `routeBuilders.discovery.location(id)` strips a leading `here:cm:namedplace:` when the remainder is all digits, then encodes as before.
 - `geocoder.ts` maps a `locationid` matching `^\d+$` to `here:cm:namedplace:<digits>` before calling HERE.
 - Other IDs pass through unchanged on both sides.
 - The route keeps `id` as given (`params.id`), so the map focus key stays stable.
 
-*Alternative:* expand in the embed loader. Rejected because widget links can land on a host page that runs the legacy map, which would then send the bare number to `/geocoder` and fail. Expanding in the API makes short links work for both frontends without touching `packages/map`.
+_Alternative:_ expand in the embed loader. Rejected because widget links can land on a host page that runs the legacy map, which would then send the bare number to `/geocoder` and fail. Expanding in the API makes short links work for both frontends without touching `packages/map`.
 
 ### 4. `bbox` as `[west, south, east, north]`
+
 - Add `mapView?: { west; south; east; north }` to `HereItem`.
 - Return `bbox: [west, south, east, north]` from `/geocoder` only when `mapView` is present.
 - The array order matches MapLibre's `LngLatBoundsLike`, so the embed can pass it to `fitBounds` directly.
 - Add `bbox?: [number, number, number, number]` to `GeocoderLocationResponse` and to `DiscoveryFocus`. The location loader passes it through.
 
 ### 5. Frame with `fitBounds`, keep `flyTo` as fallback
+
 In `applyDiscoveryFocusToMap`, when `focus.bbox` is set, call `map.fitBounds(focus.bbox, { padding: currentFitPadding(), maxZoom: zoom.searchResult, duration: FOCUS_DURATION_MS })`. Otherwise keep today's `flyTo`.
+
 - Capping at `zoom.searchResult` keeps small places (addresses, villages) no closer than today, and matches region browsing.
 - `currentFitPadding()` keeps the area clear of the desktop sidebar and the mobile sheet.
 

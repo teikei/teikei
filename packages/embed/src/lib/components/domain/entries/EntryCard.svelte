@@ -9,9 +9,10 @@
 	interface EntryCardProps {
 		entry: EntryProperties;
 		iconSize?: string;
+		isHighlighted?: boolean;
 	}
 
-	let { entry, iconSize = 'size-9' }: EntryCardProps = $props();
+	let { entry, iconSize = 'size-9', isHighlighted = false }: EntryCardProps = $props();
 
 	const icon = $derived(getPlaceIcon(entry.type));
 	const typeLabel = $derived(translateType(entry.type));
@@ -48,14 +49,21 @@
 
 <div
 	class={cn(
-		'flex w-full min-w-0 items-center gap-3 rounded-md transition-colors',
+		'flex w-full min-w-0 items-center gap-4 transition-colors',
 		entry.type !== 'Depot' && 'min-h-20'
 	)}
 >
-	<div class="flex shrink-0 items-center justify-center">
-		<img class={cn(iconSize, 'object-contain')} src={icon} alt={typeLabel} />
+	<div class="relative isolate flex shrink-0 items-center justify-center">
+		<span
+			class={cn(
+				'absolute -inset-2 z-0 rounded-full bg-card transition-opacity duration-300',
+				isHighlighted ? 'opacity-100' : 'opacity-0'
+			)}
+			aria-hidden="true"
+		></span>
+		<img class={cn(iconSize, 'relative z-10 object-contain')} src={icon} alt={typeLabel} />
 	</div>
-	<div class="flex min-w-0 flex-col">
+	<div class="ml-2 flex min-w-0 flex-col">
 		<span class="truncate text-sm font-medium text-foreground">{entry.name}</span>
 		{#if address}
 			<span class="truncate text-sm text-muted-foreground">{address}</span>
