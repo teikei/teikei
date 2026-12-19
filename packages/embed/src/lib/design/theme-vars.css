@@ -25,6 +25,7 @@
 	--base-color-scrim: oklch(0 0 0 / 30%);
 	--base-color-map-base: #266050;
 	--base-color-map-network: #1f4e42;
+	--base-color-map-popup: #16372f;
 	--base-color-map-place-primary: #ffa08c;
 	--base-color-map-place-secondary: #ffc8af;
 	--base-color-green-50: oklch(0.982 0.018 155.826);
@@ -54,7 +55,7 @@
 	--map-network-line-width: 3;
 	--map-font-regular: var(--base-font-roboto-regular);
 	--map-font-bold: var(--base-font-roboto-bold);
-	--map-popup: var(--base-color-map-network);
+	--map-popup: var(--base-color-map-popup);
 	--map-popup-foreground: var(--base-color-white);
 
 	/* shadcn tokens */
@@ -114,6 +115,7 @@
 	--base-color-brand-700: oklch(0.421 0.069 164.145);
 	--base-color-map-base: #266050;
 	--base-color-map-network: #1f4e42;
+	--base-color-map-popup: #16372f;
 	--base-color-map-place-primary: #ffa08c;
 	--base-color-map-place-secondary: #ffc8af;
 	--base-color-green-50: oklch(0.982 0.018 155.826);
@@ -143,7 +145,7 @@
 	--map-network-line-width: 3;
 	--map-font-regular: var(--base-font-roboto-regular);
 	--map-font-bold: var(--base-font-roboto-bold);
-	--map-popup: var(--base-color-map-network);
+	--map-popup: var(--base-color-map-popup);
 	--map-popup-foreground: var(--base-color-white);
 
 	/* shadcn tokens */
