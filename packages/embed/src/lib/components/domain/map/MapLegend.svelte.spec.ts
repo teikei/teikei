@@ -12,4 +12,14 @@ describe('MapLegend', () => {
 		await expect.element(view.getByText(/Initiativen|Initiatives/)).toBeVisible();
 		await expect.element(view.getByText(/Abholstellen|Depots|Dépôts/)).toBeVisible();
 	});
+
+	it('shows a dot instead of an icon for depots', () => {
+		const view = render(MapLegend, { props: { placement: 'inline' } });
+		const items = [...view.container.querySelectorAll('li')];
+		const depot = items.find((item) => /Abholstellen|Depots|Dépôts/.test(item.textContent ?? ''));
+
+		expect(depot?.querySelector('img')).toBeNull();
+		expect(depot?.querySelector('.depot-dot[aria-hidden="true"]')).not.toBeNull();
+		expect(items.filter((item) => item.querySelector('img'))).toHaveLength(2);
+	});
 });

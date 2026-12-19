@@ -25,14 +25,18 @@
 	aria-label={m.map_legend_label()}
 	data-testid="map-legend"
 	class={cn(
-		'inline-flex rounded-full border border-border bg-card px-3 py-2 text-xs font-medium text-foreground shadow-xl',
+		'map-legend inline-flex rounded-full px-3 py-2 text-xs font-medium shadow-xl',
 		placement === 'overlay' && 'map-legend--overlay'
 	)}
 >
 	<ul class="flex items-center gap-3">
 		{#each items as item (item.type)}
 			<li class="flex items-center gap-1 whitespace-nowrap">
-				<img class="size-5 shrink-0 object-contain" src={getPlaceIcon(item.type)} alt="" />
+				{#if item.type === 'depot'}
+					<span class="depot-dot size-2 shrink-0 rounded-full" aria-hidden="true"></span>
+				{:else}
+					<img class="size-5 shrink-0 object-contain" src={getPlaceIcon(item.type)} alt="" />
+				{/if}
 				<span>{item.label}</span>
 			</li>
 		{/each}
@@ -40,6 +44,15 @@
 </aside>
 
 <style>
+	.map-legend {
+		background: var(--map-network-line);
+		color: var(--map-popup-foreground);
+	}
+
+	.depot-dot {
+		background: var(--map-place-secondary);
+	}
+
 	/*
 	 * Positioned below --z-map-sidebar so an expanded mobile bottom sheet covers
 	 * the legend cleanly while the peeked sheet leaves it visible above the handle.
@@ -54,8 +67,9 @@
 	@media (max-width: 767px) {
 		.map-legend--overlay {
 			right: auto;
-			left: 10px;
+			left: 50%;
 			bottom: calc(var(--bottom-sheet-peek-height) + 8px);
+			transform: translateX(-50%);
 		}
 	}
 </style>

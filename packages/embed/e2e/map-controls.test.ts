@@ -126,3 +126,37 @@ test('map shows a legend for farms, initiatives, and depots', async ({ page }) =
 	await expect(legend.getByText(/Initiativen|Initiatives/)).toBeVisible();
 	await expect(legend.getByText(/Abholstellen|Depots|Dépôts/)).toBeVisible();
 });
+
+test('legend is centered on mobile and uses map network colors', async ({ page }) => {
+	await mockMap(page);
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/#/');
+
+	const legend = page.getByTestId('map-legend');
+	await expect(legend).toBeVisible({ timeout: 15000 });
+
+	const legendBox = (await legend.boundingBox())!;
+	const mapBox = (await page.locator('.maplibregl-map').boundingBox())!;
+	expect(
+		Math.abs(legendBox.x + legendBox.width / 2 - (mapBox.x + mapBox.width / 2))
+	).toBeLessThanOrEqual(1);
+
+	const colors = await legend.evaluate((element) => {
+		const reference = document.createElement('span');
+		reference.style.backgroundColor = 'var(--map-network-line)';
+		reference.style.color = 'var(--map-popup-foreground)';
+		element.appendChild(reference);
+		const legendStyle = getComputedStyle(element);
+		const referenceStyle = getComputedStyle(reference);
+		const result = {
+			background: legendStyle.backgroundColor,
+			text: legendStyle.color,
+			network: referenceStyle.backgroundColor,
+			foreground: referenceStyle.color
+		};
+		reference.remove();
+		return result;
+	});
+	expect(colors.background).toBe(colors.network);
+	expect(colors.text).toBe(colors.foreground);
+});
