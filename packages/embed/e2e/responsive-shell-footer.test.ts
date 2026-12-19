@@ -100,6 +100,28 @@ test('footer legal and attribution links are visible', async ({ page }) => {
 	);
 });
 
+test('mobile attribution starts collapsed and can be toggled', async ({ page }) => {
+	await mockEntries(page);
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/#/');
+
+	const attribution = page.locator('.maplibregl-ctrl-attrib');
+	const toggle = attribution.locator('.maplibregl-ctrl-attrib-button');
+	const credit = attribution.locator('a[href="https://www.openstreetmap.org/copyright"]');
+	const legend = page.getByTestId('map-legend');
+	await expect(toggle).toBeVisible({ timeout: 15000 });
+	await expect(credit).toBeHidden();
+	await expect(legend).toBeVisible();
+	const initialY = (await legend.boundingBox())!.y;
+
+	await toggle.click();
+	await expect(credit).toBeVisible();
+	await expect.poll(async () => Math.round(initialY - (await legend.boundingBox())!.y)).toBe(20);
+	await toggle.click();
+	await expect(credit).toBeHidden();
+	await expect.poll(async () => Math.round(initialY - (await legend.boundingBox())!.y)).toBe(0);
+});
+
 test('sidebar shell uses desktop width at lg breakpoints', async ({ page }) => {
 	await mockEntries(page);
 	await page.setViewportSize({ width: 1280, height: 900 });

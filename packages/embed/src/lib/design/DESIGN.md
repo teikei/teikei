@@ -57,6 +57,7 @@ needs a Tailwind utility.
 - **One green family, one peach family**: markers/clusters/network lines use the `--map-*`
   peach/teal tokens; no new hues in components beyond the status colors (`--success`, `--warning`,
   `--destructive`).
+- **Map popups** use a darker teal than network lines so their white text stands out.
 
 ## Typography Direction
 

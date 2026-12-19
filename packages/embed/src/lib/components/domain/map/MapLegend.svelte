@@ -68,8 +68,12 @@
 		.map-legend--overlay {
 			right: auto;
 			left: 50%;
-			bottom: calc(var(--bottom-sheet-peek-height) + 8px);
+			bottom: calc(var(--bottom-sheet-peek-height) + 25px);
 			transform: translateX(-50%);
+		}
+
+		:global(.map-container:has(.maplibregl-ctrl-attrib[open])) .map-legend--overlay {
+			bottom: calc(var(--bottom-sheet-peek-height) + 45px);
 		}
 	}
 </style>
