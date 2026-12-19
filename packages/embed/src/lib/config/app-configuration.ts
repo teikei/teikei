@@ -31,7 +31,7 @@ const defaultConfig = {
 	siteUrl: 'https://ernte-teilen.org/',
 	privacyUrl: 'https://ernte-teilen.org/datenschutz/',
 	imprintUrl: 'https://ernte-teilen.org/impressum/',
-	mapboxAboutUrl: 'https://maplibre.org/',
+	maptilesAboutUrl: 'https://versatiles.org/',
 	openStreetMapAboutUrl: 'https://www.openstreetmap.org/about/',
 	mapFeedbackUrl: 'https://www.mapbox.com/map-feedback/',
 	theme: defaultDesignThemeId,
@@ -95,7 +95,7 @@ function createConfiguration(): Configuration {
 		siteUrl: embedConfig.siteUrl ?? defaultConfig.siteUrl,
 		privacyUrl: embedConfig.privacyUrl ?? defaultConfig.privacyUrl,
 		imprintUrl: embedConfig.imprintUrl ?? defaultConfig.imprintUrl,
-		mapboxAboutUrl: embedConfig.mapboxAboutUrl ?? defaultConfig.mapboxAboutUrl,
+		maptilesAboutUrl: embedConfig.maptilesAboutUrl ?? defaultConfig.maptilesAboutUrl,
 		openStreetMapAboutUrl: embedConfig.openStreetMapAboutUrl ?? defaultConfig.openStreetMapAboutUrl,
 		mapFeedbackUrl: embedConfig.mapFeedbackUrl ?? defaultConfig.mapFeedbackUrl,
 		theme: getDesignThemeId(embedConfig.theme)

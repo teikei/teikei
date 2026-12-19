@@ -71,7 +71,10 @@ test('footer legal and attribution links are visible', async ({ page }) => {
 		attribution.locator('a[href="https://ernte-teilen.org/datenschutz/"]')
 	).toBeVisible();
 	await expect(attribution.locator('a[href="https://ernte-teilen.org/impressum/"]')).toBeVisible();
-	await expect(attribution.locator('a[href="https://maplibre.org/"]')).toBeVisible();
+	const versaTiles = attribution.locator('a[href="https://versatiles.org/"]');
+	await expect(versaTiles).toHaveText('VersaTiles');
+	const openStreetMap = attribution.locator('a[href="https://www.openstreetmap.org/copyright"]');
+	await expect(openStreetMap).toBeVisible();
 	await expect(attribution.locator('a[href="https://www.mapbox.com/map-feedback/"]')).toHaveCount(
 		0
 	);
@@ -85,10 +88,16 @@ test('footer legal and attribution links are visible', async ({ page }) => {
 	const indexImprint = attributionText.indexOf('Impressum');
 	const indexPrivacy = attributionText.indexOf('Datenschutz');
 	const indexMapData = attributionText.indexOf('Kartendaten:');
+	const indexOpenStreetMap = attributionText.indexOf('OpenStreetMap');
 	expect(indexSite).toBeGreaterThan(-1);
 	expect(indexImprint).toBeGreaterThan(indexSite);
 	expect(indexPrivacy).toBeGreaterThan(indexImprint);
 	expect(indexMapData).toBeGreaterThan(indexPrivacy);
+	expect(indexOpenStreetMap).toBeGreaterThan(attributionText.indexOf('VersaTiles'));
+	await expect(attribution.locator('.maplibregl-ctrl-attrib-inner a').last()).toHaveAttribute(
+		'href',
+		'https://www.openstreetmap.org/copyright'
+	);
 });
 
 test('sidebar shell uses desktop width at lg breakpoints', async ({ page }) => {

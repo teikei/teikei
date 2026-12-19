@@ -17,7 +17,7 @@ export interface EmbedConfig {
 	siteUrl: string | null;
 	privacyUrl: string | null;
 	imprintUrl: string | null;
-	mapboxAboutUrl: string | null;
+	maptilesAboutUrl: string | null;
 	openStreetMapAboutUrl: string | null;
 	mapFeedbackUrl: string | null;
 	theme: string | null;
@@ -45,7 +45,7 @@ export function readEmbedConfig(): EmbedConfig {
 		siteUrl: null,
 		privacyUrl: null,
 		imprintUrl: null,
-		mapboxAboutUrl: null,
+		maptilesAboutUrl: null,
 		openStreetMapAboutUrl: null,
 		mapFeedbackUrl: null,
 		theme: null
@@ -61,5 +61,10 @@ export function readEmbedConfig(): EmbedConfig {
 		return config;
 	}
 
-	return Object.assign({}, config, container.dataset);
+	return {
+		...config,
+		...container.dataset,
+		// Preserve existing embeds using the previous data attribute.
+		maptilesAboutUrl: container.dataset.maptilesAboutUrl ?? container.dataset.mapboxAboutUrl ?? null
+	};
 }
