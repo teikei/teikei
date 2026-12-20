@@ -267,6 +267,7 @@
 					{/snippet}
 				</Tooltip.Trigger>
 				<Tooltip.Content
+					role="tooltip"
 					class="bg-[var(--map-popup)] text-[var(--map-popup-foreground)]"
 					arrowClasses="bg-[var(--map-popup)] fill-[var(--map-popup)]"
 				>
