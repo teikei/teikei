@@ -8,6 +8,7 @@
 	import { Heading, Paragraph } from '$lib/components/typography';
 	import * as Accordion from '$lib/components/ui/accordion';
 	import { safeHttpUrl } from '$lib/utils/url';
+	import { getPlaceIcon } from '$lib/utils/marker-icons';
 	import type { DepotFeature, DepotProperties, FarmProperties } from '$lib/types/entries';
 	import type { Feature, Point } from 'geojson';
 	import ProfileSection from '../../entries/sections/ProfileSection.svelte';
@@ -40,6 +41,7 @@
 	const depotFeatures = $derived<Feature<Point, DepotProperties>[]>(
 		properties?.depots?.features ?? []
 	);
+	const depotIcon = getPlaceIcon('Depot');
 
 	let openItems = $state<string[]>([]);
 	// Proxy returns null for unset keys so bind:ref never receives undefined.
@@ -107,9 +109,10 @@
 							<div class="min-w-0 flex-1">
 								<Accordion.Trigger
 									level={6}
-									class="static min-w-0 gap-2 p-4 after:absolute after:inset-0 **:data-[slot=accordion-trigger-icon]:hidden"
+									class="static min-w-0 justify-start gap-2 p-4 after:absolute after:inset-0 **:data-[slot=accordion-trigger-icon]:hidden"
 								>
-									<span class="flex min-w-0 flex-col gap-0.5 text-left">
+									<img class="mt-1 size-9 shrink-0 object-contain" src={depotIcon} alt="" />
+									<span class="flex min-w-0 flex-1 flex-col gap-0.5 text-left">
 										<span class="truncate text-sm font-medium text-foreground">
 											{depot.properties.name}
 										</span>

@@ -42,6 +42,7 @@
 	import { defaults, superForm } from 'sveltekit-superforms';
 	import { zod4, zod4Client } from 'sveltekit-superforms/adapters';
 	import * as Sidebar from '$lib/components/ui/sidebar/index.js';
+	import * as Tooltip from '$lib/components/ui/tooltip/index.js';
 	import { SidebarScrollArea } from '$lib/components/layout';
 	import { AppButton, IconButton } from '$lib/components/actions';
 	import { Paragraph } from '$lib/components/typography';
@@ -251,14 +252,28 @@
 					{m.map_sidebar_action_edit()}
 				</AppButton>
 			{/if}
-			<IconButton
-				class="shrink-0"
-				data-testid="entry-detail-share"
-				label={m.entry_share_action()}
-				onclick={() => void handleShare()}
-			>
-				<LinkIcon />
-			</IconButton>
+			<Tooltip.Root>
+				<Tooltip.Trigger>
+					{#snippet child({ props })}
+						<IconButton
+							{...props}
+							class="shrink-0 border-0 bg-transparent text-muted-foreground hover:bg-transparent dark:hover:bg-transparent"
+							data-testid="entry-detail-share"
+							label={m.entry_share_action()}
+							onclick={() => void handleShare()}
+						>
+							<LinkIcon />
+						</IconButton>
+					{/snippet}
+				</Tooltip.Trigger>
+				<Tooltip.Content
+					role="tooltip"
+					class="bg-[var(--map-popup)] text-[var(--map-popup-foreground)]"
+					arrowClasses="bg-[var(--map-popup)] fill-[var(--map-popup)]"
+				>
+					{m.entry_share_action()}
+				</Tooltip.Content>
+			</Tooltip.Root>
 		{/if}
 	{/snippet}
 </EntryHeader>

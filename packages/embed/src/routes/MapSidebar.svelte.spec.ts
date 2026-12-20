@@ -460,11 +460,10 @@ describe('MapSidebar', () => {
 			.poll(() => !!document.querySelector('[data-testid="entry-contact-form"]'))
 			.toBe(true);
 		expect(document.querySelectorAll('[data-testid="entry-contact-back"]').length).toBe(1);
-		expect(
-			document
-				.querySelector('[data-testid="entry-contact-back"]')
-				?.parentElement?.querySelector('img')
-		).toBeTruthy();
+		const header = document
+			.querySelector('[data-testid="entry-contact-back"]')
+			?.closest('[data-slot="sidebar-header"]');
+		expect(header?.querySelector('img')).toBeTruthy();
 		// The only aria-labelled input in the sidebar is the search field.
 		expect(document.querySelectorAll('input[aria-label]').length).toBe(0);
 	});
@@ -491,7 +490,7 @@ describe('MapSidebar', () => {
 		expect(document.activeElement).toBe(messageField);
 	});
 
-	it('detail view header has back, icon, title and actions but no search or close', async () => {
+	it('detail view header has a trailing close control, icon, title and actions but no search', async () => {
 		pageState.url = new URL('http://localhost/#/farms/farm-1');
 		pageState.data = { detailData: createFarmDetail('farm-1', 'Farm One') };
 
@@ -500,12 +499,29 @@ describe('MapSidebar', () => {
 		await expect
 			.poll(() => !!document.querySelector('[data-testid="entry-detail-back"]'))
 			.toBe(true);
-		const header = document.querySelector('[data-testid="entry-detail-back"]')?.parentElement;
+		const closeButton = document.querySelector('[data-testid="entry-detail-back"]');
+		const header = closeButton?.closest('[data-slot="sidebar-header"]');
 		expect(header?.querySelector('h2')?.textContent).toContain('Farm One');
 		expect(header?.querySelector('img')).toBeTruthy();
 		expect(header?.querySelector('[data-testid="entry-detail-share"]')).toBeTruthy();
+		expect(closeButton?.parentElement?.classList.contains('ml-auto')).toBe(true);
 		expect(document.querySelector('input[aria-label]')).toBeNull();
-		expect(document.querySelector('[data-testid="entry-detail-close"]')).toBeNull();
+	});
+
+	it('shows the share button label in a tooltip on hover', async () => {
+		pageState.url = new URL('http://localhost/#/farms/farm-1');
+		pageState.data = { detailData: createFarmDetail('farm-1', 'Farm One') };
+
+		render(MapSidebar, { props: { entries: emptyEntries } });
+
+		const shareButton = document.querySelector('[data-testid="entry-detail-share"]');
+		const label = shareButton?.getAttribute('aria-label');
+		if (!label) {
+			throw new Error('Expected the share button to have an accessible label');
+		}
+
+		await page.getByTestId('entry-detail-share').hover();
+		await expect.element(page.getByRole('tooltip')).toHaveTextContent(label);
 	});
 
 	it('closeSelection leaves an open profile and returns to the map', async () => {
@@ -612,6 +628,9 @@ describe('MapSidebar', () => {
 
 		const searchInput = document.querySelector('input[aria-label]');
 		expect(searchInput?.getAttribute('aria-label')).toBeTruthy();
+		const controls = collapseToggle?.parentElement;
+		expect(controls?.firstElementChild?.contains(searchInput ?? null)).toBe(true);
+		expect(controls?.lastElementChild).toBe(collapseToggle);
 	});
 
 	it('places the scope switch below the search row', async () => {
