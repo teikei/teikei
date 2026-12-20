@@ -460,11 +460,10 @@ describe('MapSidebar', () => {
 			.poll(() => !!document.querySelector('[data-testid="entry-contact-form"]'))
 			.toBe(true);
 		expect(document.querySelectorAll('[data-testid="entry-contact-back"]').length).toBe(1);
-		expect(
-			document
-				.querySelector('[data-testid="entry-contact-back"]')
-				?.parentElement?.querySelector('img')
-		).toBeTruthy();
+		const header = document
+			.querySelector('[data-testid="entry-contact-back"]')
+			?.closest('[data-slot="sidebar-header"]');
+		expect(header?.querySelector('img')).toBeTruthy();
 		// The only aria-labelled input in the sidebar is the search field.
 		expect(document.querySelectorAll('input[aria-label]').length).toBe(0);
 	});
@@ -507,6 +506,22 @@ describe('MapSidebar', () => {
 		expect(header?.querySelector('[data-testid="entry-detail-share"]')).toBeTruthy();
 		expect(closeButton?.parentElement?.classList.contains('ml-auto')).toBe(true);
 		expect(document.querySelector('input[aria-label]')).toBeNull();
+	});
+
+	it('shows the share button label in a tooltip on hover', async () => {
+		pageState.url = new URL('http://localhost/#/farms/farm-1');
+		pageState.data = { detailData: createFarmDetail('farm-1', 'Farm One') };
+
+		render(MapSidebar, { props: { entries: emptyEntries } });
+
+		const shareButton = document.querySelector('[data-testid="entry-detail-share"]');
+		const label = shareButton?.getAttribute('aria-label');
+		if (!label) {
+			throw new Error('Expected the share button to have an accessible label');
+		}
+
+		await page.getByTestId('entry-detail-share').hover();
+		await expect.element(page.getByRole('tooltip')).toHaveTextContent(label);
 	});
 
 	it('closeSelection leaves an open profile and returns to the map', async () => {
