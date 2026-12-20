@@ -33,6 +33,13 @@ The embed contains the entire SvelteKit app with a hash router.
 
 Preview mode shows an embedding demo.
 
+Set `data-display-locale` on `#teikei-app` to select the interface language.
+Supported values are `de-DE`, `de-CH`, `de-AT`, and `fr-CH` (case-insensitive).
+For French-speaking Switzerland, use `data-country="CH-fr"` to center the map
+there and `data-user-communication-locale="fr-CH"` for new user communications.
+Paraglide does not read or write language cookies; without a display locale,
+the interface defaults to German (`de-DE`).
+
 ### Widgets Build
 
 Standalone map widgets can be built and previewed:
