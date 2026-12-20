@@ -613,6 +613,9 @@ describe('MapSidebar', () => {
 
 		const searchInput = document.querySelector('input[aria-label]');
 		expect(searchInput?.getAttribute('aria-label')).toBeTruthy();
+		const controls = collapseToggle?.parentElement;
+		expect(controls?.firstElementChild?.contains(searchInput ?? null)).toBe(true);
+		expect(controls?.lastElementChild).toBe(collapseToggle);
 	});
 
 	it('places the scope switch below the search row', async () => {

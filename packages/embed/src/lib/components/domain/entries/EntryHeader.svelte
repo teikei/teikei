@@ -25,7 +25,9 @@
 		{#if title}
 			<div class="flex min-w-0 flex-1 items-start gap-3">
 				{#if icon}
-					<div class="relative isolate m-4 flex shrink-0 items-center justify-center">
+					<div
+						class="relative isolate mt-4 mr-4 mb-4 ml-5 flex shrink-0 items-center justify-center"
+					>
 						<span class="absolute -inset-3 z-0 rounded-full bg-white" aria-hidden="true"></span>
 						<img class="relative z-10 size-10 object-contain" src={icon} alt="" />
 					</div>

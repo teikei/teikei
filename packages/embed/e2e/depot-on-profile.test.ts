@@ -354,6 +354,7 @@ test('farm profile renders every connected depot with no list-level truncation',
 	// All rows render at once; the old show-all/show-less toggle is gone.
 	const cards = page.getByTestId('depot-card');
 	await expect(cards).toHaveCount(7);
+	await expect(cards.first().locator('img[alt=""]')).toBeVisible();
 	await expect(page.getByTestId('farm-depots-toggle')).toHaveCount(0);
 });
 

@@ -50,6 +50,14 @@
 
 <Sidebar.Header>
 	<div class="flex items-center gap-2">
+		<SearchCommand
+			bind:searchValue
+			bind:inputEl={searchInputEl}
+			suggestions={searchSuggestions}
+			isLoading={isSearchLoading}
+			open={showSearchSuggestions}
+			disabled={isMyEntriesScope}
+		/>
 		<IconButton
 			class="shrink-0 max-md:size-11"
 			data-testid="sidebar-collapse-toggle"
@@ -62,14 +70,6 @@
 				<PanelLeftCloseIcon />
 			{/if}
 		</IconButton>
-		<SearchCommand
-			bind:searchValue
-			bind:inputEl={searchInputEl}
-			suggestions={searchSuggestions}
-			isLoading={isSearchLoading}
-			open={showSearchSuggestions}
-			disabled={isMyEntriesScope}
-		/>
 	</div>
 	{#if isUserAuthenticated}
 		<div class="mt-2 grid grid-cols-2 gap-2" data-testid="scope-switch">
