@@ -111,6 +111,11 @@ test('mobile attribution starts collapsed and can be toggled', async ({ page }) 
 	const legend = page.getByTestId('map-legend');
 	await expect(toggle).toBeVisible({ timeout: 15000 });
 	await expect(credit).toBeHidden();
+
+	// The half-height sheet covers the map footer until it is collapsed to peek.
+	await page.getByTestId('sidebar-collapse-toggle').click();
+	await expect(page.getByTestId('map-sidebar-shell')).toHaveAttribute('data-snap', 'peek');
+
 	await expect(legend).toBeVisible();
 	const initialY = (await legend.boundingBox())!.y;
 
