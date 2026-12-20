@@ -18,6 +18,6 @@
 	overflow escapes to the document — a long editor form's `sr-only` fieldset
 	legends made the whole page scrollable and scrolled the map out of the viewport.
 -->
-<Sidebar.Content bind:ref class="relative overflow-y-auto">
+<Sidebar.Content bind:ref class="relative overflow-y-auto last:rounded-b-[inherit]">
 	{@render children()}
 </Sidebar.Content>

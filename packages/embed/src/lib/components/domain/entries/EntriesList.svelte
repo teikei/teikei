@@ -82,7 +82,12 @@
 		</span>
 	</Sidebar.GroupLabel>
 	<Sidebar.GroupContent>
-		<Sidebar.Menu bind:ref={listEl} data-testid="entries-list" aria-labelledby={labelId}>
+		<Sidebar.Menu
+			bind:ref={listEl}
+			class="gap-0"
+			data-testid="entries-list"
+			aria-labelledby={labelId}
+		>
 			{#each features as feature (`${feature.properties?.type}-${feature.properties?.id}`)}
 				{@const props = feature.properties}
 				{@const key = entryHoverKey(props)}
