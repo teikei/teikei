@@ -16,7 +16,7 @@
 			docs: {
 				description: {
 					component:
-						'Shared header of the entry profile and the contact view: back, entry icon and title, optional meta lines and actions.'
+						'Shared header of the entry profile and the contact view: close control, entry icon and title, optional meta lines and actions.'
 				}
 			}
 		}

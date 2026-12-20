@@ -491,7 +491,7 @@ describe('MapSidebar', () => {
 		expect(document.activeElement).toBe(messageField);
 	});
 
-	it('detail view header has back, icon, title and actions but no search or close', async () => {
+	it('detail view header has a trailing close control, icon, title and actions but no search', async () => {
 		pageState.url = new URL('http://localhost/#/farms/farm-1');
 		pageState.data = { detailData: createFarmDetail('farm-1', 'Farm One') };
 
@@ -500,12 +500,13 @@ describe('MapSidebar', () => {
 		await expect
 			.poll(() => !!document.querySelector('[data-testid="entry-detail-back"]'))
 			.toBe(true);
-		const header = document.querySelector('[data-testid="entry-detail-back"]')?.parentElement;
+		const closeButton = document.querySelector('[data-testid="entry-detail-back"]');
+		const header = closeButton?.closest('[data-slot="sidebar-header"]');
 		expect(header?.querySelector('h2')?.textContent).toContain('Farm One');
 		expect(header?.querySelector('img')).toBeTruthy();
 		expect(header?.querySelector('[data-testid="entry-detail-share"]')).toBeTruthy();
+		expect(closeButton?.parentElement?.classList.contains('ml-auto')).toBe(true);
 		expect(document.querySelector('input[aria-label]')).toBeNull();
-		expect(document.querySelector('[data-testid="entry-detail-close"]')).toBeNull();
 	});
 
 	it('closeSelection leaves an open profile and returns to the map', async () => {
