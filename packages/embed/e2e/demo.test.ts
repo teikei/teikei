@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 
 test('home page renders map without setting a locale cookie', async ({ page, context }) => {
 	await page.route('**/entries', (route) => {
@@ -53,20 +55,38 @@ test('embed display locale controls translations without changing the host cooki
 			body: JSON.stringify({ type: 'FeatureCollection', features: [] })
 		})
 	);
-	await page.route('**/*', async (route) => {
-		if (route.request().isNavigationRequest()) {
-			const response = await route.fetch();
-			const html = (await response.text()).replace(
+	const demoHtml = await readFile(new URL('../build/index.html', import.meta.url), 'utf8');
+	expect(demoHtml).toContain('data-country="DE"');
+	await page.route('**/', (route) =>
+		route.fulfill({
+			contentType: 'text/html',
+			body: demoHtml.replace(
 				'data-country="DE"',
 				'data-country="CH-fr" data-display-locale="fr-CH"'
-			);
-			await route.fulfill({ response, body: html });
-		} else {
-			await route.fallback();
-		}
-	});
+			)
+		})
+	);
+	await page.route('**/main.js', (route) =>
+		route.fulfill({
+			path: fileURLToPath(new URL('../build/main.js', import.meta.url)),
+			contentType: 'text/javascript'
+		})
+	);
+	await page.route('**/main.css', (route) =>
+		route.fulfill({
+			path: fileURLToPath(new URL('../build/main.css', import.meta.url)),
+			contentType: 'text/css'
+		})
+	);
+	await page.route('**/main-fonts.css', (route) =>
+		route.fulfill({
+			path: fileURLToPath(new URL('../build/main-fonts.css', import.meta.url)),
+			contentType: 'text/css'
+		})
+	);
 
 	await page.goto('/');
+	await expect(page.locator('#teikei-app')).toHaveAttribute('data-display-locale', 'fr-CH');
 	await expect(page.getByPlaceholder('Rechercher...')).toBeVisible({ timeout: 15000 });
 	await expect(page.locator('.maplibregl-ctrl-attrib')).toContainText('Confidentialité');
 	expect(
