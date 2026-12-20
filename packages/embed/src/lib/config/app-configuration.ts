@@ -1,5 +1,6 @@
 import { readEmbedConfig, type EmbedConfig } from './embed-config';
 import { defaultDesignThemeId, getDesignThemeId } from '$lib/design/themes';
+import { isLocale, setLocale } from '$lib/paraglide/runtime.js';
 
 const defaultConfig = {
 	country: 'DE',
@@ -80,6 +81,14 @@ function createConfiguration(): Configuration {
 	}
 
 	const embedConfig: EmbedConfig = readEmbedConfig();
+
+	if (embedConfig.displayLocale !== null) {
+		const locale = embedConfig.displayLocale.trim().toLowerCase();
+		if (!isLocale(locale)) {
+			throw new Error(`Unsupported display locale: ${embedConfig.displayLocale}`);
+		}
+		setLocale(locale, { reload: false });
+	}
 
 	const merged: Configuration = {
 		...defaultConfig,
