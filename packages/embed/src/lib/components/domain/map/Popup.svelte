@@ -67,7 +67,7 @@
 	 * replacing the previous 0.8-opacity dark box. Works in every theme.
 	 */
 	:global(.map .maplibregl-popup) {
-		opacity: 0.9;
+		opacity: 0.95;
 	}
 	:global(.map .maplibregl-popup-content) {
 		background: var(--map-popup);

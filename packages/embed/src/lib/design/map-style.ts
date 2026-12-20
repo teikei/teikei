@@ -7,6 +7,7 @@ import {
 import type { StyleSpecification } from 'maplibre-gl';
 import chroma from 'chroma-js';
 import type { MapDesignTokens } from '$lib/design/themes';
+import { openStreetMapAttribution } from '$lib/utils/map-attribution';
 
 const shadeSteps = [
 	50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950
@@ -97,8 +98,7 @@ const osmTileJson: TileJSONSpecification = {
 	tiles: [`${BASE_URL}/tiles/osm-vector/{z}/{x}/{y}`],
 	minzoom: 0,
 	maxzoom: 14,
-	attribution:
-		"<a href='https://www.openstreetmap.org/copyright' target='_blank'>&copy; OpenStreetMap contributors</a>",
+	attribution: openStreetMapAttribution,
 	vector_layers: []
 };
 

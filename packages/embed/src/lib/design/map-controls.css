@@ -90,4 +90,12 @@
 	.maplibregl-ctrl-bottom-left {
 		bottom: var(--bottom-sheet-peek-height);
 	}
+
+	.maplibregl-ctrl-bottom-right > .maplibregl-ctrl-attrib {
+		transform: translateY(5px);
+	}
+
+	.maplibregl-ctrl-attrib-inner {
+		text-align: center;
+	}
 }

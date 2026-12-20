@@ -121,6 +121,27 @@
 	let map: MaplibreMap | undefined = $state();
 	let sidebarComponent: MapSidebar | undefined = $state();
 
+	// MapLibre initially opens its compact attribution; collapse it once on mobile.
+	$effect(() => {
+		const currentMap = map;
+		if (!currentMap || !window.matchMedia('(max-width: 767px)').matches) return;
+
+		const collapseAttribution = () => {
+			const control = currentMap
+				.getContainer()
+				.querySelector<HTMLDetailsElement>('.maplibregl-ctrl-attrib.maplibregl-compact');
+			if (!control) return;
+
+			control.classList.remove('maplibregl-compact-show');
+			control.open = false;
+			currentMap.off('styledata', collapseAttribution);
+		};
+
+		currentMap.on('styledata', collapseAttribution);
+		collapseAttribution();
+		return () => currentMap.off('styledata', collapseAttribution);
+	});
+
 	const popup = createMapPopup();
 	let currentZoom: number = $state(initialZoom);
 	let selectedCountry = $state(country);
