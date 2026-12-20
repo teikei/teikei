@@ -72,7 +72,7 @@
 	:global(.map .maplibregl-popup-content) {
 		background: var(--map-popup);
 		color: var(--map-popup-foreground);
-		border-radius: var(--radius-md);
+		border-radius: var(--radius-xl);
 		padding: 0.5em 1em;
 	}
 	:global(.map .maplibregl-popup-anchor-bottom .maplibregl-popup-tip) {
